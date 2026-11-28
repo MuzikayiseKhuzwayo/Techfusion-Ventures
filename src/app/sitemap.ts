@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CASE_STUDIES } from "@/lib/case-studies";
+import { INSIGHTS } from "@/lib/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://techfusion-ventures.xyz";
@@ -8,6 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const caseStudyRoutes: MetadataRoute.Sitemap = CASE_STUDIES.map((study) => ({
     url: `${baseUrl}/case-studies/${study.slug}`,
     lastModified: new Date(study.publishedDate),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  const insightRoutes: MetadataRoute.Sitemap = INSIGHTS.map((dispatch) => ({
+    url: `${baseUrl}/insights/${dispatch.slug}`,
+    lastModified: new Date(dispatch.publishedAt),
     changeFrequency: "monthly",
     priority: 0.9,
   }));
@@ -26,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     ...caseStudyRoutes,
+    {
+      url: `${baseUrl}/insights`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    ...insightRoutes,
     {
       url: `${baseUrl}/architecture`,
       lastModified,

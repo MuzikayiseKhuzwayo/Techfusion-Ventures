@@ -93,6 +93,14 @@ export default function Footer() {
             </li>
             <li>
               <Link
+                href="/insights"
+                className="hover:text-accent-light transition-colors"
+              >
+                Venture Insights &amp; Dispatches
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/research"
                 className="hover:text-accent-light transition-colors"
               >
@@ -173,6 +181,12 @@ export default function Footer() {
           <span className="font-mono text-[11px]">
             ISO/IEC 42001 &amp; 27001 Aligned
           </span>
+          <Link
+            href="/calculator?embed=1#embed"
+            className="hover:text-foreground transition-colors"
+          >
+            Embed Calculator
+          </Link>
           <Link
             href="/privacy"
             className="hover:text-foreground transition-colors"

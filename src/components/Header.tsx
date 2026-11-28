@@ -44,6 +44,12 @@ export default function Header() {
             Research
           </Link>
           <Link
+            href="/insights"
+            className="whitespace-nowrap text-foreground/80 hover:text-accent-light transition-colors"
+          >
+            Insights
+          </Link>
+          <Link
             href="/calculator"
             className="whitespace-nowrap text-foreground/80 hover:text-accent-light transition-colors"
           >
@@ -97,6 +103,13 @@ export default function Header() {
               className="text-foreground/80 hover:text-accent-light py-1"
             >
               Research
+            </Link>
+            <Link
+              href="/insights"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-foreground/80 hover:text-accent-light py-1"
+            >
+              Insights
             </Link>
             <Link
               href="/calculator"

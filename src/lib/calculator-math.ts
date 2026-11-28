@@ -1,116 +1,188 @@
+export type ScenarioMode = "conservative" | "realistic" | "aggressive";
+export type CurrencyCode = "ZAR" | "USD" | "GBP" | "EUR";
+
+export interface CurrencyConfig {
+  code: CurrencyCode;
+  symbol: string;
+  label: string;
+  locale: string;
+  rateFromZar: number;
+}
+
+export const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
+  ZAR: { code: "ZAR", symbol: "R", label: "ZAR", locale: "en-ZA", rateFromZar: 1 },
+  USD: { code: "USD", symbol: "$", label: "USD", locale: "en-US", rateFromZar: 1 / 18.5 },
+  GBP: { code: "GBP", symbol: "£", label: "GBP", locale: "en-GB", rateFromZar: 0.79 / 18.5 },
+  EUR: { code: "EUR", symbol: "€", label: "EUR", locale: "de-DE", rateFromZar: 0.92 / 18.5 },
+};
+
 export interface CalculatorInputs {
-  /** Monthly volume of documents, cases, or workflow runs */
   monthlyWorkflowVolume: number;
-  /** Average manual minutes required per case/document */
   manualMinutesPerRun: number;
-  /** Fully loaded hourly staff cost in ZAR */
-  hourlyStaffCostZar: number;
-  /** Target automation & IDP/MCP deflection rate (0 to 98%) */
+  hourlyStaffCost: number;
   targetAutomationRatePct: number;
-  /** Estimated error/rework cost per failed audit or compliance defect in ZAR */
-  costPerComplianceDefectZar: number;
-  /** Annual contract / project investment in ZAR (also used for B-BBEE 135% calculation) */
-  annualContractSpendZar: number;
+  costPerComplianceDefect: number;
+  annualContractSpend: number;
 }
 
 export interface CalculatorResults {
   clampedInputs: CalculatorInputs;
+  scenario: ScenarioMode;
+  effectiveAutomationRatePct: number;
   annualManualHours: number;
   annualHoursReclaimed: number;
-  annualManualLaborCostZar: number;
-  annualLaborSavingsZar: number;
+  annualManualLaborCost: number;
+  annualLaborSavings: number;
   unguardedDefectCount: number;
-  mcpHitlDefectCount: number;
-  annualComplianceRiskSavingsZar: number;
-  grossAnnualBenefitZar: number;
-  netAnnualBenefitZar: number;
+  guardedDefectCount: number;
+  avoidedDefectCount: number;
+  annualComplianceRiskSavings: number;
+  grossAnnualBenefit: number;
+  grossMonthlyBenefit: number;
+  netAnnualBenefit: number;
   netRoiPct: number;
+  grossReturnMultiple: number;
   paybackMonths: number;
-  bbbeeRecognizedSpendZar: number;
-  bbbeeProcurementBonusZar: number;
+  hardSavingsPaybackMonths: number;
+  bbbeeRecognizedSpend: number;
+  bbbeeProcurementBonus: number;
 }
 
-function safeNumber(value: unknown, fallback: number, min: number, max: number): number {
-  const num = typeof value === "number" ? value : Number(value);
-  if (!Number.isFinite(num) || Number.isNaN(num)) {
+const SCENARIO_FACTORS: Record<
+  ScenarioMode,
+  { automationMultiplier: number; defectConfidence: number }
+> = {
+  conservative: { automationMultiplier: 0.75, defectConfidence: 0.65 },
+  realistic: { automationMultiplier: 1.0, defectConfidence: 0.8 },
+  aggressive: { automationMultiplier: 1.2, defectConfidence: 0.92 },
+};
+
+function clampFinite(value: unknown, fallback: number, min: number, max: number): number {
+  const parsed = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(parsed)) {
     return fallback;
   }
-  return Math.min(max, Math.max(min, num));
+  return Math.min(max, Math.max(min, parsed));
 }
 
-/**
- * Deterministic Enterprise AI ROI, POPIA Defect Reduction & B-BBEE 135% Calculator.
- * Hardened against NaN, Infinity, negative numbers, zero division, and extreme inputs (Tactic 41).
- */
-export function calculateEnterpriseRoi(raw: Partial<CalculatorInputs>): CalculatorResults {
+export function formatCurrencyAmount(value: number, currency: CurrencyCode): string {
+  const rounded = Math.round(value);
+  if (currency === "ZAR") {
+    return `R ${rounded.toLocaleString("en-ZA")}`;
+  }
+  const { locale, code } = CURRENCIES[currency];
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: code,
+    maximumFractionDigits: 0,
+  }).format(rounded);
+}
+
+export function convertCalculatorCurrency(
+  inputs: CalculatorInputs,
+  from: CurrencyCode,
+  to: CurrencyCode
+): CalculatorInputs {
+  if (from === to) return inputs;
+  const ratio = CURRENCIES[to].rateFromZar / CURRENCIES[from].rateFromZar;
+  const roundToStep = (val: number, step: number) =>
+    Math.max(0, Math.round((val * ratio) / step) * step);
+
+  return {
+    ...inputs,
+    hourlyStaffCost: Math.max(1, roundToStep(inputs.hourlyStaffCost, to === "ZAR" ? 20 : 5)),
+    costPerComplianceDefect: roundToStep(inputs.costPerComplianceDefect, to === "ZAR" ? 100 : 10),
+    annualContractSpend: Math.max(100, roundToStep(inputs.annualContractSpend, to === "ZAR" ? 10000 : 500)),
+  };
+}
+
+export function calculateEnterpriseRoi(
+  raw: Partial<CalculatorInputs>,
+  scenario: ScenarioMode = "conservative"
+): CalculatorResults {
+  const factor = SCENARIO_FACTORS[scenario];
+
   const clampedInputs: CalculatorInputs = {
-    monthlyWorkflowVolume: safeNumber(raw.monthlyWorkflowVolume, 4500, 0, 10_000_000),
-    manualMinutesPerRun: safeNumber(raw.manualMinutesPerRun, 22, 0, 10_000),
-    hourlyStaffCostZar: safeNumber(raw.hourlyStaffCostZar, 420, 0, 50_000),
-    targetAutomationRatePct: safeNumber(raw.targetAutomationRatePct, 82, 0, 98),
-    costPerComplianceDefectZar: safeNumber(raw.costPerComplianceDefectZar, 1850, 0, 1_000_000),
-    annualContractSpendZar: safeNumber(raw.annualContractSpendZar, 650_000, 0, 500_000_000),
+    monthlyWorkflowVolume: Math.round(clampFinite(raw.monthlyWorkflowVolume, 1800, 0, 10_000_000)),
+    manualMinutesPerRun: clampFinite(raw.manualMinutesPerRun, 15, 0, 10_000),
+    hourlyStaffCost: clampFinite(raw.hourlyStaffCost, 380, 0, 100_000),
+    targetAutomationRatePct: clampFinite(raw.targetAutomationRatePct, 60, 0, 90),
+    costPerComplianceDefect: clampFinite(raw.costPerComplianceDefect, 1200, 0, 5_000_000),
+    annualContractSpend: clampFinite(raw.annualContractSpend, 480_000, 0, 500_000_000),
   };
 
   const annualVolume = clampedInputs.monthlyWorkflowVolume * 12;
-  const automationRatio = clampedInputs.targetAutomationRatePct / 100;
+  const effectiveAutomationRatePct = Math.min(
+    92,
+    Math.round(clampedInputs.targetAutomationRatePct * factor.automationMultiplier)
+  );
+  const automationRatio = effectiveAutomationRatePct / 100;
 
-  // 1. Labor Hours & Cost
   const annualManualHours = Math.round((annualVolume * clampedInputs.manualMinutesPerRun) / 60);
   const annualHoursReclaimed = Math.round(annualManualHours * automationRatio);
-  const annualManualLaborCostZar = Math.round(annualManualHours * clampedInputs.hourlyStaffCostZar);
-  const annualLaborSavingsZar = Math.round(annualHoursReclaimed * clampedInputs.hourlyStaffCostZar);
+  const annualManualLaborCost = Math.round(annualManualHours * clampedInputs.hourlyStaffCost);
+  const annualLaborSavings = Math.round(annualHoursReclaimed * clampedInputs.hourlyStaffCost);
 
-  // 2. POPIA Sec 71 / Audit Defect Reduction (Benchmark: 6.4% baseline manual/unguarded defect rate vs 0.48% MCP+HITL)
-  const baselineDefectRate = 0.064;
-  const guardedDefectRate = 0.0048;
+  const baselineDefectRate = 0.035;
+  const guardedDefectRate = 0.008;
   const unguardedDefectCount = Math.round(annualVolume * baselineDefectRate);
-  const mcpHitlDefectCount = Math.round(
-    annualVolume * (baselineDefectRate * (1 - automationRatio) + guardedDefectRate * automationRatio)
+  const rawAvoidedDefects = Math.round(
+    annualVolume * (baselineDefectRate - guardedDefectRate) * automationRatio * factor.defectConfidence
   );
-  const avoidedDefects = Math.max(0, unguardedDefectCount - mcpHitlDefectCount);
-  const annualComplianceRiskSavingsZar = Math.round(
-    avoidedDefects * clampedInputs.costPerComplianceDefectZar
+  const avoidedDefectCount = Math.min(unguardedDefectCount, Math.max(0, rawAvoidedDefects));
+  const guardedDefectCount = Math.max(0, unguardedDefectCount - avoidedDefectCount);
+  const annualComplianceRiskSavings = Math.round(
+    avoidedDefectCount * clampedInputs.costPerComplianceDefect
   );
 
-  // 3. Gross & Net Annual Benefit + ROI + Payback
-  const grossAnnualBenefitZar = annualLaborSavingsZar + annualComplianceRiskSavingsZar;
-  const netAnnualBenefitZar = grossAnnualBenefitZar - clampedInputs.annualContractSpendZar;
+  const grossAnnualBenefit = annualLaborSavings + annualComplianceRiskSavings;
+  const grossMonthlyBenefit = Math.round(grossAnnualBenefit / 12);
+  const netAnnualBenefit = grossAnnualBenefit - clampedInputs.annualContractSpend;
 
   let netRoiPct = 0;
+  let grossReturnMultiple = 0;
   let paybackMonths = 0;
+  let hardSavingsPaybackMonths = 0;
 
-  if (clampedInputs.annualContractSpendZar > 0) {
+  if (clampedInputs.annualContractSpend > 0) {
     netRoiPct = Number(
-      ((netAnnualBenefitZar / clampedInputs.annualContractSpendZar) * 100).toFixed(1)
+      ((netAnnualBenefit / clampedInputs.annualContractSpend) * 100).toFixed(1)
     );
-    if (grossAnnualBenefitZar > 0) {
+    grossReturnMultiple = Number(
+      (grossAnnualBenefit / clampedInputs.annualContractSpend).toFixed(1)
+    );
+    if (grossAnnualBenefit > 0) {
       paybackMonths = Number(
-        Math.min(120, (clampedInputs.annualContractSpendZar / grossAnnualBenefitZar) * 12).toFixed(1)
+        Math.min(120, (clampedInputs.annualContractSpend / grossAnnualBenefit) * 12).toFixed(1)
       );
-    } else {
-      paybackMonths = 0;
+    }
+    if (annualLaborSavings > 0) {
+      hardSavingsPaybackMonths = Number(
+        Math.min(120, (clampedInputs.annualContractSpend / annualLaborSavings) * 12).toFixed(1)
+      );
     }
   }
 
-  // 4. B-BBEE Level 1 (135% Recognition) Procurement Value
-  const bbbeeRecognizedSpendZar = Math.round(clampedInputs.annualContractSpendZar * 1.35);
-  const bbbeeProcurementBonusZar = Math.round(clampedInputs.annualContractSpendZar * 0.35);
-
   return {
     clampedInputs,
+    scenario,
+    effectiveAutomationRatePct,
     annualManualHours,
     annualHoursReclaimed,
-    annualManualLaborCostZar,
-    annualLaborSavingsZar,
+    annualManualLaborCost,
+    annualLaborSavings,
     unguardedDefectCount,
-    mcpHitlDefectCount,
-    annualComplianceRiskSavingsZar,
-    grossAnnualBenefitZar,
-    netAnnualBenefitZar,
+    guardedDefectCount,
+    avoidedDefectCount,
+    annualComplianceRiskSavings,
+    grossAnnualBenefit,
+    grossMonthlyBenefit,
+    netAnnualBenefit,
     netRoiPct,
+    grossReturnMultiple,
     paybackMonths,
-    bbbeeRecognizedSpendZar,
-    bbbeeProcurementBonusZar,
+    hardSavingsPaybackMonths,
+    bbbeeRecognizedSpend: Math.round(clampedInputs.annualContractSpend * 1.35),
+    bbbeeProcurementBonus: Math.round(clampedInputs.annualContractSpend * 0.35),
   };
 }

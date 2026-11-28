@@ -958,3 +958,130 @@ export async function sendBlueprintFollowUpEmail(params: {
     return { sent: false, error: err instanceof Error ? err.message : String(err) };
   }
 }
+
+export interface CalculatorBreakdownEmailRequest {
+  email: string;
+  name?: string;
+  organization?: string;
+  presetLabel: string;
+  currency: string;
+  scenario: string;
+  summaryText: string;
+  blueprintSteps: string[];
+  bookingUrl: string;
+}
+
+export async function sendCalculatorBreakdownEmails(
+  req: CalculatorBreakdownEmailRequest
+): Promise<EmailDispatchResult> {
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const smtpHost = process.env.SMTP_HOST;
+  const senderEmail = getSenderEmail();
+  const adminEmails = getAdminEmails();
+  const primaryAdmin = adminEmails[0];
+
+  if (!resendApiKey && !smtpHost) {
+    return { userEmailSent: true, adminEmailSent: true, simulated: true };
+  }
+
+  const greetingName = req.name?.trim() || "there";
+  const stepsHtml = req.blueprintSteps
+    .map(
+      (step, idx) =>
+        `<li style="margin-bottom:8px;color:${THEME.body};"><strong style="color:${THEME.foreground};">Step ${idx + 1}:</strong> ${escapeHtml(step)}</li>`
+    )
+    .join("");
+
+  const userBodyHtml = `
+    <p style="margin:0 0 14px;color:${THEME.body};font-size:14px;line-height:1.6;">
+      Hi ${escapeHtml(greetingName)},
+    </p>
+    <p style="margin:0 0 16px;color:${THEME.body};font-size:14px;line-height:1.6;">
+      Here is your custom <strong style="color:${THEME.foreground};">${escapeHtml(req.presetLabel)}</strong> financial impact summary (${escapeHtml(req.currency)} &middot; ${escapeHtml(req.scenario)} profile), ready to share with your CFO, COO, or SCM committee.
+    </p>
+    <div style="background:${THEME.surface};border:1px solid ${THEME.border};border-radius:10px;padding:16px;margin:0 0 18px;font-family:${THEME.fontMono};font-size:12px;line-height:1.6;color:${THEME.foreground};white-space:pre-wrap;">${escapeHtml(req.summaryText)}</div>
+    <h3 style="margin:0 0 10px;font-size:14px;color:${THEME.foreground};">Sample 4-Step Delivery Architecture</h3>
+    <ol style="margin:0 0 20px;padding-left:18px;font-size:13px;line-height:1.6;">
+      ${stepsHtml}
+    </ol>
+    <p style="margin:0 0 18px;">
+      <a href="${escapeHtml(req.bookingUrl)}" style="display:inline-block;padding:10px 18px;background:${THEME.foreground};color:${THEME.bg};text-decoration:none;border-radius:999px;font-weight:600;font-size:13px;">Book 30-Min Scoping Call &rarr;</a>
+    </p>
+  `;
+
+  const userHtml = renderEmailShell({
+    title: `Your Custom ROI Breakdown — ${req.presetLabel}`,
+    subtitle: "ENTERPRISE ROI & B-BBEE 135% ESTIMATE",
+    bodyHtml: userBodyHtml,
+  });
+
+  const userText = [
+    `Hi ${greetingName},`,
+    "",
+    `Your custom ${req.presetLabel} ROI breakdown (${req.currency} | ${req.scenario}):`,
+    "",
+    req.summaryText,
+    "",
+    "Sample 4-Step Architecture:",
+    ...req.blueprintSteps.map((s, i) => `${i + 1}. ${s}`),
+    "",
+    `Book a 30-min scoping call: ${req.bookingUrl}`,
+  ].join("\n");
+
+  const adminHtml = renderEmailShell({
+    title: `Calculator Lead: ${req.email}`,
+    subtitle: `ROI CALCULATOR // ${req.presetLabel}`,
+    bodyHtml: `
+      <p style="margin:0 0 10px;color:${THEME.body};font-size:13px;">
+        <strong style="color:${THEME.foreground};">Email:</strong> ${escapeHtml(req.email)}<br/>
+        <strong style="color:${THEME.foreground};">Name:</strong> ${escapeHtml(req.name || "Not provided")}<br/>
+        <strong style="color:${THEME.foreground};">Organization:</strong> ${escapeHtml(req.organization || "Not provided")}<br/>
+        <strong style="color:${THEME.foreground};">Preset / Mode:</strong> ${escapeHtml(req.presetLabel)} (${escapeHtml(req.currency)} / ${escapeHtml(req.scenario)})
+      </p>
+      <div style="background:${THEME.surface};border:1px solid ${THEME.border};border-radius:10px;padding:14px;font-family:${THEME.fontMono};font-size:12px;line-height:1.6;color:${THEME.foreground};white-space:pre-wrap;">${escapeHtml(req.summaryText)}</div>
+    `,
+  });
+
+  const errors: string[] = [];
+  let userEmailSent = false;
+  let adminEmailSent = false;
+
+  const sendOne = async (payload: {
+    to: string | string[];
+    replyTo: string;
+    subject: string;
+    html: string;
+    text: string;
+  }) => {
+    if (resendApiKey) {
+      await sendViaResend({ apiKey: resendApiKey, from: senderEmail, ...payload });
+    } else {
+      await sendViaSmtp({ from: senderEmail, ...payload });
+    }
+  };
+
+  const [userRes, adminRes] = await Promise.allSettled([
+    sendOne({
+      to: req.email,
+      replyTo: primaryAdmin,
+      subject: `Your Custom ROI Breakdown & Blueprint — ${req.presetLabel}`,
+      html: userHtml,
+      text: userText,
+    }),
+    sendOne({
+      to: adminEmails,
+      replyTo: req.email,
+      subject: `[Calculator Lead] ${req.organization || req.email} — ${req.presetLabel}`,
+      html: adminHtml,
+      text: `Lead: ${req.email}\nName: ${req.name || "N/A"}\nOrg: ${req.organization || "N/A"}\n\n${req.summaryText}`,
+    }),
+  ]);
+
+  if (userRes.status === "fulfilled") userEmailSent = true;
+  else errors.push(userRes.reason instanceof Error ? userRes.reason.message : String(userRes.reason));
+
+  if (adminRes.status === "fulfilled") adminEmailSent = true;
+  else errors.push(adminRes.reason instanceof Error ? adminRes.reason.message : String(adminRes.reason));
+
+  return { userEmailSent, adminEmailSent, errors: errors.length ? errors : undefined };
+}

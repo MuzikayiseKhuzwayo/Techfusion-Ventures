@@ -1,96 +1,200 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
-  Calculator,
-  Copy,
-  Check,
   ArrowRight,
-  ShieldCheck,
-  Code2,
-  BookOpen,
-  Sparkles,
+  Check,
+  ChevronDown,
+  Copy,
+  Mail,
+  Printer,
+  RotateCcw,
 } from "lucide-react";
 import {
   calculateEnterpriseRoi,
+  convertCalculatorCurrency,
+  formatCurrencyAmount,
+  CURRENCIES,
   type CalculatorInputs,
+  type CurrencyCode,
+  type ScenarioMode,
 } from "@/lib/calculator-math";
+import { getPrefilledBookingUrl } from "@/lib/booking";
 import { trackEvent } from "@/lib/analytics";
 
-const SCENARIO_PRESETS: Array<{
+interface ScenarioPreset {
   id: string;
   label: string;
-  badge: string;
-  inputs: CalculatorInputs;
-}> = [
-  {
-    id: "public-edrms",
-    label: "Public-Sector EDRMS & Case Automation",
-    badge: "PILLAR 06 // GOVTECH & MIS",
-    inputs: {
-      monthlyWorkflowVolume: 8500,
-      manualMinutesPerRun: 25,
-      hourlyStaffCostZar: 380,
-      targetAutomationRatePct: 84,
-      costPerComplianceDefectZar: 2200,
-      annualContractSpendZar: 850_000,
-    },
-  },
+  subtitle: string;
+  inputsZar: CalculatorInputs;
+  benchmark: {
+    summary: string;
+    attribution: string;
+  };
+  blueprintSteps: string[];
+}
+
+const SCENARIO_PRESETS: ScenarioPreset[] = [
   {
     id: "enterprise-idp",
-    label: "Enterprise IDP/OCR & FinOps Pipeline",
-    badge: "PILLAR 02 // MULTI-AGENT MCP",
-    inputs: {
-      monthlyWorkflowVolume: 4500,
-      manualMinutesPerRun: 22,
-      hourlyStaffCostZar: 420,
-      targetAutomationRatePct: 82,
-      costPerComplianceDefectZar: 1850,
-      annualContractSpendZar: 650_000,
+    label: "Document & finance ops",
+    subtitle: "Invoices, POs, reconciliations",
+    inputsZar: {
+      monthlyWorkflowVolume: 1800,
+      manualMinutesPerRun: 15,
+      hourlyStaffCost: 380,
+      targetAutomationRatePct: 60,
+      costPerComplianceDefect: 1200,
+      annualContractSpend: 480_000,
     },
+    benchmark: {
+      summary:
+        "Replaced spreadsheet-driven purchase order intake for Henry Cumines Pty Ltd (Ulysses Group), cutting supplier reconciliation from up to 3 business days to minutes.",
+      attribution: "Signed reference: Dave Leng, UCS Global (3 Nov 2026)",
+    },
+    blueprintSteps: [
+      "Capture incoming supplier PDFs, invoices, and emails from shared ops inboxes",
+      "Extract structured line items and validate against your live ERP or SKU catalogue",
+      "Route low-confidence exceptions for 1-click human approval (POPIA Sec 71 compliant)",
+      "Post clean records into finance/ERP with full audit trail and automatic retry recovery",
+    ],
+  },
+  {
+    id: "public-edrms",
+    label: "Public-sector case ops",
+    subtitle: "EDRMS, intake, case triage",
+    inputsZar: {
+      monthlyWorkflowVolume: 2800,
+      manualMinutesPerRun: 16,
+      hourlyStaffCost: 340,
+      targetAutomationRatePct: 58,
+      costPerComplianceDefect: 1500,
+      annualContractSpend: 650_000,
+    },
+    benchmark: {
+      summary:
+        "Engineered automated Drive-to-e-signature client intake and normalized reporting workflows for Digital Authority Partners (PerformanceX), eliminating manual transcription.",
+      attribution: "Reference: Michael Reddy, Partner & Executive, Digital Authority Partners",
+    },
+    blueprintSteps: [
+      "Classify and index submitted forms, affidavits, and supporting attachments on arrival",
+      "Run automated completeness checks to flag missing fields before reaching case officers",
+      "Preserve statutory accountability through human-in-the-loop sign-off gates",
+      "Generate immutable audit logs automatically for AGSA and internal compliance reviews",
+    ],
   },
   {
     id: "data-governance",
-    label: "ETL Data Warehouse & POPIA Audit Suite",
-    badge: "PILLAR 03 // DATA & ANALYTICS",
-    inputs: {
-      monthlyWorkflowVolume: 12000,
-      manualMinutesPerRun: 15,
-      hourlyStaffCostZar: 520,
-      targetAutomationRatePct: 88,
-      costPerComplianceDefectZar: 3100,
-      annualContractSpendZar: 1_200_000,
+    label: "Data warehouse & POPIA",
+    subtitle: "Multi-source ETL & audit",
+    inputsZar: {
+      monthlyWorkflowVolume: 3600,
+      manualMinutesPerRun: 12,
+      hourlyStaffCost: 440,
+      targetAutomationRatePct: 64,
+      costPerComplianceDefect: 1800,
+      annualContractSpend: 850_000,
     },
+    benchmark: {
+      summary:
+        "Delivered 7 interconnected production data, graph/vector, and SRE subsystems for Dubstrata with 100% practical completion, a 5.0/5.0 vendor rating, and 99.5%+ uptime.",
+      attribution: "Verified production handover & active Managed SRE SLA",
+    },
+    blueprintSteps: [
+      "Ingest fragmented ERP, CRM, and spreadsheet feeds on automated schedules",
+      "Enforce schema validation and PII/POPIA masking before records enter analytics tables",
+      "Queue and replay failed jobs automatically with instant alerting on schema drift",
+      "Surface verified, point-in-time executive metrics without manual reconciliation",
+    ],
   },
 ];
 
-function formatZar(value: number): string {
-  return `R ${ value.toLocaleString("en-ZA") }`;
-}
+const SCENARIO_OPTIONS: Array<{ id: ScenarioMode; label: string }> = [
+  { id: "conservative", label: "Conservative" },
+  { id: "realistic", label: "Realistic" },
+  { id: "aggressive", label: "Aggressive" },
+];
+
+const CURRENCY_ORDER: CurrencyCode[] = ["ZAR", "USD", "GBP", "EUR"];
+
+const EMBED_SNIPPET_CODE = `<figure style="margin:1.5rem 0;padding:1.25rem;border:1px solid #2A2A2E;border-radius:12px;background:#0B0B0C;color:#E2E8F0;font-family:system-ui,sans-serif;">
+  <h4 style="margin:0 0 0.5rem 0;color:#E2E8F0;">Enterprise Automation ROI &amp; B-BBEE 135% Procurement Calculator</h4>
+  <p style="margin:0 0 0.75rem 0;font-size:0.9rem;color:#8E9196;">Estimate staff hours reclaimed, audit rework avoidance, payback period, and 135% B-BBEE Level 1 recognized procurement spend.</p>
+  <a href="https://techfusion-ventures.xyz/calculator" target="_blank" rel="noopener" style="display:inline-block;padding:0.5rem 1rem;background:#E2E8F0;color:#0B0B0C;font-weight:600;border-radius:8px;text-decoration:none;font-size:0.85rem;">Launch calculator &rarr;</a>
+  <figcaption style="margin-top:0.75rem;font-size:0.75rem;color:#8E9196;">Source: <a href="https://techfusion-ventures.xyz/calculator" style="color:#E2E8F0;">Techfusion Automata (Pty) Ltd</a> (<a href="https://techfusion-ventures.xyz/research" style="color:#E2E8F0;">Methodology</a>)</figcaption>
+</figure>`;
+
+const INPUT_CLASS =
+  "w-full h-10 bg-background border border-surface-200 rounded-lg px-3 text-sm font-mono tabular-nums text-foreground focus:outline-none focus:border-accent-light focus-visible:ring-2 focus-visible:ring-accent-light/40 transition-colors";
+
+const FOCUS_RING =
+  "focus-visible:outline-2 focus-visible:outline-accent-light focus-visible:outline-offset-2";
 
 export default function CalculatorPage() {
-  const [inputs, setInputs] = useState<CalculatorInputs>(
-    SCENARIO_PRESETS[1].inputs
-  );
-  const [activePreset, setActivePreset] = useState<string>(
-    SCENARIO_PRESETS[1].id
-  );
-  const [copiedSummary, setCopiedSummary] = useState(false);
-  const [copiedEmbed, setCopiedEmbed] = useState(false);
+  const [currency, setCurrency] = useState<CurrencyCode>("ZAR");
+  const [scenario, setScenario] = useState<ScenarioMode>("conservative");
+  const [selectedPreset, setSelectedPreset] = useState<ScenarioPreset>(SCENARIO_PRESETS[0]);
+  const [inputs, setInputs] = useState<CalculatorInputs>(SCENARIO_PRESETS[0].inputsZar);
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
-  const results = useMemo(() => calculateEnterpriseRoi(inputs), [inputs]);
+  const [isEmailFormOpen, setIsEmailFormOpen] = useState(false);
+  const [leadEmail, setLeadEmail] = useState("");
+  const [leadName, setLeadName] = useState("");
+  const [leadOrganization, setLeadOrganization] = useState("");
+  const [isSubmittingLead, setIsSubmittingLead] = useState(false);
+  const [leadError, setLeadError] = useState<string | null>(null);
+  const [isLeadSubmitted, setIsLeadSubmitted] = useState(false);
+  const [isSummaryCopied, setIsSummaryCopied] = useState(false);
 
-  function handlePresetSelect(preset: (typeof SCENARIO_PRESETS)[number]) {
-    setActivePreset(preset.id);
-    setInputs(preset.inputs);
-    trackEvent("calculator_preset_select", {
-      preset_id: preset.id,
-    });
+  const [isEmbedVisible, setIsEmbedVisible] = useState(false);
+  const [isEmbedCopied, setIsEmbedCopied] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("embed") === "1" || window.location.hash === "#embed") {
+      setIsEmbedVisible(true);
+    }
+  }, []);
+
+  const results = useMemo(
+    () => calculateEnterpriseRoi(inputs, scenario),
+    [inputs, scenario]
+  );
+
+  const paybackLabel =
+    results.paybackMonths <= 0
+      ? "N/A"
+      : results.paybackMonths === 1
+        ? "~1 month"
+        : `~${results.paybackMonths} months`;
+
+  const hardPaybackLabel =
+    results.hardSavingsPaybackMonths <= 0
+      ? "N/A"
+      : results.hardSavingsPaybackMonths === 1
+        ? "~1 month"
+        : `~${results.hardSavingsPaybackMonths} months`;
+
+  function handlePresetSelect(preset: ScenarioPreset) {
+    setSelectedPreset(preset);
+    setInputs(convertCalculatorCurrency(preset.inputsZar, "ZAR", currency));
+    trackEvent("calculator_preset_select", { preset_id: preset.id, currency });
+  }
+
+  function handleCurrencyChange(nextCurrency: CurrencyCode) {
+    if (nextCurrency === currency) return;
+    setInputs((prev) => convertCalculatorCurrency(prev, currency, nextCurrency));
+    setCurrency(nextCurrency);
+    trackEvent("calculator_currency_change", { currency: nextCurrency });
+  }
+
+  function handleScenarioChange(nextScenario: ScenarioMode) {
+    setScenario(nextScenario);
+    trackEvent("calculator_scenario_change", { scenario: nextScenario });
   }
 
   function updateField(field: keyof CalculatorInputs, rawValue: string) {
-    setActivePreset("custom");
     const parsed = rawValue === "" ? 0 : Number(rawValue);
     setInputs((prev) => ({
       ...prev,
@@ -98,47 +202,94 @@ export default function CalculatorPage() {
     }));
   }
 
-  const citationSummaryText = `Enterprise AI & B-BBEE 135% ROI Estimate (Techfusion Automata Calculator): Automating ${results.clampedInputs.targetAutomationRatePct}% of ${results.clampedInputs.monthlyWorkflowVolume.toLocaleString("en-ZA")} monthly workflow runs reclaims ${results.annualHoursReclaimed.toLocaleString("en-ZA")} staff hours/year (${formatZar(results.annualLaborSavingsZar)} labor savings) and prevents ${(results.unguardedDefectCount - results.mcpHitlDefectCount).toLocaleString("en-ZA")} POPIA/audit compliance defects (${formatZar(results.annualComplianceRiskSavingsZar)} risk reduction), delivering a ${results.netRoiPct}% net 12-month ROI (${results.paybackMonths} mo payback) plus ${formatZar(results.bbbeeRecognizedSpendZar)} in B-BBEE Level 1 (135%) recognized procurement spend. Source: https://techfusion-ventures.xyz/calculator`;
+  const summaryPlainText = useMemo(() => {
+    const money = (n: number) => formatCurrencyAmount(n, currency);
+    return [
+      `Techfusion Automata — 12-Month Enterprise ROI & B-BBEE Estimate (${selectedPreset.label} | ${scenario} | ${currency})`,
+      `Inputs: ${results.clampedInputs.monthlyWorkflowVolume.toLocaleString("en-ZA")} items/mo, ${results.clampedInputs.manualMinutesPerRun} mins/item, ${money(results.clampedInputs.hourlyStaffCost)}/hr, ${money(results.clampedInputs.annualContractSpend)} annual budget.`,
+      `Direct staff capacity reclaimed: ${money(results.annualLaborSavings)}/yr (${results.annualHoursReclaimed.toLocaleString("en-ZA")} hrs at ${results.effectiveAutomationRatePct}% coverage).`,
+      `Estimated audit & rework avoidance: +${money(results.annualComplianceRiskSavings)}/yr (~${results.avoidedDefectCount.toLocaleString("en-ZA")} prevented errors).`,
+      `Combined 12-month impact: ${money(results.grossAnnualBenefit)}/yr (${results.grossReturnMultiple}x return, ${paybackLabel} payback).`,
+      `B-BBEE Level 1 (135%) recognized spend: ${money(results.bbbeeRecognizedSpend)} (+${money(results.bbbeeProcurementBonus)} surplus).`,
+    ].join("\n");
+  }, [selectedPreset.label, scenario, currency, results, paybackLabel]);
 
-  const embedSnippetCode = `<figure style="margin:1.5rem 0;padding:1.25rem;border:1px solid #1e293b;border-radius:12px;background:#0a0d12;color:#f1f5f9;font-family:system-ui,sans-serif;">
-  <h4 style="margin:0 0 0.5rem 0;color:#38bdf8;">Interactive Enterprise AI ROI &amp; B-BBEE 135% Procurement Calculator</h4>
-  <p style="margin:0 0 0.75rem 0;font-size:0.9rem;color:#94a3b8;">Estimate annual hours reclaimed, POPIA Section 71 HITL compliance defect reduction, and 135% B-BBEE Level 1 recognized procurement value.</p>
-  <a href="https://techfusion-ventures.xyz/calculator" target="_blank" rel="noopener" style="display:inline-block;padding:0.5rem 1rem;background:#38bdf8;color:#07090e;font-weight:600;border-radius:6px;text-decoration:none;font-size:0.85rem;">Launch Free Calculator &rarr;</a>
-  <figcaption style="margin-top:0.75rem;font-size:0.75rem;color:#64748b;">Source: <a href="https://techfusion-ventures.xyz/calculator" style="color:#38bdf8;">Techfusion Automata (Pty) Ltd — Enterprise AI &amp; Procurement Calculator</a> (Methodology: <a href="https://techfusion-ventures.xyz/research" style="color:#38bdf8;">/research</a>)</figcaption>
-</figure>`;
-
-  function copySummary() {
-    navigator.clipboard.writeText(citationSummaryText);
-    setCopiedSummary(true);
-    trackEvent("copy_calculator_summary", {
-      net_roi_pct: results.netRoiPct,
+  const prefilledBookingHref = useMemo(() => {
+    const money = (n: number) => formatCurrencyAmount(n, currency);
+    const scope = `${selectedPreset.label} (${currency}, ${scenario}) | ${results.clampedInputs.monthlyWorkflowVolume} items/mo, ${money(results.clampedInputs.annualContractSpend)} budget | Est. ${money(results.annualLaborSavings)}/yr labor + ${money(results.annualComplianceRiskSavings)}/yr rework`;
+    return getPrefilledBookingUrl({
+      utm_source: "techfusion-ventures.xyz",
+      utm_content: "calculator_results_cta",
+      a1: scope.slice(0, 240),
     });
-    setTimeout(() => setCopiedSummary(false), 2500);
+  }, [selectedPreset.label, currency, scenario, results]);
+
+  async function handleLeadSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLeadError(null);
+    setIsSubmittingLead(true);
+
+    try {
+      const response = await fetch("/api/calculator-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: leadEmail,
+          name: leadName || undefined,
+          organization: leadOrganization || undefined,
+          presetLabel: selectedPreset.label,
+          currency,
+          scenario,
+          summaryText: summaryPlainText,
+          blueprintSteps: selectedPreset.blueprintSteps,
+          bookingUrl: prefilledBookingHref,
+        }),
+      });
+
+      const payload = await response.json();
+      if (!response.ok || payload.status !== "success") {
+        setLeadError(payload.message || "Please enter a valid work email address.");
+        return;
+      }
+
+      setIsLeadSubmitted(true);
+      trackEvent("calculator_blueprint_requested", {
+        preset_id: selectedPreset.id,
+        currency,
+        scenario,
+        gross_return_multiple: results.grossReturnMultiple,
+      });
+    } catch {
+      setLeadError("Network error while preparing your breakdown. Please try again.");
+    } finally {
+      setIsSubmittingLead(false);
+    }
   }
 
-  function copyEmbed() {
-    navigator.clipboard.writeText(embedSnippetCode);
-    setCopiedEmbed(true);
-    trackEvent("copy_embed_widget", {
-      page: "/calculator",
-    });
-    setTimeout(() => setCopiedEmbed(false), 2500);
+  function handleCopySummary() {
+    navigator.clipboard.writeText(summaryPlainText);
+    setIsSummaryCopied(true);
+    trackEvent("copy_calculator_summary", { net_roi_pct: results.netRoiPct });
+    setTimeout(() => setIsSummaryCopied(false), 2500);
+  }
+
+  function handleCopyEmbed() {
+    navigator.clipboard.writeText(EMBED_SNIPPET_CODE);
+    setIsEmbedCopied(true);
+    trackEvent("copy_embed_widget", { page: "/calculator" });
+    setTimeout(() => setIsEmbedCopied(false), 2500);
   }
 
   const calculatorJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Enterprise AI ROI, POPIA Defect Reduction & B-BBEE 135% Procurement Calculator",
+    name: "Enterprise Automation ROI & B-BBEE 135% Procurement Calculator",
     url: "https://techfusion-ventures.xyz/calculator",
     applicationCategory: "BusinessApplication",
     operatingSystem: "All",
     description:
-      "Interactive buyer calculator estimating annual workflow automation savings, POPIA Section 71 HITL defect reduction, payback period, and B-BBEE Level 1 (135%) procurement value in ZAR.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "ZAR",
-    },
+      "Interactive enterprise calculator estimating annual staff hours reclaimed, audit rework avoidance, payback period, and B-BBEE Level 1 (135%) recognized procurement spend.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "ZAR" },
     provider: {
       "@type": "Organization",
       name: "Techfusion Automata (Pty) Ltd",
@@ -147,450 +298,584 @@ export default function CalculatorPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16 md:py-24 max-w-6xl">
+    <div className="container mx-auto px-4 sm:px-6 py-12 md:py-20 max-w-6xl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(calculatorJsonLd) }}
       />
 
-      {/* Header */}
-      <div className="max-w-3xl mb-12">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-surface-200 bg-surface-100/80 text-accent-light text-xs font-mono mb-4">
-          <Calculator className="w-3.5 h-3.5 text-accent-dark" />
-          <span>FREE INTERACTIVE BUYER &amp; SCM UTILITY</span>
-        </div>
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
-          Enterprise AI ROI &amp;{" "}
-          <span className="text-gradient">B-BBEE 135% Procurement</span>{" "}
-          Calculator
+      <header className="max-w-3xl mb-10">
+        <p className="font-mono text-xs text-accent-dark mb-3">
+          Enterprise ROI &amp; B-BBEE 135% estimator · Zero login
+        </p>
+        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground leading-[1.15] mb-3 text-balance">
+          Estimate the annual cost of manual document work and audit rework
         </h1>
-        <p className="text-foreground/70 text-base md:text-lg leading-relaxed">
-          Model the quantitative operational return of deploying deterministic
-          multi-agent AI (MCP), Intelligent Document Processing (IDP/OCR), and
-          POPIA Section 71 Human-in-the-Loop (HITL) guardrails—alongside your{" "}
-          <strong className="text-accent-light">
-            135% B-BBEE Level 1 procurement recognition value
-          </strong>{" "}
-          in South African Rand (ZAR). Grounded in our{" "}
+        <p className="text-sm sm:text-base text-accent-dark leading-relaxed">
+          Enter four operational figures to model staff capacity reclaimed, conservative error reduction, and 135% B-BBEE Level 1 procurement recognition. Grounded in our{" "}
+          <Link
+            href="/case-studies"
+            className="text-foreground underline underline-offset-4 hover:text-white transition-colors"
+          >
+            delivery dossiers
+          </Link>{" "}
+          and{" "}
           <Link
             href="/research"
-            className="text-accent-light underline underline-offset-4 hover:text-white"
+            className="text-foreground underline underline-offset-4 hover:text-white transition-colors"
           >
-            2026 Enterprise AI &amp; Governance Benchmark Study (/research)
+            methodology
           </Link>
           .
         </p>
+      </header>
+
+      <div
+        className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8"
+        role="group"
+        aria-label="Workflow profile presets"
+      >
+        {SCENARIO_PRESETS.map((preset) => {
+          const isSelected = selectedPreset.id === preset.id;
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => handlePresetSelect(preset)}
+              className={`text-left px-4 py-3.5 rounded-xl border transition-colors ${FOCUS_RING} ${
+                isSelected
+                  ? "bg-surface-100 border-accent-light/70"
+                  : "bg-background border-surface-200 hover:border-accent-dark/60"
+              }`}
+            >
+              <span className="block text-sm font-medium text-foreground">
+                {preset.label}
+              </span>
+              <span className="block text-xs text-accent-dark mt-0.5">
+                {preset.subtitle}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Scenario Preset Buttons */}
-      <div className="mb-10">
-        <span className="font-mono text-xs uppercase tracking-wider text-foreground/55 block mb-3">
-          Select Benchmark Mandate Preset or Customize Inputs Below:
-        </span>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {SCENARIO_PRESETS.map((preset) => {
-            const isSelected = activePreset === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => handlePresetSelect(preset)}
-                className={`text-left p-4 rounded-xl border transition-all ${
-                  isSelected
-                    ? "bg-surface-200/90 border-accent-light shadow-lg"
-                    : "bg-surface-100/40 border-surface-200 hover:border-accent-light/50"
-                }`}
-              >
-                <span className="font-mono text-[10px] text-accent-dark block">
-                  {preset.badge}
-                </span>
-                <span className="font-bold text-sm text-foreground mt-1 block">
-                  {preset.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Main Calculator Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Interactive Inputs */}
-        <div className="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-8 border border-surface-200 space-y-6">
-          <div className="flex items-center justify-between border-b border-surface-200 pb-4">
-            <h2 className="font-bold text-lg text-foreground">
-              1. Operational &amp; Mandate Inputs
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section className="lg:col-span-5 rounded-xl bg-surface-100/50 border border-surface-200 p-6 space-y-6">
+          <div className="flex items-center justify-between pb-4 border-b border-surface-200">
+            <h2 className="text-base font-medium text-foreground">
+              Operational inputs
             </h2>
-            <span className="font-mono text-xs text-accent-light">
-              ZAR / Monthly
-            </span>
+            <button
+              type="button"
+              onClick={() => handlePresetSelect(selectedPreset)}
+              className={`inline-flex items-center gap-1.5 text-xs text-accent-dark hover:text-foreground transition-colors rounded ${FOCUS_RING}`}
+            >
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
+              <span>Reset</span>
+            </button>
           </div>
 
-          {/* Field 1 */}
-          <div>
-            <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-              <label
-                htmlFor="monthlyWorkflowVolume"
-                className="font-medium text-foreground/85"
-              >
-                Monthly Workflow / Document Runs
-              </label>
-              <span className="font-mono text-accent-light">
-                {results.clampedInputs.monthlyWorkflowVolume.toLocaleString(
-                  "en-ZA"
-                )}{" "}
-                runs/mo
-              </span>
-            </div>
-            <input
-              id="monthlyWorkflowVolume"
-              type="number"
-              min={0}
-              max={10000000}
-              step={100}
-              value={inputs.monthlyWorkflowVolume}
-              onChange={(e) =>
-                updateField("monthlyWorkflowVolume", e.target.value)
-              }
-              className="w-full bg-surface-200/60 border border-surface-200 rounded-lg px-3.5 py-2.5 text-sm font-mono text-foreground focus:outline-none focus:border-accent-light"
-            />
-          </div>
-
-          {/* Field 2 */}
-          <div>
-            <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-              <label
-                htmlFor="manualMinutesPerRun"
-                className="font-medium text-foreground/85"
-              >
-                Manual Processing Time per Run (Minutes)
-              </label>
-              <span className="font-mono text-accent-light">
-                {results.clampedInputs.manualMinutesPerRun} mins
-              </span>
-            </div>
-            <input
-              id="manualMinutesPerRun"
-              type="number"
-              min={0}
-              max={10000}
-              step={1}
-              value={inputs.manualMinutesPerRun}
-              onChange={(e) =>
-                updateField("manualMinutesPerRun", e.target.value)
-              }
-              className="w-full bg-surface-200/60 border border-surface-200 rounded-lg px-3.5 py-2.5 text-sm font-mono text-foreground focus:outline-none focus:border-accent-light"
-            />
-          </div>
-
-          {/* Field 3 */}
-          <div>
-            <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-              <label
-                htmlFor="hourlyStaffCostZar"
-                className="font-medium text-foreground/85"
-              >
-                Fully Loaded Staff Cost (ZAR / Hour)
-              </label>
-              <span className="font-mono text-accent-light">
-                {formatZar(results.clampedInputs.hourlyStaffCostZar)}/hr
-              </span>
-            </div>
-            <input
-              id="hourlyStaffCostZar"
-              type="number"
-              min={0}
-              max={50000}
-              step={10}
-              value={inputs.hourlyStaffCostZar}
-              onChange={(e) =>
-                updateField("hourlyStaffCostZar", e.target.value)
-              }
-              className="w-full bg-surface-200/60 border border-surface-200 rounded-lg px-3.5 py-2.5 text-sm font-mono text-foreground focus:outline-none focus:border-accent-light"
-            />
-          </div>
-
-          {/* Field 4 */}
-          <div>
-            <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-              <label
-                htmlFor="targetAutomationRatePct"
-                className="font-medium text-foreground/85"
-              >
-                Target MCP + IDP Automation Rate (%)
-              </label>
-              <span className="font-mono text-emerald-400">
-                {results.clampedInputs.targetAutomationRatePct}%
-              </span>
-            </div>
-            <input
-              id="targetAutomationRatePct"
-              type="range"
-              min={0}
-              max={98}
-              value={results.clampedInputs.targetAutomationRatePct}
-              onChange={(e) =>
-                updateField("targetAutomationRatePct", e.target.value)
-              }
-              className="w-full accent-emerald-400 cursor-pointer"
-            />
-            <div className="flex justify-between text-[10px] font-mono text-foreground/45 mt-1">
-              <span>0% (Manual)</span>
-              <span>82% (MCP Benchmark)</span>
-              <span>98% (Max HITL Gate)</span>
+          <div className="space-y-2">
+            <span className="text-xs text-accent-dark block">Currency</span>
+            <div
+              className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-background border border-surface-200"
+              role="group"
+              aria-label="Select currency"
+            >
+              {CURRENCY_ORDER.map((code) => {
+                const isActive = currency === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleCurrencyChange(code)}
+                    className={`h-8 rounded-md text-xs font-mono transition-colors ${FOCUS_RING} ${
+                      isActive
+                        ? "bg-accent-light text-background font-medium"
+                        : "text-accent-dark hover:text-foreground"
+                    }`}
+                  >
+                    {CURRENCIES[code].label} ({CURRENCIES[code].symbol})
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Field 5 */}
-          <div>
-            <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-              <label
-                htmlFor="costPerComplianceDefectZar"
-                className="font-medium text-foreground/85"
-              >
-                Rework / Audit Cost per Compliance Defect (ZAR)
-              </label>
-              <span className="font-mono text-accent-light">
-                {formatZar(results.clampedInputs.costPerComplianceDefectZar)}
-              </span>
-            </div>
-            <input
-              id="costPerComplianceDefectZar"
-              type="number"
-              min={0}
-              max={1000000}
-              step={50}
-              value={inputs.costPerComplianceDefectZar}
-              onChange={(e) =>
-                updateField("costPerComplianceDefectZar", e.target.value)
-              }
-              className="w-full bg-surface-200/60 border border-surface-200 rounded-lg px-3.5 py-2.5 text-sm font-mono text-foreground focus:outline-none focus:border-accent-light"
-            />
-          </div>
-
-          {/* Field 6 */}
-          <div>
-            <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-              <label
-                htmlFor="annualContractSpendZar"
-                className="font-medium text-foreground/85"
-              >
-                Estimated Annual Project / Contract Spend (ZAR)
-              </label>
-              <span className="font-mono text-accent-light">
-                {formatZar(results.clampedInputs.annualContractSpendZar)}
-              </span>
-            </div>
-            <input
-              id="annualContractSpendZar"
-              type="number"
-              min={0}
-              max={500000000}
-              step={25000}
-              value={inputs.annualContractSpendZar}
-              onChange={(e) =>
-                updateField("annualContractSpendZar", e.target.value)
-              }
-              className="w-full bg-surface-200/60 border border-surface-200 rounded-lg px-3.5 py-2.5 text-sm font-mono text-foreground focus:outline-none focus:border-accent-light"
-            />
-          </div>
-        </div>
-
-        {/* Right Column: Live Calculated Outputs */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Primary KPI Output Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-6 rounded-2xl glass-panel border border-surface-200">
-              <span className="font-mono text-xs text-foreground/55 uppercase">
-                Gross Annual Operational Savings
-              </span>
-              <div className="font-mono text-3xl font-bold text-emerald-400 mt-2">
-                {formatZar(results.grossAnnualBenefitZar)}
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="monthlyWorkflowVolume" className="text-sm text-foreground">
+                  Monthly documents or cases
+                </label>
+                <span className="text-xs font-mono tabular-nums text-accent-dark shrink-0">
+                  {results.clampedInputs.monthlyWorkflowVolume.toLocaleString("en-ZA")}/mo
+                </span>
               </div>
-              <p className="text-xs text-foreground/65 mt-1.5">
-                {formatZar(results.annualLaborSavingsZar)} labor +{" "}
-                {formatZar(results.annualComplianceRiskSavingsZar)} defect
-                avoidance
-              </p>
+              <input
+                id="monthlyWorkflowVolume"
+                type="number"
+                min={0}
+                max={10000000}
+                step={100}
+                value={inputs.monthlyWorkflowVolume}
+                onChange={(e) => updateField("monthlyWorkflowVolume", e.target.value)}
+                className={INPUT_CLASS}
+              />
             </div>
 
-            <div className="p-6 rounded-2xl glass-panel border border-surface-200">
-              <span className="font-mono text-xs text-foreground/55 uppercase">
-                Net 12-Month ROI &amp; Payback
-              </span>
-              <div className="font-mono text-3xl font-bold text-accent-light mt-2">
-                {results.netRoiPct > 0 ? `+${results.netRoiPct}%` : `${results.netRoiPct}%`}
+            <div className="space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="manualMinutesPerRun" className="text-sm text-foreground">
+                  Manual handling time per item
+                </label>
+                <span className="text-xs font-mono tabular-nums text-accent-dark shrink-0">
+                  {results.clampedInputs.manualMinutesPerRun} min
+                </span>
               </div>
-              <p className="text-xs text-foreground/65 mt-1.5">
-                Payback Period:{" "}
-                <strong className="text-foreground">
-                  {results.paybackMonths > 0
-                    ? `${results.paybackMonths} months`
-                    : "N/A"}
-                </strong>{" "}
-                • Net Benefit: {formatZar(results.netAnnualBenefitZar)}
-              </p>
+              <input
+                id="manualMinutesPerRun"
+                type="number"
+                min={0}
+                max={10000}
+                step={1}
+                value={inputs.manualMinutesPerRun}
+                onChange={(e) => updateField("manualMinutesPerRun", e.target.value)}
+                className={INPUT_CLASS}
+              />
             </div>
 
-            <div className="p-6 rounded-2xl glass-panel border border-surface-200">
-              <span className="font-mono text-xs text-foreground/55 uppercase">
-                Annual Staff Capacity Reclaimed
-              </span>
-              <div className="font-mono text-2xl font-bold text-foreground mt-2">
-                {results.annualHoursReclaimed.toLocaleString("en-ZA")} hrs / yr
+            <div className="space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="hourlyStaffCost" className="text-sm text-foreground">
+                  Average hourly staff cost
+                </label>
+                <span className="text-xs font-mono tabular-nums text-accent-dark shrink-0">
+                  {formatCurrencyAmount(results.clampedInputs.hourlyStaffCost, currency)}/hr
+                </span>
               </div>
-              <p className="text-xs text-foreground/65 mt-1.5">
-                Reduced from{" "}
-                {results.annualManualHours.toLocaleString("en-ZA")} manual hours
-                (~{Math.round(results.annualHoursReclaimed / 1920)} FTEs freed)
-              </p>
+              <input
+                id="hourlyStaffCost"
+                type="number"
+                min={0}
+                max={100000}
+                step={currency === "ZAR" ? 20 : 5}
+                value={inputs.hourlyStaffCost}
+                onChange={(e) => updateField("hourlyStaffCost", e.target.value)}
+                className={INPUT_CLASS}
+              />
             </div>
 
-            <div className="p-6 rounded-2xl glass-panel border border-surface-200">
-              <span className="font-mono text-xs text-foreground/55 uppercase">
-                POPIA Sec 71 / Audit Defects Prevented
-              </span>
-              <div className="font-mono text-2xl font-bold text-emerald-400 mt-2">
-                {(
-                  results.unguardedDefectCount - results.mcpHitlDefectCount
-                ).toLocaleString("en-ZA")}{" "}
-                fewer errors/yr
+            <div className="space-y-1.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor="annualContractSpend" className="text-sm text-foreground">
+                  Estimated annual project budget
+                </label>
+                <span className="text-xs font-mono tabular-nums text-accent-dark shrink-0">
+                  {formatCurrencyAmount(results.clampedInputs.annualContractSpend, currency)}
+                </span>
               </div>
-              <p className="text-xs text-foreground/65 mt-1.5">
-                Drops from {results.unguardedDefectCount.toLocaleString("en-ZA")}{" "}
-                baseline defects to{" "}
-                {results.mcpHitlDefectCount.toLocaleString("en-ZA")} via HITL
-                gates
-              </p>
+              <input
+                id="annualContractSpend"
+                type="number"
+                min={0}
+                max={500000000}
+                step={currency === "ZAR" ? 25000 : 1000}
+                value={inputs.annualContractSpend}
+                onChange={(e) => updateField("annualContractSpend", e.target.value)}
+                className={INPUT_CLASS}
+              />
             </div>
           </div>
 
-          {/* B-BBEE Level 1 (135% Recognition) Procurement Card */}
-          <div className="p-6 sm:p-8 rounded-2xl glass-panel border border-emerald-500/30 bg-emerald-500/5">
-            <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase mb-2">
-              <ShieldCheck className="w-4 h-4" />
-              <span>
-                B-BBEE Level 1 EME (135% Procurement Recognition Multiplier)
-              </span>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-6 items-center mt-3">
-              <div>
-                <div className="text-xs text-foreground/65">
-                  Recognized B-BBEE Procurement Spend (1.35&times;)
+          <div className="pt-4 border-t border-surface-200">
+            <button
+              type="button"
+              aria-expanded={isAdvancedOpen}
+              aria-controls="ventures-advanced-settings"
+              onClick={() => setIsAdvancedOpen((prev) => !prev)}
+              className={`w-full flex items-center justify-between text-xs text-accent-dark hover:text-foreground py-1 transition-colors rounded ${FOCUS_RING}`}
+            >
+              <span>Advanced automation &amp; compliance assumptions</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${isAdvancedOpen ? "rotate-180" : ""}`}
+                strokeWidth={1.5}
+              />
+            </button>
+
+            {isAdvancedOpen && (
+              <div
+                id="ventures-advanced-settings"
+                className="mt-4 pt-4 border-t border-surface-200 space-y-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <label htmlFor="targetAutomationRatePct" className="text-foreground">
+                      Base automation coverage
+                    </label>
+                    <span className="font-mono tabular-nums text-accent-dark">
+                      {results.clampedInputs.targetAutomationRatePct}% (effective{" "}
+                      {results.effectiveAutomationRatePct}%)
+                    </span>
+                  </div>
+                  <input
+                    id="targetAutomationRatePct"
+                    type="range"
+                    min={0}
+                    max={90}
+                    value={results.clampedInputs.targetAutomationRatePct}
+                    onChange={(e) => updateField("targetAutomationRatePct", e.target.value)}
+                    className="w-full accent-accent-light cursor-pointer"
+                  />
+                  <div className="flex justify-between text-xs font-mono text-accent-dark">
+                    <span>0%</span>
+                    <span>60% typical</span>
+                    <span>90%</span>
+                  </div>
                 </div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-accent-light mt-1">
-                  {formatZar(results.bbbeeRecognizedSpendZar)}
+
+                <div className="space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-2 text-xs">
+                    <label htmlFor="costPerComplianceDefect" className="text-foreground">
+                      Rework or audit cost per error
+                    </label>
+                    <span className="font-mono tabular-nums text-accent-dark">
+                      {formatCurrencyAmount(results.clampedInputs.costPerComplianceDefect, currency)}
+                    </span>
+                  </div>
+                  <input
+                    id="costPerComplianceDefect"
+                    type="number"
+                    min={0}
+                    max={5000000}
+                    step={currency === "ZAR" ? 100 : 25}
+                    value={inputs.costPerComplianceDefect}
+                    onChange={(e) => updateField("costPerComplianceDefect", e.target.value)}
+                    className={INPUT_CLASS}
+                  />
                 </div>
               </div>
-              <div>
-                <div className="text-xs text-foreground/65">
-                  Preferential Scorecard Surplus (+35% Bonus)
-                </div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">
-                  +{formatZar(results.bbbeeProcurementBonusZar)}
-                </div>
-              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="lg:col-span-7 rounded-xl bg-surface-100/50 border border-surface-200 p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-surface-200">
+            <h2 className="text-base font-medium text-foreground">
+              12-month financial impact
+            </h2>
+            <div
+              className="inline-grid grid-cols-3 gap-1 p-1 rounded-lg bg-background border border-surface-200 self-start sm:self-auto"
+              role="group"
+              aria-label="Select projection scenario"
+            >
+              {SCENARIO_OPTIONS.map((option) => {
+                const isActive = scenario === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleScenarioChange(option.id)}
+                    className={`h-7 px-3 rounded-md text-xs font-mono transition-colors ${FOCUS_RING} ${
+                      isActive
+                        ? "bg-accent-light text-background font-medium"
+                        : "text-accent-dark hover:text-foreground"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-xs text-foreground/65 mt-4 leading-relaxed">
-              Because Techfusion Automata (Pty) Ltd is a 100% Black-Owned B-BBEE
-              Level 1 Contributor, every Rand of your{" "}
-              {formatZar(results.clampedInputs.annualContractSpendZar)} mandate
-              counts as{" "}
-              <strong>{formatZar(results.bbbeeRecognizedSpendZar)}</strong>{" "}
-              toward your organization&apos;s Preferential Procurement scorecard.
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-surface-200">
+            <div>
+              <p className="text-xs text-accent-dark mb-1">
+                Estimated annual operational impact
+              </p>
+              <div className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums text-foreground tracking-tight">
+                {formatCurrencyAmount(results.grossAnnualBenefit, currency)}
+                <span className="text-sm font-normal text-accent-dark"> / yr</span>
+              </div>
+              <p className="text-xs text-accent-dark mt-1.5 font-mono tabular-nums">
+                {results.netRoiPct > 0 ? `+${results.netRoiPct}%` : `${results.netRoiPct}%`} net ROI ·{" "}
+                {formatCurrencyAmount(results.grossMonthlyBenefit, currency)}/mo
+              </p>
+            </div>
+            <div className="sm:text-right font-mono tabular-nums">
+              <p className="text-xs text-accent-dark">Payback period</p>
+              <p className="text-lg font-medium text-emerald-400 whitespace-nowrap mt-0.5">
+                {paybackLabel} ({results.grossReturnMultiple}x)
+              </p>
+            </div>
+          </div>
+
+          <div className="divide-y divide-surface-200">
+            <div className="pb-4 flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-sm font-medium text-foreground">
+                  Direct staff capacity reclaimed
+                </p>
+                <p className="text-xs text-accent-dark leading-relaxed">
+                  {results.annualHoursReclaimed.toLocaleString("en-ZA")} hours/yr ({results.effectiveAutomationRatePct}% of{" "}
+                  {results.annualManualHours.toLocaleString("en-ZA")} manual hours). Covers budget on its own in{" "}
+                  <span className="text-foreground tabular-nums">{hardPaybackLabel}</span>.
+                </p>
+              </div>
+              <span className="font-mono text-sm font-medium tabular-nums text-foreground shrink-0">
+                +{formatCurrencyAmount(results.annualLaborSavings, currency)}/yr
+              </span>
+            </div>
+
+            <div className="py-4 flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-sm font-medium text-foreground">
+                  Estimated audit &amp; rework avoidance
+                </p>
+                <p className="text-xs text-accent-dark leading-relaxed">
+                  ~{results.avoidedDefectCount.toLocaleString("en-ZA")} prevented data and compliance errors/yr via automated validation and human sign-off gates (down from{" "}
+                  {results.unguardedDefectCount.toLocaleString("en-ZA")}).
+                </p>
+              </div>
+              <span className="font-mono text-sm font-medium tabular-nums text-foreground shrink-0">
+                +{formatCurrencyAmount(results.annualComplianceRiskSavings, currency)}/yr
+              </span>
+            </div>
+
+            <div className="pt-4 flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-sm font-medium text-foreground">
+                  B-BBEE Level 1 (135%) procurement value
+                </p>
+                <p className="text-xs text-accent-dark leading-relaxed">
+                  100% Black-Owned EME recognition adds{" "}
+                  <span className="text-emerald-400 font-mono tabular-nums">
+                    +{formatCurrencyAmount(results.bbbeeProcurementBonus, currency)}
+                  </span>{" "}
+                  preferential procurement surplus on your scorecard.
+                </p>
+              </div>
+              <span className="font-mono text-sm font-medium tabular-nums text-foreground shrink-0">
+                {formatCurrencyAmount(results.bbbeeRecognizedSpend, currency)}
+              </span>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-surface-200 text-xs leading-relaxed">
+            <p className="text-foreground/90">
+              <span className="text-accent-dark">Verified benchmark:</span>{" "}
+              {selectedPreset.benchmark.summary}
+            </p>
+            <p className="text-accent-dark font-mono mt-1">
+              {selectedPreset.benchmark.attribution} ·{" "}
+              <Link
+                href="/case-studies"
+                className="text-foreground underline underline-offset-4 hover:text-white transition-colors"
+              >
+                Read dossiers
+              </Link>
             </p>
           </div>
 
-          {/* Action Strip: Copy Summary & Prefilled Consultation */}
-          <div className="p-6 rounded-2xl glass-panel border border-surface-200 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs uppercase text-accent-dark">
-                Quotable Business Case Summary
-              </span>
+          <div className="pt-4 border-t border-surface-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              href={prefilledBookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`h-11 px-4 rounded-lg bg-accent-light text-background font-medium text-sm hover:bg-white transition-colors inline-flex items-center justify-center gap-2 ${FOCUS_RING}`}
+            >
+              <span>Book 30-min scoping call</span>
+              <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+            </a>
+            <button
+              type="button"
+              aria-expanded={isEmailFormOpen}
+              aria-controls="ventures-email-blueprint-panel"
+              onClick={() => setIsEmailFormOpen((prev) => !prev)}
+              className={`h-11 px-4 rounded-lg bg-background text-foreground font-medium text-sm border border-surface-200 hover:border-accent-dark transition-colors inline-flex items-center justify-center gap-2 ${FOCUS_RING}`}
+            >
+              <Mail className="w-4 h-4 shrink-0 text-accent-dark" strokeWidth={1.5} />
+              <span>Email breakdown &amp; blueprint</span>
+            </button>
+          </div>
+
+          {isEmailFormOpen && (
+            <div
+              id="ventures-email-blueprint-panel"
+              className="p-5 rounded-lg bg-background border border-surface-200 space-y-4"
+            >
+              {!isLeadSubmitted ? (
+                <form onSubmit={handleLeadSubmit} className="space-y-4">
+                  <div>
+                    <h3 className="text-sm font-medium text-foreground">
+                      Email your 1-page summary and sample blueprint
+                    </h3>
+                    <p className="text-xs text-accent-dark mt-1">
+                      Receive your figures, B-BBEE 135% calculation, and a 4-step architecture overview to share internally.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="sm:col-span-2 space-y-1">
+                      <label htmlFor="venturesLeadEmail" className="text-xs text-foreground block">
+                        Work email
+                      </label>
+                      <input
+                        id="venturesLeadEmail"
+                        type="email"
+                        required
+                        placeholder="you@organization.co.za"
+                        value={leadEmail}
+                        onChange={(e) => setLeadEmail(e.target.value)}
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="venturesLeadName" className="text-xs text-accent-dark block">
+                        Name (optional)
+                      </label>
+                      <input
+                        id="venturesLeadName"
+                        type="text"
+                        placeholder="Thabo"
+                        value={leadName}
+                        onChange={(e) => setLeadName(e.target.value)}
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="venturesLeadOrg" className="text-xs text-accent-dark block">
+                        Organization (optional)
+                      </label>
+                      <input
+                        id="venturesLeadOrg"
+                        type="text"
+                        placeholder="Gauteng Logistics"
+                        value={leadOrganization}
+                        onChange={(e) => setLeadOrganization(e.target.value)}
+                        className={INPUT_CLASS}
+                      />
+                    </div>
+                  </div>
+
+                  {leadError && (
+                    <p className="text-xs text-red-400" role="alert">
+                      {leadError}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs text-accent-dark">
+                      POPIA compliant · Unsubscribe anytime
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={isSubmittingLead}
+                      className={`h-9 px-4 rounded-lg bg-accent-light hover:bg-white text-background font-medium text-xs transition-colors disabled:opacity-60 ${FOCUS_RING}`}
+                    >
+                      {isSubmittingLead ? "Sending..." : "Send breakdown & blueprint"}
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-sm font-medium text-foreground">
+                      {`Sent — Your ${selectedPreset.label} summary & blueprint`}
+                    </h3>
+                    <p className="text-xs text-accent-dark mt-0.5">
+                      Dispatched to <span className="text-foreground">{leadEmail}</span>. Copy or print your 1-page summary below.
+                    </p>
+                  </div>
+
+                  <ol className="space-y-1.5 text-xs text-foreground/90 list-decimal list-inside border-t border-surface-200 pt-3">
+                    {selectedPreset.blueprintSteps.map((step, idx) => (
+                      <li key={idx}>{step}</li>
+                    ))}
+                  </ol>
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopySummary}
+                      className={`h-9 px-3 rounded-lg bg-surface-100 hover:border-accent-dark border border-surface-200 text-xs font-mono text-foreground inline-flex items-center gap-1.5 transition-colors ${FOCUS_RING}`}
+                    >
+                      {isSummaryCopied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" strokeWidth={1.5} />
+                          <span>Copied summary</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-accent-dark" strokeWidth={1.5} />
+                          <span>Copy CFO summary</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className={`h-9 px-3 rounded-lg bg-surface-100 hover:border-accent-dark border border-surface-200 text-xs font-mono text-foreground inline-flex items-center gap-1.5 transition-colors ${FOCUS_RING}`}
+                    >
+                      <Printer className="w-3.5 h-3.5 text-accent-dark" strokeWidth={1.5} />
+                      <span>Print / Save PDF</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-accent-dark">
+            <span>Calendly pre-fills your figures automatically.</span>
+            <Link
+              href="/research"
+              className="text-foreground underline underline-offset-4 hover:text-white transition-colors"
+            >
+              View methodology
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      {isEmbedVisible && (
+        <section id="embed" className="mt-12 pt-8 border-t border-surface-200">
+          <div className="rounded-xl bg-surface-100/50 border border-surface-200 p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+              <div>
+                <p className="font-mono text-xs text-accent-dark">Publisher embed</p>
+                <h2 className="text-base font-medium text-foreground mt-0.5">
+                  Embed this calculator on your site
+                </h2>
+              </div>
               <button
                 type="button"
-                onClick={copySummary}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-200 hover:bg-accent-light hover:text-background text-xs font-mono text-accent-light transition-colors"
+                onClick={handleCopyEmbed}
+                className={`h-9 px-4 rounded-lg bg-accent-light text-background font-mono text-xs font-medium hover:bg-white transition-colors inline-flex items-center gap-2 shrink-0 self-start sm:self-auto ${FOCUS_RING}`}
               >
-                {copiedSummary ? (
+                {isEmbedCopied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Copied to Clipboard</span>
+                    <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>Copied HTML</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy ROI Summary</span>
+                    <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>Copy embed HTML</span>
                   </>
                 )}
               </button>
             </div>
-            <p className="text-xs text-foreground/75 font-mono bg-background/60 p-3.5 rounded-xl border border-surface-200/70 leading-relaxed">
-              {citationSummaryText}
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/contact?service=automation-ai"
-                className="px-5 py-3 rounded-full bg-accent-light text-background font-semibold text-xs font-mono uppercase tracking-wider hover:bg-white transition-colors inline-flex items-center gap-2"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                Validate This Scope With Our Architects
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                href="/research"
-                className="px-5 py-3 rounded-full bg-surface-200 text-foreground font-mono text-xs hover:border-accent-light border border-surface-200 transition-colors inline-flex items-center gap-2"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-accent-light" />
-                Inspect Benchmark Methodology (/research)
-              </Link>
-            </div>
+            <pre className="text-xs font-mono bg-background p-4 rounded-lg border border-surface-200 overflow-x-auto text-accent-dark whitespace-pre-wrap">
+              {EMBED_SNIPPET_CODE}
+            </pre>
           </div>
-        </div>
-      </div>
-
-      {/* Embed & Citation Widget (Tactics 43 & 55) */}
-      <section className="mt-16 pt-12 border-t border-surface-200">
-        <div className="glass-panel rounded-2xl p-6 sm:p-8 border border-surface-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-accent-light font-mono text-xs mb-1">
-                <Code2 className="w-4 h-4" />
-                <span>PUBLISHER &amp; GUIDE EMBED WIDGET</span>
-              </div>
-              <h2 className="text-xl font-bold text-foreground">
-                Embed or Cite This Calculator in Your Guide
-              </h2>
-              <p className="text-xs sm:text-sm text-foreground/65 mt-1">
-                Writing a guide on South African AI governance, POPIA Section 71
-                compliance, or B-BBEE IT procurement? Copy the HTML snippet
-                below to give your readers direct access with source
-                attribution.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={copyEmbed}
-              className="px-4 py-2.5 rounded-lg bg-accent-light text-background font-mono text-xs font-semibold hover:bg-white transition-colors inline-flex items-center gap-2 shrink-0"
-            >
-              {copiedEmbed ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  <span>HTML Snippet Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4" />
-                  <span>Copy Embed HTML</span>
-                </>
-              )}
-            </button>
-          </div>
-          <pre className="text-[11px] font-mono bg-background/80 p-4 rounded-xl border border-surface-200 overflow-x-auto text-foreground/75">
-            {embedSnippetCode}
-          </pre>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

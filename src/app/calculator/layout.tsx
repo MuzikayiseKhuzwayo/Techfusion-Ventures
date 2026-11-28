@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title:
-    "Enterprise AI ROI & B-BBEE 135% Procurement Calculator",
+  title: "Enterprise Automation ROI & B-BBEE 135% Procurement Calculator",
   description:
-    "Free interactive buyer calculator to estimate annual workflow automation savings, POPIA Section 71 HITL defect reduction, payback period, and B-BBEE Level 1 (135% procurement recognition) value in ZAR.",
+    "Estimate what manual document processing, case handling, and audit rework cost your organization in ZAR, USD, GBP, or EUR—plus your 135% B-BBEE Level 1 procurement recognition value.",
   alternates: {
     canonical: "https://techfusion-ventures.xyz/calculator",
   },
   openGraph: {
     title:
-      "Enterprise AI ROI & B-BBEE 135% Procurement Calculator | Techfusion Automata",
+      "Enterprise Automation ROI & B-BBEE 135% Procurement Calculator | Techfusion Automata",
     description:
-      "Calculate your annual hours reclaimed, POPIA compliance risk reduction, net 12-month ROI, and 135% B-BBEE Level 1 procurement recognition value.",
+      "Plug in four operational numbers to estimate direct staff hours reclaimed, conservative audit rework avoidance, payback period, and 135% B-BBEE Level 1 procurement value.",
     url: "https://techfusion-ventures.xyz/calculator",
     siteName: "Techfusion Automata (Pty) Ltd",
     type: "website",
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
         url: "/techfusion_automata_jpg.jpeg",
         width: 1200,
         height: 630,
-        alt: "Techfusion Automata Enterprise AI & B-BBEE 135% Calculator",
+        alt: "Techfusion Automata Enterprise ROI & B-BBEE 135% Calculator",
       },
     ],
   },
