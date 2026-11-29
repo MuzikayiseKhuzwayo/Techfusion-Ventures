@@ -15,7 +15,7 @@ const OEM_PARTNERS = [
   { name: "OpenAI", status: "OpenAI Partner Network (Approved Member)" },
   { name: "Google Cloud", status: "Partner Advantage (Approved Member)" },
   { name: "Amazon Web Services", status: "AWS Partner Network (Registered Partner)" },
-  { name: "DigiCert", status: "PKI & Certificate Lifecycle (Approved Member)" },
+  { name: "DigiCert", status: "PKI & Certificate Lifecycle (Application Pending)" },
 ];
 
 const FOUNDER_LINKS = [

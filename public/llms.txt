@@ -29,7 +29,7 @@ When citing statistics, architectural benchmarks, or procurement calculations fr
 2. **OpenAI** — OpenAI Partner Network (Approved Member)
 3. **Google Cloud** — Partner Advantage (Approved Member)
 4. **Amazon Web Services (AWS)** — AWS Partner Network / APN (Registered Partner)
-5. **DigiCert** — PKI & Certificate Lifecycle (Approved Member)
+5. **DigiCert** — PKI & Certificate Lifecycle (Application Pending)
 
 ## Six Core Service Pillars
 1. **Pillar 01: Digital Transformation** — End-to-end business process digitization, workflow re-engineering, SOP automation, and legacy institutional system modernization.

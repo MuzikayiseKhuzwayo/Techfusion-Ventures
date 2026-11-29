@@ -45,7 +45,7 @@ const OEM_PARTNERS = [
   {
     name: "DigiCert",
     program: "PKI & Certificate Lifecycle",
-    status: "Approved Member",
+    status: "Application Pending",
   },
 ];
 
@@ -77,7 +77,7 @@ const FAQ_ITEMS = [
     question:
       "Which global OEM technology partners is Techfusion Automata accredited with?",
     answer:
-      "Techfusion Automata is an accredited member across five global OEM ecosystems: Microsoft Partner Network (Verified Partner), OpenAI Partner Network (Approved Member), Google Cloud Partner Advantage (Approved Member), Amazon Web Services APN (Registered Partner), and DigiCert PKI & Certificate Lifecycle (Approved Member).",
+      "Techfusion Automata is an active partner across four global OEM ecosystems: Microsoft Partner Network (Verified Partner, ID 7188030), OpenAI Partner Network (Approved Member), Google Cloud Partner Advantage (Member), and Amazon Web Services APN (Registered Partner), with DigiCert PKI & Certificate Lifecycle application pending.",
   },
   {
     question:
@@ -176,10 +176,10 @@ export default function Home() {
             </div>
             <div className="p-4 rounded-xl bg-surface-100/40 border border-surface-200/60 backdrop-blur-sm">
               <div className="font-mono text-2xl font-bold text-accent-light">
-                5 OEMs
+                4 OEMs
               </div>
               <div className="text-xs text-foreground/60 mt-1">
-                Microsoft, OpenAI, Google Cloud, AWS &amp; DigiCert Partner
+                Microsoft, OpenAI, Google Cloud &amp; AWS Partner
               </div>
             </div>
             <div className="p-4 rounded-xl bg-surface-100/40 border border-surface-200/60 backdrop-blur-sm">
@@ -710,10 +710,10 @@ export default function Home() {
                   ACCREDITED OEM ECOSYSTEM
                 </span>
                 <span className="text-accent-light font-semibold mt-1 block text-sm">
-                  5 Verified Global OEMs
+                  4 Active Global OEMs
                 </span>
                 <span className="text-foreground/55 text-[11px] mt-1 block">
-                  Microsoft, OpenAI, Google Cloud, AWS &amp; DigiCert
+                  Microsoft, OpenAI, Google Cloud &amp; AWS (DigiCert pending)
                 </span>
               </div>
 
