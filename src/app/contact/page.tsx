@@ -363,8 +363,13 @@ export default function ContactPage() {
     <div className="container mx-auto px-4 py-24 min-h-[80vh] flex items-center justify-center">
       <Suspense
         fallback={
-          <div className="w-full max-w-2xl glass-panel rounded-2xl p-12 text-center text-foreground/60">
-            Loading inquiry form...
+          <div className="w-full max-w-2xl glass-panel rounded-2xl p-12 text-center">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4">
+              Initiate Engagement
+            </h1>
+            <p className="text-foreground/60 text-sm">
+              Loading inquiry form...
+            </p>
           </div>
         }
       >

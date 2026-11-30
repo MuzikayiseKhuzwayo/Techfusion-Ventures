@@ -1,0 +1,35 @@
+{
+  "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-research-v1.json",
+  "version": "2026-11-30",
+  "provider": "Techfusion Automata (Pty) Ltd",
+  "canonical_url": "https://techfusion-ventures.xyz/research",
+  "publications_and_studies": [
+    {
+      "id": "popia-sec71-deterministic-mcp",
+      "title": "Why Enterprise AI Fails Auditability—and How Deterministic MCP & POPIA Sec 71 Guardrails Reduce Compliance Defects",
+      "url": "https://techfusion-ventures.xyz/research",
+      "status": "methodology_under_revision",
+      "disclosure": "Historical synthetic benchmark counts are under revision; public documentation focuses on verifiable POPIA Section 71 compliance architecture and production client case studies."
+    },
+    {
+      "id": "local-healthcare-paid-acquisition-2026",
+      "title": "Why Paid Acquisition Is Broken for Local Healthcare: Field Data From 179 Dental Advertisers",
+      "url": "https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026",
+      "status": "published_field_data"
+    }
+  ],
+  "production_case_studies": [
+    "https://techfusion-ventures.xyz/case-studies/managed-production-crm",
+    "https://techfusion-ventures.xyz/case-studies/dubstrata-risk-intelligence-platform",
+    "https://techfusion-ventures.xyz/case-studies/henry-cumines-oms-automation",
+    "https://techfusion-ventures.xyz/case-studies/ai-sports-sweden-cv-analytics",
+    "https://techfusion-ventures.xyz/case-studies/oakfloors-ny-showroom-voice-ai",
+    "https://techfusion-ventures.xyz/case-studies/rollin-mopeds-edge-iot-voice-ai"
+  ],
+  "interactive_tools": [
+    {
+      "name": "Annual Manual Document & Audit Rework Cost Calculator",
+      "url": "https://techfusion-ventures.xyz/calculator"
+    }
+  ]
+}
