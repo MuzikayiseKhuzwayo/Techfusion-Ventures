@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { INSIGHTS } from "@/lib/insights";
+import { BLUEPRINTS_CATALOG } from "@/lib/blueprints-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://techfusion-ventures.xyz";
@@ -18,6 +19,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(dispatch.publishedAt),
     changeFrequency: "monthly",
     priority: 0.9,
+  }));
+
+  const blueprintRoutes: MetadataRoute.Sitemap = Object.keys(
+    BLUEPRINTS_CATALOG
+  ).map((keyword) => ({
+    url: `${baseUrl}/blueprints/${keyword.toLowerCase()}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.75,
   }));
 
   return [
@@ -47,6 +57,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.95,
     },
+    {
+      url: `${baseUrl}/blueprints`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...blueprintRoutes,
     {
       url: `${baseUrl}/research`,
       lastModified,

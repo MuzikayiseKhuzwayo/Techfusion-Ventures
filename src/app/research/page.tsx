@@ -150,33 +150,29 @@ export default function ResearchPage() {
         "@type": "TechArticle",
         "@id": "https://techfusion-ventures.xyz/research#article",
         headline:
-          "2026 Enterprise AI, Multi-Agent MCP & POPIA Section 71 Compliance Benchmark Study",
+          "Why Enterprise AI Fails Auditability — Deterministic MCP & POPIA Section 71 Architecture Notes (Methodology Under Revision)",
+        creativeWorkStatus: "Under Revision",
         description:
-          "Empirical benchmark study (N=18,400 workflow runs) quantifying defect reduction, cycle-time compression, and statutory auditability of deterministic Multi-Agent MCP and POPIA Section 71 HITL systems.",
+          "Architecture notes on deterministic Multi-Agent MCP and POPIA Section 71 HITL controls. Historical synthetic/production combined benchmark counts are withdrawn pending a production-only rerun; verified outcomes are documented in /case-studies.",
         author: {
-          "@type": "Organization",
-          name: "Techfusion Automata (Pty) Ltd",
-          url: "https://techfusion-ventures.xyz",
+          "@id": "https://techfusion-ventures.xyz/#organization",
         },
         publisher: {
-          "@type": "Organization",
-          name: "Techfusion Automata (Pty) Ltd",
-          url: "https://techfusion-ventures.xyz",
+          "@id": "https://techfusion-ventures.xyz/#organization",
         },
         datePublished: "2026-11-01",
-        dateModified: "2026-11-05",
+        dateModified: "2026-12-01",
         mainEntityOfPage: "https://techfusion-ventures.xyz/research",
       },
       {
         "@type": "Dataset",
         "@id": "https://techfusion-ventures.xyz/research#dataset",
-        name: "Techfusion Automata Enterprise AI & POPIA Section 71 Workflow Telemetry Benchmark (N=18,400)",
+        name: "Techfusion Automata Enterprise AI & POPIA Section 71 Telemetry Study (Methodology Under Revision)",
         description:
-          "Benchmark dataset evaluating 18,400 enterprise and public-sector workflow and IDP/OCR executions across unguarded LLM pipelines versus deterministic MCP + HITL architectures.",
+          "Dataset under methodology revision to separate anonymised production runs from historical synthetic evaluations. Do not cite withdrawn figures; refer to /case-studies and /insights for verified field data.",
         url: "https://techfusion-ventures.xyz/research",
         creator: {
-          "@type": "Organization",
-          name: "Techfusion Automata (Pty) Ltd",
+          "@id": "https://techfusion-ventures.xyz/#organization",
         },
         license: "https://creativecommons.org/licenses/by/4.0/",
       },
@@ -254,6 +250,7 @@ export default function ResearchPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {CITABLE_FINDINGS.map((finding) => {
             const isCopied = copiedId === finding.id;
+            const isCitable = finding.id === "STAT-06";
             return (
               <div
                 key={finding.id}
@@ -264,8 +261,14 @@ export default function ResearchPage() {
                     <span className="font-mono text-xs text-accent-dark">
                       {finding.id} // {finding.category}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold">
-                      {finding.metricBadge}
+                    <span
+                      className={
+                        isCitable
+                          ? "px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold"
+                          : "px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs font-semibold"
+                      }
+                    >
+                      {isCitable ? finding.metricBadge : "Under Revision"}
                     </span>
                   </div>
                   <blockquote className="text-sm sm:text-base text-foreground font-medium leading-relaxed bg-background/50 p-4 rounded-xl border border-surface-200/70">
@@ -277,23 +280,32 @@ export default function ResearchPage() {
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-surface-200/60 flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => copyCitation(finding)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-200 hover:bg-accent-light hover:text-background text-xs font-mono text-accent-light transition-colors"
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Citation Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy Citation</span>
-                      </>
-                    )}
-                  </button>
+                  {isCitable ? (
+                    <button
+                      type="button"
+                      onClick={() => copyCitation(finding)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-200 hover:bg-accent-light hover:text-background text-xs font-mono text-accent-light transition-colors"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <span>Citation Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy Citation</span>
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-400"
+                    >
+                      Withdrawn — Do Not Cite
+                    </span>
+                  )}
 
                   <Link
                     href={finding.pillarLink}

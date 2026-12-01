@@ -4,16 +4,66 @@ import { ArrowUpRight } from "lucide-react";
 import { BLUEPRINTS_CATALOG } from "@/lib/blueprints-catalog";
 
 export const metadata: Metadata = {
-  title: "Architecture Blueprints Library (97 Systems) | Techfusion Automata",
+  title: "Architecture Blueprints Library (97 Systems)",
   description:
-    "Explore 97 deterministic B2B automation, ERP/CRM integration, and sovereign AI engineering blueprints.",
+    "Explore 97 deterministic B2B automation, ERP/CRM integration, and sovereign AI engineering blueprints by Techfusion Automata (Pty) Ltd.",
+  alternates: {
+    canonical: "https://techfusion-ventures.xyz/blueprints",
+  },
+  openGraph: {
+    title: "Architecture Blueprints Library (97 Systems) | Techfusion Automata (Pty) Ltd",
+    description:
+      "Explore 97 deterministic B2B automation, ERP/CRM integration, and sovereign AI engineering blueprints.",
+    url: "https://techfusion-ventures.xyz/blueprints",
+    type: "website",
+  },
 };
 
 export default function BlueprintsIndexPage() {
   const entries = Object.values(BLUEPRINTS_CATALOG);
+  const blueprintsIndexJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://techfusion-ventures.xyz/blueprints#collection",
+        url: "https://techfusion-ventures.xyz/blueprints",
+        name: "97 Production Architecture Blueprints",
+        description:
+          "Catalogue of 97 deterministic B2B automation, ERP/CRM integration, and sovereign AI blueprints.",
+        inLanguage: "en-ZA",
+        isPartOf: { "@id": "https://techfusion-ventures.xyz/#website" },
+        publisher: { "@id": "https://techfusion-ventures.xyz/#organization" },
+        numberOfItems: entries.length,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://techfusion-ventures.xyz",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blueprints",
+            item: "https://techfusion-ventures.xyz/blueprints",
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <main className="min-h-screen bg-[#0B0B0C] px-5 pt-28 pb-24 text-slate-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blueprintsIndexJsonLd),
+        }}
+      />
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 max-w-3xl">
           <div className="text-xs font-bold tracking-widest text-emerald-400 uppercase">

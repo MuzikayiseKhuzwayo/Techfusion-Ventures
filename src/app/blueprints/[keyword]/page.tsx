@@ -22,11 +22,24 @@ export async function generateMetadata({
   const { keyword } = await params;
   const bp = getBlueprintByKeyword(keyword);
   if (!bp) {
-    return { title: "Blueprint Not Found | Techfusion Automata" };
+    return {
+      title: "Blueprint Not Found",
+      robots: { index: false, follow: false },
+    };
   }
+  const canonicalUrl = `https://techfusion-ventures.xyz/blueprints/${bp.keyword.toLowerCase()}`;
   return {
-    title: `${bp.keyword} Blueprint — ${bp.title} | Techfusion Automata`,
+    title: `${bp.keyword} Blueprint — ${bp.title}`,
     description: bp.outcome,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: `${bp.keyword} Blueprint — ${bp.title}`,
+      description: bp.outcome,
+      url: canonicalUrl,
+      type: "article",
+    },
   };
 }
 
@@ -41,8 +54,54 @@ export default async function BlueprintDetailPage({
     notFound();
   }
 
+  const canonicalUrl = `https://techfusion-ventures.xyz/blueprints/${blueprint.keyword.toLowerCase()}`;
+  const blueprintJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${canonicalUrl}#article`,
+        headline: blueprint.title,
+        alternativeHeadline: blueprint.systemName,
+        description: blueprint.outcome,
+        articleSection: blueprint.clusterLabel,
+        inLanguage: "en-ZA",
+        author: { "@id": "https://techfusion-ventures.xyz/#founder" },
+        publisher: { "@id": "https://techfusion-ventures.xyz/#organization" },
+        mainEntityOfPage: canonicalUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://techfusion-ventures.xyz",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blueprints",
+            item: "https://techfusion-ventures.xyz/blueprints",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: blueprint.keyword,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#0B0B0C] px-5 pt-28 pb-24 text-slate-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blueprintJsonLd) }}
+      />
       <div className="mx-auto max-w-6xl">
         <Link
           href="/blueprints"
@@ -90,6 +149,18 @@ export default async function BlueprintDetailPage({
                 </p>
               </div>
             </div>
+
+            <section
+              aria-label="Architecture Direct Answer"
+              className="rounded-xl border border-slate-800 bg-[#141416] p-5"
+            >
+              <h2 className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
+                Direct Answer — {blueprint.systemName}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                Built for {blueprint.icp}. {blueprint.outcome}
+              </p>
+            </section>
 
             <div className="rounded-2xl border border-slate-800 bg-[#141416] p-6">
               <h2 className="mb-4 text-sm font-bold tracking-widest text-slate-300 uppercase">

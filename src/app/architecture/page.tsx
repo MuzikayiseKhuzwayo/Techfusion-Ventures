@@ -406,6 +406,68 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
+      <section
+        id="engagement-and-sla-summary"
+        aria-labelledby="sla-summary-heading"
+        className="container mx-auto px-4 pb-16"
+      >
+        <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-surface-200">
+          <div className="max-w-3xl mb-6">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent-dark">
+              Un-Gated Commercial &amp; Delivery Terms
+            </span>
+            <h2
+              id="sla-summary-heading"
+              className="text-2xl font-bold text-foreground mt-1 mb-2"
+            >
+              Delivery Cadence, Licensing &amp; SLA Summary
+            </h2>
+            <p className="text-sm text-foreground/75 leading-relaxed">
+              Every mandate is scoped against your Terms of Reference (ToR) or
+              architecture brief. Public-sector and enterprise buyers receive
+              135% B-BBEE Level 1 spend recognition and zero per-seat SaaS
+              licence lock-in.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div className="rounded-xl border border-surface-200 bg-background/60 p-5">
+              <div className="font-mono text-xs text-accent-dark uppercase">
+                Phase 1 · Discovery
+              </div>
+              <div className="font-semibold text-foreground mt-1">2–4 Weeks</div>
+              <p className="text-xs text-foreground/70 mt-1.5 leading-relaxed">
+                Cognition audit, BPMN/ToR decomposition, and unified AI/API
+                contract blueprint.
+              </p>
+            </div>
+            <div className="rounded-xl border border-surface-200 bg-background/60 p-5">
+              <div className="font-mono text-xs text-accent-dark uppercase">
+                Phase 2 · Build &amp; Gate
+              </div>
+              <div className="font-semibold text-foreground mt-1">
+                6–10 Weeks
+              </div>
+              <p className="text-xs text-foreground/70 mt-1.5 leading-relaxed">
+                Deterministic MCP shell, POPIA Sec 71 HITL queue (p &lt; 0.96),
+                and production rollout.
+              </p>
+            </div>
+            <div className="rounded-xl border border-surface-200 bg-background/60 p-5">
+              <div className="font-mono text-xs text-accent-dark uppercase">
+                Phase 3 · Managed SLA
+              </div>
+              <div className="font-semibold text-foreground mt-1">
+                99.5%+ Uptime SLA · R0/seat
+              </div>
+              <p className="text-xs text-foreground/70 mt-1.5 leading-relaxed">
+                Continuous eval CI/CD, model-swap benchmarking, and sovereign
+                code ownership.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* INSTANT SPECIFICATION DISPATCH SECTION (Matches landing page #governance / #procurement band) */}
       <section
         ref={formRef}
