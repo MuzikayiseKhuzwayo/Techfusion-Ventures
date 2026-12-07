@@ -11,11 +11,10 @@ export const metadata: Metadata = {
 };
 
 const OEM_PARTNERS = [
-  { name: "Microsoft", status: "Microsoft Partner Network (Verified Partner)" },
+  { name: "Microsoft", status: "Microsoft Partner Network (Verified Partner, ID 7188030)" },
   { name: "OpenAI", status: "OpenAI Partner Network (Approved Member)" },
   { name: "Google Cloud", status: "Partner Advantage (Approved Member)" },
   { name: "Amazon Web Services", status: "AWS Partner Network (Registered Partner)" },
-  { name: "DigiCert", status: "PKI & Certificate Lifecycle (Application Pending)" },
 ];
 
 const FOUNDER_LINKS = [

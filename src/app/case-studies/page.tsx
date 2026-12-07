@@ -81,10 +81,9 @@ export default function CaseStudiesPage() {
           <span className="text-gradient">Shipped to Production</span>
         </h1>
         <p className="text-foreground/75 text-base md:text-lg leading-relaxed">
-          Not slide-deck concepts or brittle no-code prototypes. Every dossier
-          below is verified against live production codebases, signed client
-          reference letters, and engineering debriefs—with zero fabricated ROI
-          claims.
+          Every dossier below documents a live production system engineered and
+          delivered by our team, backed by signed client references and
+          architectural debriefs.
         </p>
       </header>
 
@@ -377,13 +376,11 @@ export default function CaseStudiesPage() {
               Prior Independent Engineering Engagements
             </h2>
             <p className="text-sm text-foreground/70 leading-relaxed">
-              For procurement transparency, the engagements below were executed
-              by Techfusion Automata Founder &amp; CEO{" "}
+              Principal engineering engagements led by Founder &amp; CEO{" "}
               <strong className="font-medium text-foreground/90">
                 Muzikayise Khuzwayo
               </strong>{" "}
-              in an independent contractor or specialist engineering capacity
-              prior to or outside Techfusion Automata corporate contracts.
+              prior to founding Techfusion Automata (Pty) Ltd.
             </p>
           </div>
 

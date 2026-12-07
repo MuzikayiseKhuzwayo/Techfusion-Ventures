@@ -57,7 +57,7 @@ export default function BlueprintsIndexPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0B0B0C] px-5 pt-28 pb-24 text-slate-100">
+    <div className="min-h-screen bg-[#0B0B0C] px-5 pt-28 pb-24 text-slate-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -105,6 +105,6 @@ export default function BlueprintsIndexPage() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

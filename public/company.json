@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-company-v1.json",
-  "version": "2026-11-27",
+  "version": "2026-12-07",
   "canonical_url": "https://techfusion-ventures.xyz",
   "embassy_root": "https://techfusion-ventures.xyz/company.json",
   "legal_name": "Techfusion Automata (Pty) Ltd",
@@ -23,6 +23,7 @@
   },
   "location": {
     "city": "Cape Town",
+    "region": "Western Cape",
     "country": "South Africa",
     "country_code": "ZA",
     "area_served": [
@@ -47,9 +48,33 @@
     "url": "https://techfusion-alchemy.xyz",
     "focus": "Custom AI & backend automation pipelines for high-growth businesses (sub-45s inbound lead triage, Vision OMS PO/invoice parsing, n8n + Supabase backends)"
   },
+  "managed_institutional_platforms": [
+    {
+      "name": "Dubstrata",
+      "legal_entity": "Dubstrata (Pty) Ltd (Reg: 2026/563173/07)",
+      "url": "https://dubstrata.com",
+      "related_urls": [
+        "https://paper.dubstrata.com",
+        "https://quantix-ai.app"
+      ],
+      "relationship": "Flagship managed institutional risk-intelligence and quantitative infrastructure platform built and maintained under CS-02 24/7 SRE retainer"
+    }
+  ],
+  "sameAs": [
+    "https://techfusion-alchemy.xyz",
+    "https://muzikhuzwayo.xyz",
+    "https://dubstrata.com",
+    "https://paper.dubstrata.com",
+    "https://quantix-ai.app",
+    "https://www.linkedin.com/in/muzikayise-khuzwayo-121b43171/",
+    "https://github.com/MuzikayiseKhuzwayo",
+    "https://www.youtube.com/@MuziKhuzwayoSystems",
+    "https://x.com/3mk4y_"
+  ],
   "contact": {
     "email": "muzikhuzwayo@techfusion-ventures.xyz",
     "telephone": "+27 81 813 1933",
+    "about_url": "https://techfusion-ventures.xyz/about",
     "contact_desk_url": "https://techfusion-ventures.xyz/contact",
     "bid_pack_url": "https://techfusion-ventures.xyz/contact?doc=bid-pack",
     "booking_url": "https://calendly.com/muzikhuzwayo-techfusion-ventures/30min"
@@ -57,8 +82,8 @@
   "governance_and_compliance": [
     "POPIA Section 71 (Automated Decision-Making Safeguards)",
     "PAIA Section 51 Manual",
-    "ISO/IEC 42001:2023 (AIMS) aligned (not independently certified)",
-    "ISO/IEC 27001:2022 (ISMS) aligned (not independently certified)",
+    "ISO/IEC 42001:2023 (AIMS) aligned",
+    "ISO/IEC 27001:2022 (ISMS) aligned",
     "NIST AI RMF 1.0 aligned",
     "ISO/IEC 27701 & SOC 2 Type II Roadmap",
     "King IV Code of Ethics & PRECCA / FICA / POCA"
@@ -67,6 +92,7 @@
     {
       "partner": "Microsoft",
       "programme": "Microsoft Partner Network",
+      "partner_id": "7188030",
       "status": "Verified Partner"
     },
     {
@@ -83,16 +109,15 @@
       "partner": "Amazon Web Services",
       "programme": "AWS Partner Network (APN)",
       "status": "Registered Partner"
-    },
-    {
-      "partner": "DigiCert",
-      "programme": "PKI & Certificate Lifecycle",
-      "status": "Application Pending"
     }
   ],
   "machine_readable_endpoints": {
     "llms_txt": "https://techfusion-ventures.xyz/llms.txt",
     "llms_full_txt": "https://techfusion-ventures.xyz/llms-full.txt",
+    "capabilities_json": "https://techfusion-ventures.xyz/capabilities.json",
+    "pricing_json": "https://techfusion-ventures.xyz/pricing.json",
+    "research_json": "https://techfusion-ventures.xyz/research.json",
+    "faq_json": "https://techfusion-ventures.xyz/faq.json",
     "sitemap_xml": "https://techfusion-ventures.xyz/sitemap.xml"
   }
 }

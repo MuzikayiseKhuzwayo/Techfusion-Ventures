@@ -772,7 +772,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     geography: "Sydney, Australia",
     timeline: "2025 – 2026",
     summary:
-      "Took an experimental physical-retail voice AI concept from zero to a working Sydney installation—pivoting from noisy acoustic triggers to doorway computer vision on a Raspberry Pi bridged via Twilio VoIP into Vapi, establishing the blueprint later scaled to OakFloors New York.",
+      "Delivered a first-of-its-kind physical-retail edge voice AI deployment in Sydney—pivoting from noisy acoustic triggers to doorway computer vision on a Raspberry Pi bridged via Twilio VoIP into Vapi, establishing the blueprint later scaled to OakFloors New York.",
     subheadline:
       "Rollin Mopeds in Sydney, Australia wanted to turn physical foot traffic into live, autonomous in-store sales conversations. Contracted through UCS Global, Techfusion Automata engineered this pioneer v1 edge-to-cloud retail voice system from zero to production—proving out the Raspberry Pi + Twilio + Vapi + Computer Vision architecture that later scaled into the OakFloors New York deployment. Alongside the engineering build, we also supported Rollin Mopeds with content marketing.",
     publishedDate: "2026-11-03",
@@ -833,7 +833,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
     outcomes: [
-      "Successfully took an experimental physical-retail AI concept from zero to a working edge-hardware installation in Sydney.",
+      "Delivered a pioneer physical-retail edge AI installation in Sydney from architectural concept to live store operation.",
       "Established the battle-tested Edge CV + VoIP + Vapi blueprint that UCS Global subsequently brought us back to refine and scale for OakFloors New York.",
       "Delivered and handed over as a turnkey build to UCS Global, complemented by content marketing support for Rollin Mopeds.",
     ],

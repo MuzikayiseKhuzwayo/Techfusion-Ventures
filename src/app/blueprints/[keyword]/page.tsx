@@ -97,7 +97,7 @@ export default async function BlueprintDetailPage({
   };
 
   return (
-    <main className="min-h-screen bg-[#0B0B0C] px-5 pt-28 pb-24 text-slate-100">
+    <div className="min-h-screen bg-[#0B0B0C] px-5 pt-28 pb-24 text-slate-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blueprintJsonLd) }}
@@ -205,6 +205,6 @@ export default async function BlueprintDetailPage({
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

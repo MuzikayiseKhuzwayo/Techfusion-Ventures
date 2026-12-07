@@ -74,8 +74,8 @@ const SCENARIO_PRESETS: ScenarioPreset[] = [
     },
     benchmark: {
       summary:
-        "Engineered automated Drive-to-e-signature client intake and normalized reporting workflows for Digital Authority Partners (PerformanceX), eliminating manual transcription.",
-      attribution: "Reference: Michael Reddy, Partner & Executive, Digital Authority Partners",
+        "Built and operate a sovereign multi-brand production CRM and automated intake engine with role-gated workflows, full audit trails, and R0/seat software licence tax.",
+      attribution: "Verified production system: CS-01 Managed Production CRM",
     },
     blueprintSteps: [
       "Classify and index submitted forms, affidavits, and supporting attachments on arrival",
@@ -728,7 +728,7 @@ export default function CalculatorPage() {
                         id="venturesLeadEmail"
                         type="email"
                         required
-                        placeholder="you@organization.co.za"
+                        placeholder="you@organisation.co.za"
                         value={leadEmail}
                         onChange={(e) => setLeadEmail(e.target.value)}
                         className={INPUT_CLASS}
@@ -749,7 +749,7 @@ export default function CalculatorPage() {
                     </div>
                     <div className="space-y-1">
                       <label htmlFor="venturesLeadOrg" className="text-xs text-accent-dark block">
-                        Organization (optional)
+                        Organisation (optional)
                       </label>
                       <input
                         id="venturesLeadOrg"

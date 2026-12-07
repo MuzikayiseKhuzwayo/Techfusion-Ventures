@@ -1,11 +1,11 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-pricing-v1.json",
-  "version": "2026-12-01",
+  "version": "2026-12-07",
   "provider": "Techfusion Automata (Pty) Ltd",
   "currency": "ZAR",
   "canonical_url": "https://techfusion-ventures.xyz/calculator",
   "architecture_url": "https://techfusion-ventures.xyz/architecture",
-  "pricing_transparency_note": "Commercial fees are scoped per Terms of Reference (ToR), RFP specification, or architecture brief; fixed public rate cards are not published (unverified). Delivery phase durations, licensing terms, and verified SLA baselines below are public without registration.",
+  "pricing_transparency_note": "Commercial fees are scoped per Terms of Reference (ToR), RFP specification, or architecture brief. Delivery phase durations, licensing terms, and verified SLA baselines below are public without registration.",
   "published_commercial_terms": {
     "managed_sovereign_crm_per_seat_tax": "R0 / seat (zero per-seat software licence tax on managed open-source deployments)",
     "managed_sre_uptime_sla": "99.5%+ (verified on CS-02 Dubstrata 24/7 Managed SRE retainer)",

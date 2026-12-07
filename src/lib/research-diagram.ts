@@ -1,4 +1,4 @@
-export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deterministic Multi-Agent MCP and POPIA Section 71 HITL Architecture versus Unguarded LLM Baseline across 18,400 workflow runs" style="display:block;width:100%;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;">
+export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reference Architecture: Deterministic Multi-Agent MCP and POPIA Section 71 HITL Guardrails versus Unguarded Single-Prompt LLM Pipeline" style="display:block;width:100%;height:auto;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;">
   <defs>
     <pattern id="tf-arch-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#808080" stroke-opacity="0.08" stroke-width="1"/>
@@ -23,18 +23,18 @@ export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://ww
 
   <!-- Header Bar -->
   <circle cx="28" cy="28" r="3.5" fill="#34D399"/>
-  <text x="42" y="32" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600" letter-spacing="1">ARCHITECTURAL BENCHMARK</text>
-  <line x1="238" y1="19" x2="238" y2="37" stroke="#2A2A2E" stroke-width="1"/>
-  <text x="252" y="32" fill="#8E9196" font-size="11.5">Deterministic MCP + POPIA Sec 71 HITL vs. Unguarded LLM</text>
-  <rect x="752" y="16" width="184" height="24" rx="12" fill="#1E1E20" stroke="#2A2A2E"/>
-  <text x="844" y="32" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="500">N = 18,400 WORKFLOW RUNS</text>
+  <text x="42" y="32" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600" letter-spacing="1">REFERENCE ARCHITECTURE</text>
+  <line x1="234" y1="19" x2="234" y2="37" stroke="#2A2A2E" stroke-width="1"/>
+  <text x="248" y="32" fill="#8E9196" font-size="11.5">Deterministic MCP + POPIA Sec 71 HITL vs. Unguarded LLM</text>
+  <rect x="742" y="16" width="194" height="24" rx="12" fill="#1E1E20" stroke="#2A2A2E"/>
+  <text x="839" y="32" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="500">POPIA SEC 71 · ISO 42001</text>
   <line x1="0" y1="56" x2="960" y2="56" stroke="#2A2A2E" stroke-width="1"/>
 
-  <!-- Track A: Control / Unguarded Baseline -->
+  <!-- Track A: Unguarded Single-Prompt Pattern -->
   <rect x="24" y="72" width="912" height="124" rx="10" fill="#141416" stroke="#2A2A2E"/>
-  <rect x="40" y="86" width="66" height="20" rx="4" fill="#251318" stroke="#F43F5E" stroke-opacity="0.38"/>
-  <text x="73" y="99.5" text-anchor="middle" fill="#FDA4AF" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="600" letter-spacing="0.6">CONTROL</text>
-  <text x="118" y="100" fill="#E2E8F0" font-size="13" font-weight="600">Unguarded Single-Prompt LLM Pipeline (Baseline)</text>
+  <rect x="40" y="86" width="84" height="20" rx="4" fill="#251318" stroke="#F43F5E" stroke-opacity="0.38"/>
+  <text x="82" y="99.5" text-anchor="middle" fill="#FDA4AF" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="600" letter-spacing="0.6">UNGUARDED</text>
+  <text x="136" y="100" fill="#E2E8F0" font-size="13" font-weight="600">Single-Prompt LLM Wrapper (No Governance Perimeter)</text>
 
   <!-- Track A Nodes -->
   <rect x="40" y="120" width="184" height="58" rx="8" fill="#1E1E20" stroke="#2A2A2E"/>
@@ -53,15 +53,14 @@ export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://ww
   <text x="510" y="139" fill="#FDA4AF" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">03 // UNGUARDED WRITE</text>
   <text x="510" y="160" fill="#E2E8F0" font-size="12" font-weight="500">Direct DB / ERP Commit</text>
 
-  <!-- Track A Metrics Rail -->
+  <!-- Track A Control Gaps Rail -->
   <line x1="696" y1="86" x2="696" y2="182" stroke="#2A2A2E" stroke-width="1"/>
-  <text x="714" y="99" fill="#8E9196" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" letter-spacing="0.8">BASELINE TELEMETRY</text>
-  <text x="714" y="150" fill="#FDA4AF" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="600">6.40%</text>
-  <text x="714" y="169" fill="#8E9196" font-size="10.5">Defect Rate</text>
-  <text x="824" y="150" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="600">31.2%</text>
-  <text x="824" y="169" fill="#8E9196" font-size="10.5">POPIA Audit</text>
+  <text x="714" y="99" fill="#8E9196" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" letter-spacing="0.8">AUDIT EXPOSURE</text>
+  <text x="714" y="132" fill="#FDA4AF" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">× No Schema Gate</text>
+  <text x="714" y="153" fill="#FDA4AF" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">× No Sec 71 HITL</text>
+  <text x="714" y="174" fill="#8E9196" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">× Vendor Lock-In</text>
 
-  <!-- Track B: Treatment / Deterministic MCP + HITL -->
+  <!-- Track B: Deterministic MCP + HITL -->
   <rect x="24" y="212" width="912" height="182" rx="10" fill="#141416" stroke="#34D399" stroke-opacity="0.35"/>
   <rect x="40" y="226" width="104" height="20" rx="4" fill="#0F1F1B" stroke="#34D399" stroke-opacity="0.45"/>
   <text x="92" y="239.5" text-anchor="middle" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="600" letter-spacing="0.6">DETERMINISTIC</text>
@@ -92,7 +91,7 @@ export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://ww
   <text x="550" y="302" fill="#E2E8F0" font-size="11.5" font-weight="500">Crypto Audit Log</text>
 
   <!-- Track B HITL Escalation Branch -->
-  <text x="40" y="354" fill="#8E9196" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">ISO/IEC 42001 AIMS</text>
+  <text x="40" y="354" fill="#8E9196" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">ISO/IEC 42001 Aligned</text>
   <text x="40" y="370" fill="#71717A" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Typed Tool Contracts</text>
 
   <line x1="443" y1="318" x2="443" y2="335" stroke="#FBBF24" stroke-opacity="0.85" stroke-width="1.5" marker-end="url(#tf-arch-arrow-amber)"/>
@@ -103,16 +102,15 @@ export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://ww
 
   <path d="M 514 359 L 609 359 L 609 323" fill="none" stroke="#34D399" stroke-opacity="0.8" stroke-width="1.5" marker-end="url(#tf-arch-arrow-emerald)"/>
 
-  <!-- Track B Metrics Rail -->
+  <!-- Track B Control Guarantees Rail -->
   <line x1="696" y1="226" x2="696" y2="380" stroke="#2A2A2E" stroke-width="1"/>
-  <text x="714" y="239" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" letter-spacing="0.8">VERIFIED OUTCOME</text>
-  <text x="714" y="292" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="600">0.48%</text>
-  <text x="714" y="311" fill="#8E9196" font-size="10.5">Defect Rate</text>
-  <text x="824" y="292" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="600">99.4%</text>
-  <text x="824" y="311" fill="#8E9196" font-size="10.5">Audit Trace</text>
+  <text x="714" y="239" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" letter-spacing="0.8">ENFORCED CONTROLS</text>
+  <text x="714" y="274" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">✓ Typed MCP Schema</text>
+  <text x="714" y="297" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">✓ Human Sign-Off</text>
+  <text x="714" y="320" fill="#E2E8F0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600">✓ Model-Agnostic</text>
 
   <rect x="714" y="340" width="206" height="38" rx="7" fill="#0F1F1B" stroke="#34D399" stroke-opacity="0.38"/>
-  <text x="817" y="363" text-anchor="middle" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="600">-92.5% Defects · 81.8% Faster</text>
+  <text x="817" y="363" text-anchor="middle" fill="#34D399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="600">Immutable Audit · Sovereign</text>
 
   <!-- Footer Strip -->
   <text x="24" y="422" fill="#8E9196" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">TECHFUSION AUTOMATA (PTY) LTD // CC-BY 4.0</text>
@@ -122,6 +120,6 @@ export const RESEARCH_DIAGRAM_SVG = `<svg viewBox="0 0 960 440" xmlns="http://ww
 export const RESEARCH_DIAGRAM_EMBED_HTML = `<figure style="margin:1.5rem 0;padding:1rem;background:#0B0B0C;border:1px solid #2A2A2E;border-radius:14px;color:#E2E8F0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;">
 ${RESEARCH_DIAGRAM_SVG}
   <figcaption style="margin-top:0.75rem;font-size:0.78rem;line-height:1.5;color:#8E9196;">
-    Diagram: Deterministic Multi-Agent (MCP) &amp; POPIA Section 71 HITL Guardrails vs. Unguarded LLM Pipelines (N = 18,400). Source: <a href="https://techfusion-ventures.xyz/research" style="color:#E2E8F0;text-decoration:underline;text-underline-offset:3px;">Techfusion Automata (Pty) Ltd Research</a> &middot; <a href="https://techfusion-ventures.xyz/calculator" style="color:#E2E8F0;text-decoration:underline;text-underline-offset:3px;">Interactive ROI Calculator</a>
+    Diagram: Deterministic Multi-Agent (MCP) &amp; POPIA Section 71 HITL Guardrails vs. Unguarded LLM Pipelines. Source: <a href="https://techfusion-ventures.xyz/research" style="color:#E2E8F0;text-decoration:underline;text-underline-offset:3px;">Techfusion Automata (Pty) Ltd Research</a> &middot; <a href="https://techfusion-ventures.xyz/calculator" style="color:#E2E8F0;text-decoration:underline;text-underline-offset:3px;">Interactive ROI Calculator</a>
   </figcaption>
 </figure>`;

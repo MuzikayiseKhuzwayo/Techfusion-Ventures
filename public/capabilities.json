@@ -1,7 +1,10 @@
 {
-  "version": "2026-11-27",
+  "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-capabilities-v1.json",
+  "version": "2026-12-07",
   "provider": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/architecture",
+  "blueprints_library_url": "https://techfusion-ventures.xyz/blueprints",
+  "blueprints_count": 97,
   "core_doctrine": "Enterprise Cognition Infrastructure — model-agnostic AI gateway (/chat, /embed, /rerank, /agent) behind a deterministic MCP verification shell, POPIA Section 71 HITL behavioural knowledge capture, and continuous eval/model-swap CI/CD.",
   "flagship_spine": {
     "id": "stack-00",
@@ -83,11 +86,20 @@
     }
   ],
   "verified_production_case_studies": [
-    { "id": "CS-01", "title": "Sovereign AI-Native Production CRM & Multi-Brand Revenue Engine", "url": "https://techfusion-ventures.xyz/case-studies/managed-production-crm" },
-    { "id": "CS-02", "title": "Dubstrata: 7-Subsystem Institutional Risk Intelligence & Causal Data Platform", "url": "https://techfusion-ventures.xyz/case-studies/dubstrata-risk-intelligence-platform" },
-    { "id": "CS-03", "title": "Henry Cumines Pty Ltd: Autonomous Purchase Order & OMS Automation", "url": "https://techfusion-ventures.xyz/case-studies/henry-cumines-oms-automation" },
-    { "id": "CS-04", "title": "AI Sports Sweden / Levatus i Norden AB: Computer Vision & QuickBooks AP Automation", "url": "https://techfusion-ventures.xyz/case-studies/ai-sports-sweden-cv-analytics" },
-    { "id": "CS-05", "title": "OakFloors New York: Multi-Channel Showroom CV, Voice AI & B2B Collateral Engine", "url": "https://techfusion-ventures.xyz/case-studies/oakfloors-ny-showroom-voice-ai" },
-    { "id": "CS-06", "title": "Rollin Mopeds (Sydney): Pioneer Raspberry Pi + Twilio + Vapi In-Store AI Agent", "url": "https://techfusion-ventures.xyz/case-studies/rollin-mopeds-edge-iot-voice-ai" }
+    { "id": "CS-01", "track": "client", "title": "Sovereign AI-Native Production CRM & Multi-Brand Revenue Engine", "url": "https://techfusion-ventures.xyz/case-studies/managed-production-crm" },
+    { "id": "CS-02", "track": "client", "title": "Dubstrata: 7-Subsystem Institutional Risk Intelligence & Causal Data Platform", "url": "https://techfusion-ventures.xyz/case-studies/dubstrata-risk-intelligence-platform" },
+    { "id": "CS-03", "track": "client", "title": "Henry Cumines Pty Ltd: Autonomous Purchase Order & OMS Automation", "url": "https://techfusion-ventures.xyz/case-studies/henry-cumines-oms-automation" },
+    { "id": "CS-04", "track": "client", "title": "AI Sports Sweden / Levatus i Norden AB: Computer Vision & QuickBooks AP Automation", "url": "https://techfusion-ventures.xyz/case-studies/ai-sports-sweden-cv-analytics" },
+    { "id": "CS-05", "track": "client", "title": "OakFloors New York: Multi-Channel Showroom CV, Voice AI & B2B Collateral Engine", "url": "https://techfusion-ventures.xyz/case-studies/oakfloors-ny-showroom-voice-ai" },
+    { "id": "CS-06", "track": "client", "title": "Rollin Mopeds (Sydney): Pioneer Raspberry Pi + Twilio + Vapi In-Store AI Agent", "url": "https://techfusion-ventures.xyz/case-studies/rollin-mopeds-edge-iot-voice-ai" },
+    { "id": "CS-07", "track": "founder", "title": "Monthos Group: AI Publishing & Content Operations Automation", "url": "https://techfusion-ventures.xyz/case-studies/founder-monthos-group-publishing-automation" },
+    { "id": "CS-08", "track": "founder", "title": "Enterprise Integrations & Contract Operations (Prior Independent Role)", "url": "https://techfusion-ventures.xyz/case-studies/founder-enterprise-integrations-contract-ops" }
+  ],
+  "field_insights": [
+    {
+      "slug": "why-paid-acquisition-is-broken-for-local-healthcare-2026",
+      "title": "Why Paid Acquisition Is Broken for Local Healthcare: Field Data From 179 Dental Advertisers",
+      "url": "https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026"
+    }
   ]
 }

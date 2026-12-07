@@ -69,6 +69,14 @@ export default function Footer() {
             </li>
             <li>
               <Link
+                href="/about"
+                className="hover:text-accent-light transition-colors"
+              >
+                About &amp; OEM Ecosystem
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/#procurement"
                 className="hover:text-accent-light transition-colors"
               >
@@ -101,10 +109,18 @@ export default function Footer() {
             </li>
             <li>
               <Link
+                href="/blueprints"
+                className="hover:text-accent-light transition-colors"
+              >
+                97 Architecture Blueprints
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/research"
                 className="hover:text-accent-light transition-colors"
               >
-                2026 AI &amp; POPIA Benchmark Study
+                AI &amp; POPIA Governance Research
               </Link>
             </li>
             <li>
@@ -113,15 +129,6 @@ export default function Footer() {
                 className="hover:text-accent-light transition-colors"
               >
                 Enterprise ROI &amp; B-BBEE Calculator
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/forecast"
-                className="hover:text-accent-light transition-colors inline-flex items-center gap-1"
-              >
-                Analytical Growth Forecast
-                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </li>
             <li>

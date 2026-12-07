@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.techfusion-ventures.xyz" }],
+        destination: "https://techfusion-ventures.xyz/:path*",
+        permanent: true,
+      },
+      {
         source: "/stats",
         destination: "/research",
         permanent: true,

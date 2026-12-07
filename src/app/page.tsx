@@ -42,11 +42,6 @@ const OEM_PARTNERS = [
     program: "AWS Partner Network (APN)",
     status: "Registered Partner",
   },
-  {
-    name: "DigiCert",
-    program: "PKI & Certificate Lifecycle",
-    status: "Application Pending",
-  },
 ];
 
 const FAQ_ITEMS = [
@@ -77,7 +72,7 @@ const FAQ_ITEMS = [
     question:
       "Which global OEM technology partners is Techfusion Automata accredited with?",
     answer:
-      "Techfusion Automata is an active partner across four global OEM ecosystems: Microsoft Partner Network (Verified Partner, ID 7188030), OpenAI Partner Network (Approved Member), Google Cloud Partner Advantage (Member), and Amazon Web Services APN (Registered Partner), with DigiCert PKI & Certificate Lifecycle application pending.",
+      "Techfusion Automata is an active partner across four global OEM ecosystems: Microsoft Partner Network (Verified Partner, ID 7188030), OpenAI Partner Network (Approved Member), Google Cloud Partner Advantage (Approved Member), and Amazon Web Services APN (Registered Partner).",
   },
   {
     question:
@@ -649,11 +644,11 @@ export default function Home() {
                   Procurement &amp; Statutory Readiness
                 </h2>
                 <p className="text-foreground/65 text-sm mt-2 max-w-2xl leading-relaxed">
-                  To protect statutory credentials and corporate security, primary
-                  registration numbers, tax compliance PINs, and governance
-                  charters are not published for public scraping. All verification
-                  packs are dispatched privately to accredited Supply Chain
-                  Management (SCM) officers and tender committees upon request.
+                  To protect statutory credentials and corporate security, SARS
+                  Tax Compliance PINs, B-BBEE Level 1 sworn affidavits, CSD
+                  reports, and governance charters are dispatched privately to
+                  accredited Supply Chain Management (SCM) officers and tender
+                  committees upon request.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
@@ -713,7 +708,7 @@ export default function Home() {
                   4 Active Global OEMs
                 </span>
                 <span className="text-foreground/55 text-[11px] mt-1 block">
-                  Microsoft, OpenAI, Google Cloud &amp; AWS (DigiCert pending)
+                  Microsoft, OpenAI, Google Cloud &amp; AWS
                 </span>
               </div>
 

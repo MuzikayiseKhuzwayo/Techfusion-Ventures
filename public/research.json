@@ -1,21 +1,24 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-research-v1.json",
-  "version": "2026-11-30",
+  "version": "2026-12-07",
   "provider": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/research",
   "publications_and_studies": [
     {
       "id": "popia-sec71-deterministic-mcp",
-      "title": "Why Enterprise AI Fails Auditability—and How Deterministic MCP & POPIA Sec 71 Guardrails Reduce Compliance Defects",
+      "title": "Deterministic MCP, POPIA Section 71 Governance & Enterprise AI Field Research",
       "url": "https://techfusion-ventures.xyz/research",
-      "status": "methodology_under_revision",
-      "disclosure": "Historical synthetic benchmark counts are under revision; public documentation focuses on verifiable POPIA Section 71 compliance architecture and production client case studies."
+      "status": "published_reference_architecture",
+      "summary": "Reference architecture for deterministic Multi-Agent MCP and POPIA Section 71 HITL controls, verified B-BBEE Level 1 procurement math, 179-clinic field data summary, and transparent /calculator scenario formulas."
     },
     {
       "id": "local-healthcare-paid-acquisition-2026",
       "title": "Why Paid Acquisition Is Broken for Local Healthcare: Field Data From 179 Dental Advertisers",
       "url": "https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026",
-      "status": "published_field_data"
+      "status": "published_field_data",
+      "sample_size": 179,
+      "countries": 26,
+      "key_finding": "97.5% of audited clinics with timestamped telemetry (81 delivered) missed a 15-minute inbound lead response SLA."
     }
   ],
   "production_case_studies": [

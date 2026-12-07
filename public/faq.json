@@ -1,11 +1,12 @@
 {
-  "version": "2026-11-27",
+  "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-faq-v1.json",
+  "version": "2026-12-07",
   "publisher": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/#faq",
   "faqs": [
     {
       "question": "Is Techfusion Automata (Pty) Ltd a B-BBEE Level 1 vendor?",
-      "answer": "Yes. Techfusion Automata (Pty) Ltd is a 100% Black-Owned Exempted Micro Enterprise (EME) with B-BBEE Level 1 Contributor status, providing 135% B-BBEE procurement recognition for South African public-sector departments, state-owned entities, and corporate supply chains."
+      "answer": "Yes. Techfusion Automata (Pty) Ltd (CIPC Reg: 2026/399837/07) is a 100% Black Youth-Owned Exempted Micro Enterprise (EME) with B-BBEE Level 1 Contributor status, providing 135% B-BBEE procurement recognition for South African public-sector departments, state-owned entities, and corporate supply chains."
     },
     {
       "question": "How do Supply Chain Management (SCM) officers request CIPC, SARS, and B-BBEE verification packs?",
@@ -13,19 +14,23 @@
     },
     {
       "question": "How does Techfusion Automata ensure AI compliance with POPIA Section 71 and ISO/IEC 42001?",
-      "answer": "Every AI and automated workflow is engineered under our ISO/IEC 42001:2023 (AIMS) and NIST AI Risk Management Framework (AI RMF 1.0) charter. We embed Human-in-the-Loop (HITL) approval gates, deterministic execution guardrails, cryptographic audit logs, and full POPIA Section 71 protections against solely automated adverse decisions."
+      "answer": "Every AI and automated workflow is engineered with governance aligned to ISO/IEC 42001:2023 (AIMS), ISO/IEC 27001:2022, and NIST AI RMF 1.0. We embed Human-in-the-Loop (HITL) approval gates (p < 0.96), deterministic MCP execution guardrails, cryptographic audit logs, and full POPIA Section 71 protections against solely automated adverse decisions."
     },
     {
-      "question": "What are Techfusion Automata's Six Core Service Pillars for tenders and enterprise mandates?",
-      "answer": "Delivery is structured across six core service pillars: (1) Digital Transformation & SOP Automation, (2) Automation & Intelligent AI Systems (Multi-Agent MCP, BPA/RPA, IDP/OCR), (3) Data Engineering & Advanced Analytics (ETL/ELT, BI, POPIA Data Governance), (4) Custom Software Development, (5) Cloud & Systems Integration (Microsoft 365, Power Platform, AWS, Google Cloud), and (6) Government & Public-Sector Solutions (MIS, EDRMS, UN/NGO M&E platforms)."
+      "question": "What are Techfusion Automata's Six Core Service Pillars and delivery timelines?",
+      "answer": "Delivery spans six core pillars: (1) Digital Transformation & SOP Automation, (2) Automation & Intelligent AI Systems (Multi-Agent MCP, BPA/RPA, IDP/OCR), (3) Data Engineering & Advanced Analytics, (4) Custom Software Development, (5) Cloud & Systems Integration, and (6) Government & Public-Sector Solutions (MIS, EDRMS, UN/NGO M&E). Standard delivery follows three phases published at /architecture and /pricing.json: Phase 1 Cognition Audit (2–4 weeks), Phase 2 Deterministic Build & HITL Gate (6–10 weeks), and Phase 3 Managed SRE Retainer (99.5%+ uptime SLA, R0/seat software licence tax)."
     },
     {
       "question": "Which global OEM technology partners is Techfusion Automata accredited with?",
-      "answer": "Techfusion Automata is an active partner across four global OEM ecosystems: Microsoft Partner Network (Verified Partner, ID 7188030), OpenAI Partner Network (Approved Member), Google Cloud Partner Advantage (Member), and Amazon Web Services APN (Registered Partner), with DigiCert PKI & Certificate Lifecycle application pending."
+      "answer": "Techfusion Automata is an active partner across four global OEM ecosystems: Microsoft Partner Network (Verified Partner, ID 7188030), OpenAI Partner Network (Approved Member), Google Cloud Partner Advantage (Approved Member), and Amazon Web Services APN (Registered Partner)."
     },
     {
-      "question": "What is the relationship between Techfusion Automata (Pty) Ltd and TechFusion Alchemy?",
-      "answer": "Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional, government, development agency, and enterprise mandates. TechFusion Alchemy (https://techfusion-alchemy.xyz) operates as our specialized commercial AI and workflow automation division."
+      "question": "What is the relationship between Techfusion Automata (Pty) Ltd, TechFusion Alchemy, and Dubstrata?",
+      "answer": "Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional, government, development agency, and enterprise mandates. TechFusion Alchemy (https://techfusion-alchemy.xyz) operates as our commercial AI and workflow automation division. Dubstrata (https://dubstrata.com, paper.dubstrata.com, quantix-ai.app; Dubstrata (Pty) Ltd, Reg: 2026/563173/07) is an institutional risk-intelligence and quantitative engineering client platform built and operated on a 24/7 Managed SRE retainer (CS-02)."
+    },
+    {
+      "question": "Where can engineers and buyers inspect Techfusion Automata's architecture blueprints?",
+      "answer": "97 deterministic B2B automation, ERP/CRM integration, and sovereign AI blueprints are catalogued and publicly browsable at https://techfusion-ventures.xyz/blueprints, alongside 8 production case-study dossiers at https://techfusion-ventures.xyz/case-studies."
     }
   ]
 }
