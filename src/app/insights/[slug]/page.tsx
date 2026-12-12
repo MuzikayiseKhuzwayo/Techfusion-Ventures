@@ -82,43 +82,70 @@ export default async function InsightDispatchPage({ params }: PageProps) {
 
   const canonicalUrl = `${SITE_URL}/insights/${dispatch.slug}`;
 
-  const articleJsonLd = {
+  const graphJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": `${canonicalUrl}#article`,
-    headline: dispatch.title,
-    description: dispatch.metaDescription,
-    image: `${SITE_URL}${dispatch.ogImage}`,
-    datePublished: dispatch.publishedAt,
-    dateModified: dispatch.publishedAt,
-    articleSection: dispatch.category,
-    keywords: dispatch.tags.join(", "),
-    author: {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#founder`,
-      name: dispatch.authorName,
-      jobTitle: `${dispatch.authorRole} — ${dispatch.organization}`,
-      url: "https://muzikhuzwayo.xyz",
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Techfusion Automata (Pty) Ltd",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/techfusion_automata_jpg_nobg.png`,
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${canonicalUrl}#article`,
+        headline: dispatch.title,
+        description: dispatch.metaDescription,
+        image: `${SITE_URL}${dispatch.ogImage}`,
+        datePublished: dispatch.publishedAt,
+        dateModified: dispatch.publishedAt,
+        articleSection: dispatch.category,
+        keywords: dispatch.tags.join(", "),
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#founder`,
+          name: dispatch.authorName,
+          jobTitle: `${dispatch.authorRole} — ${dispatch.organization}`,
+          url: "https://muzikhuzwayo.xyz",
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "Techfusion Automata (Pty) Ltd",
+          url: SITE_URL,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/techfusion_automata_jpg_nobg.png`,
+          },
+        },
+        mainEntityOfPage: canonicalUrl,
+        citation: dispatch.pillarStudyUrl,
       },
-    },
-    mainEntityOfPage: canonicalUrl,
-    citation: dispatch.pillarStudyUrl,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Venture Insights",
+            item: `${SITE_URL}/insights`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: dispatch.shortTitle,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-16 max-w-3xl">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(graphJsonLd) }}
       />
 
       <nav aria-label="Breadcrumb" className="mb-8">

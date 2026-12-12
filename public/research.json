@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-research-v1.json",
-  "version": "2026-12-07",
+  "version": "2026-12-12",
   "provider": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/research",
   "publications_and_studies": [
@@ -9,7 +9,18 @@
       "title": "Deterministic MCP, POPIA Section 71 Governance & Enterprise AI Field Research",
       "url": "https://techfusion-ventures.xyz/research",
       "status": "published_reference_architecture",
-      "summary": "Reference architecture for deterministic Multi-Agent MCP and POPIA Section 71 HITL controls, verified B-BBEE Level 1 procurement math, 179-clinic field data summary, and transparent /calculator scenario formulas."
+      "summary": "Reference architecture for deterministic Multi-Agent MCP and POPIA Section 71 HITL controls, verified B-BBEE Level 1 procurement math, 179-clinic & 377-agency field data summaries, and transparent /calculator scenario formulas."
+    },
+    {
+      "id": "cross-border-real-estate-paid-acquisition-2026",
+      "title": "Why Paid Acquisition Is Broken for Cross-Border Real Estate: Field Data From 377 Property Advertisers",
+      "url": "https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026",
+      "status": "published_field_data",
+      "sample_size_tracked": 377,
+      "sample_size_tested": 42,
+      "deliverable_enquiries": 41,
+      "hubs": 7,
+      "key_finding": "97.6% (40 of 41) of delivered cross-border property enquiries missed a 15-minute substantive human advisor reply, 0.0% replied within 5 minutes, and 90.2% produced complete silence."
     },
     {
       "id": "local-healthcare-paid-acquisition-2026",
@@ -27,12 +38,18 @@
     "https://techfusion-ventures.xyz/case-studies/henry-cumines-oms-automation",
     "https://techfusion-ventures.xyz/case-studies/ai-sports-sweden-cv-analytics",
     "https://techfusion-ventures.xyz/case-studies/oakfloors-ny-showroom-voice-ai",
-    "https://techfusion-ventures.xyz/case-studies/rollin-mopeds-edge-iot-voice-ai"
+    "https://techfusion-ventures.xyz/case-studies/rollin-mopeds-edge-iot-voice-ai",
+    "https://techfusion-ventures.xyz/case-studies/founder-monthos-group-publishing-automation",
+    "https://techfusion-ventures.xyz/case-studies/founder-enterprise-integrations-contract-ops"
   ],
   "interactive_tools": [
     {
       "name": "Annual Manual Document & Audit Rework Cost Calculator",
       "url": "https://techfusion-ventures.xyz/calculator"
+    },
+    {
+      "name": "97 Production AI & Automation Blueprints",
+      "url": "https://techfusion-ventures.xyz/blueprints"
     }
   ]
 }
