@@ -75,6 +75,18 @@ const VERIFIED_FINDINGS: VerifiedFinding[] = [
     evidenceLink: "/case-studies/dubstrata-risk-intelligence-platform",
     evidenceLabel: "Inspect CS-02 Dossier",
   },
+  {
+    id: "REF-05",
+    category: "Cross-Border Real Estate Response Field Study",
+    metricBadge: "97.6% Missed 15-Min SLA",
+    quotableSentence:
+      "In a December 2026 mystery-shopper field audit of 42 active Meta-ad cross-border real estate agencies across 7 international property hubs (377 active advertisers tracked, 41 delivered enquiries), 97.6% failed to deliver a substantive human advisor reply within 15 minutes and 0.0% replied within 5 minutes.",
+    sourceNote:
+      "Empirical mystery-shopper dataset collected by Techfusion Alchemy across Spain, Turkey, Cyprus, Greece, UAE, Portugal, and Montenegro; full breakdown published in Venture Insights.",
+    evidenceLink:
+      "/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026",
+    evidenceLabel: "Read 377-Agency Property Study",
+  },
 ];
 
 export default function ResearchPage() {

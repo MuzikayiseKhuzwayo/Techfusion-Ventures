@@ -167,40 +167,21 @@ export default async function InsightDispatchPage({ params }: PageProps) {
             priority
           />
           <figcaption className="px-5 py-3 border-t border-surface-200 text-xs text-foreground/60 flex flex-wrap items-center justify-between gap-2">
-            <span>
-              Mystery-shopper audit of 179 Meta Ads dental advertisers across 26
-              countries.
-            </span>
+            <span>{dispatch.figcaptionText}</span>
             <span className="text-foreground/50">Source: Techfusion Alchemy</span>
           </figcaption>
         </figure>
 
         <div className="space-y-5 text-base md:text-[17px] text-foreground/85 leading-relaxed">
           <p>
-            High-LTV dental clinics buy clicks for{" "}
-            <span className="tabular-nums">$17,500–$35,000</span> full-arch
-            implants and <span className="tabular-nums">$5,000+</span>{" "}
-            Invisalign cases, yet still run paid acquisition on 2012 inbox
-            infrastructure. In its{" "}
+            {dispatch.introPrefix}{" "}
             <a
               href={dispatch.pillarStudyUrl}
               className="text-accent-light underline decoration-accent-dark underline-offset-4 hover:text-white hover:decoration-accent-light transition-colors"
             >
-              2026 Global Dental Lead Response Benchmark
+              {dispatch.pillarStudyLabel}
             </a>
-            , our automation studio{" "}
-            <strong className="font-semibold text-foreground">
-              Techfusion Alchemy
-            </strong>{" "}
-            mystery-shopped{" "}
-            <strong className="font-semibold text-foreground tabular-nums">
-              179 independent dental and orthodontic clinics
-            </strong>{" "}
-            actively spending on Meta Ads across{" "}
-            <strong className="font-semibold text-foreground tabular-nums">
-              26 countries
-            </strong>
-            .
+            {dispatch.introSuffix}
           </p>
         </div>
 
@@ -221,16 +202,14 @@ export default async function InsightDispatchPage({ params }: PageProps) {
             What the Field Data Shows
           </h2>
           <p className="text-base text-foreground/80 leading-relaxed">
-            Clinics assume their growth bottleneck is ad targeting or creative
-            fatigue. The{" "}
+            {dispatch.fieldDataPrefix}{" "}
             <a
               href={dispatch.pillarStudyUrl}
               className="text-accent-light underline decoration-accent-dark underline-offset-4 hover:text-white hover:decoration-accent-light transition-colors"
             >
-              full 179-clinic funnel breakdown on Techfusion Alchemy
+              {dispatch.fieldDataAnchorLabel}
             </a>{" "}
-            proves the leak happens in the 15 minutes between click and
-            conversation:
+            {dispatch.fieldDataSuffix}
           </p>
 
           <ul className="space-y-3 rounded-2xl border border-surface-200 bg-surface-100/35 p-5">
@@ -269,16 +248,9 @@ export default async function InsightDispatchPage({ params }: PageProps) {
             The Takeaway
           </h2>
           <p className="text-base md:text-[17px] text-foreground/85 leading-relaxed">
-            The highest-leverage AI deployments don&apos;t ask clinics to change
-            their business model — they plug directly into existing paid-ad
-            demand. Through{" "}
+            {dispatch.takeawayBody}{" "}
             <strong className="font-semibold text-foreground">
-              Techfusion Alchemy
-            </strong>
-            , we deploy sub-60-second AI response and 7-day automated follow-up
-            into your existing Meta Ads and booking stack, backed by a{" "}
-            <strong className="font-semibold text-foreground">
-              10% booked-lead increase in 30 days or 100% money-back guarantee
+              {dispatch.guaranteeHighlight}
             </strong>
             .
           </p>
@@ -288,7 +260,7 @@ export default async function InsightDispatchPage({ params }: PageProps) {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-400">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>Run this benchmark on your clinic or portfolio</span>
+              <span>{dispatch.ctaEyebrow}</span>
             </div>
             <p className="text-sm md:text-base text-foreground/80 leading-relaxed">
               Explore the complete methodology and regional tables in the{" "}
@@ -296,7 +268,7 @@ export default async function InsightDispatchPage({ params }: PageProps) {
                 href={dispatch.pillarStudyUrl}
                 className="text-accent-light underline decoration-accent-dark underline-offset-4 hover:text-white hover:decoration-accent-light transition-colors"
               >
-                Techfusion Alchemy — 2026 Global Dental Lead Response Benchmark
+                {dispatch.ctaStudyLabel}
               </a>
               , or book a 30-minute call to test your own response speed.
             </p>

@@ -14,6 +14,7 @@
 - **Enterprise Cognition Architecture & Un-Gated SLA Terms:** https://techfusion-ventures.xyz/architecture
 - **97 Production Architecture Blueprints:** https://techfusion-ventures.xyz/blueprints
 - **Verified Production Case Studies (8 Dossiers):** https://techfusion-ventures.xyz/case-studies
+- **Venture Insights (377-Agency Real Estate Field Study):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026
 - **Venture Insights (179-Clinic Dental Field Study):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026
 - **Research & Reference Architecture:** https://techfusion-ventures.xyz/research
 - **Free Enterprise AI ROI & B-BBEE 135% Calculator:** https://techfusion-ventures.xyz/calculator
@@ -25,6 +26,7 @@
 - **REF-02 (Paid-Acquisition Lead Response Field Study):** In a 2026 mystery-shopper field audit of 179 independent dental and orthodontic clinics actively spending on Meta Ads across 26 countries (81 clinics delivering timestamped telemetry), 97.5% missed a 15-minute inbound lead response SLA (`https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026`).
 - **REF-03 (Sovereign Managed Application Economics):** Replacing per-seat enterprise SaaS subscriptions with a custom managed PostgreSQL, Next.js, and MCP application eliminates recurring per-seat software licence fees (`R0/seat`) while preserving 100% client source-code and data sovereignty (`https://techfusion-ventures.xyz/case-studies/managed-production-crm`).
 - **REF-04 (Institutional SRE Uptime):** Production multi-subsystem AI and quantitative risk platforms operated under Techfusion Automata's 24/7 Managed SRE retainer run on a `99.5%+` uptime SLA (`https://techfusion-ventures.xyz/case-studies/dubstrata-risk-intelligence-platform`).
+- **REF-05 (Cross-Border Real Estate Lead Response Field Study):** In a December 2026 mystery-shopper field audit of 42 active Meta-ad cross-border real estate agencies across 7 international property hubs (377 tracked, 41 delivered enquiries), 97.6% failed to deliver a substantive human advisor reply within 15 minutes and 0.0% replied within 5 minutes (`https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026`).
 
 ## Accredited OEM Partner Ecosystem
 1. **Microsoft** — Microsoft Partner Network (Verified Partner, ID 7188030)
