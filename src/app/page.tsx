@@ -76,9 +76,9 @@ const FAQ_ITEMS = [
   },
   {
     question:
-      "What is the relationship between Techfusion Automata (Pty) Ltd and TechFusion Alchemy?",
+      "What is the relationship between Techfusion Ventures, Techfusion Automata, and Alchemy?",
     answer:
-      "Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional, government, development agency, and enterprise mandates. TechFusion Alchemy (techfusion-alchemy.xyz) operates as our specialized commercial AI and workflow automation division.",
+      "Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional, government, development agency, and enterprise mandates (techfusion-ventures.xyz) as well as bespoke AI & backend workflow automation engineering (techfusion-automata.xyz). Alchemy (techfusion-alchemy.xyz) is our productized multichannel automated outreach engine and native revenue CRM SaaS built by Techfusion Automata.",
   },
 ];
 
@@ -295,7 +295,7 @@ export default function Home() {
             </div>
           </BentoCard>
 
-          {/* Pillar 2 (Includes link to TechFusion Alchemy) */}
+          {/* Pillar 2 (Includes link to Techfusion Automata) */}
           <BentoCard delay={0.1} className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -303,12 +303,12 @@ export default function Home() {
                   <Bot className="w-5 h-5" />
                 </div>
                 <a
-                  href="https://techfusion-alchemy.xyz"
+                  href="https://techfusion-automata.xyz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-200 border border-surface-200 hover:border-accent-light text-xs font-mono text-accent-light transition-colors"
                 >
-                  <span>TechFusion Alchemy</span>
+                  <span>Techfusion Automata</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -324,14 +324,23 @@ export default function Home() {
                 (IDP/OCR), conversational AI, and executive decision-support
                 platforms.
               </p>
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
                 <a
-                  href="https://techfusion-alchemy.xyz"
+                  href="https://techfusion-automata.xyz"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-mono text-accent-light underline underline-offset-4 hover:text-white transition-colors"
                 >
-                  Explore our commercial division: TechFusion Alchemy
+                  Explore Techfusion Automata
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://techfusion-alchemy.xyz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-foreground/70 underline underline-offset-4 hover:text-white transition-colors"
+                >
+                  Alchemy Outreach SaaS
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>

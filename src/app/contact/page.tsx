@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Send,
@@ -112,15 +112,17 @@ function ContactFormContent() {
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
+  const [prevPreset, setPrevPreset] = useState(preset);
   const [subject, setSubject] = useState(preset?.subject || "");
   const [message, setMessage] = useState(preset?.message || "");
 
-  useEffect(() => {
+  if (preset !== prevPreset) {
+    setPrevPreset(preset);
     if (preset) {
       setSubject(preset.subject);
       setMessage(preset.message);
     }
-  }, [preset]);
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

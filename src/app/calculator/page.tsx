@@ -153,7 +153,8 @@ export default function CalculatorPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("embed") === "1" || window.location.hash === "#embed") {
-      setIsEmbedVisible(true);
+      const id = window.requestAnimationFrame(() => setIsEmbedVisible(true));
+      return () => window.cancelAnimationFrame(id);
     }
   }, []);
 

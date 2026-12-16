@@ -82,21 +82,29 @@ export default function AboutPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-accent-light">Divisions</h2>
+          <h2 className="text-2xl font-semibold text-accent-light">Ecosystem &amp; Products</h2>
           <ul className="list-disc list-inside pl-4 space-y-2">
             <li>
-              <strong>Techfusion Automata:</strong> the contracting entity for
-              institutional, public-sector, development agency and enterprise
-              mandates across six service pillars.
+              <strong>
+                <a href="https://techfusion-automata.xyz" className="underline">
+                  Techfusion Automata
+                </a>
+                :
+              </strong>{" "}
+              our flagship bespoke AI and backend workflow automation engineering
+              company (custom n8n/Supabase pipelines, Vision OMS document AI,
+              autonomous lead triage, and 5-Day Pilot Sprints).
             </li>
             <li>
               <strong>
                 <a href="https://techfusion-alchemy.xyz" className="underline">
-                  TechFusion Alchemy
+                  Alchemy by Techfusion Automata
                 </a>
                 :
               </strong>{" "}
-              our commercial AI and backend automation division.
+              our productized multichannel automated outreach engine (Email,
+              LinkedIn, SMS, WhatsApp) with built-in email cross-warmup, social
+              safety governors, AI reply triage, and a native revenue CRM.
             </li>
           </ul>
         </section>

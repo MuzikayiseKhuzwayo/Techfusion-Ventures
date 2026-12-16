@@ -39,7 +39,7 @@ export default function InsightsIndexPage() {
     "@id": `${SITE_URL}/insights#collection`,
     name: "Techfusion Ventures Insights",
     description:
-      "Concise field insights from Techfusion Ventures and Techfusion Alchemy.",
+      "Concise field insights from Techfusion Ventures and Techfusion Automata.",
     url: `${SITE_URL}/insights`,
     publisher: {
       "@type": "Organization",

@@ -69,6 +69,13 @@ export function classifyTrafficBucket(
     }
   }
 
+  if (combined.includes("techfusion-automata.xyz")) {
+    return {
+      channel_bucket: "partner_affiliate_division",
+      traffic_origin: "techfusion-automata.xyz",
+    };
+  }
+
   if (combined.includes("techfusion-alchemy.xyz")) {
     return {
       channel_bucket: "partner_affiliate_division",

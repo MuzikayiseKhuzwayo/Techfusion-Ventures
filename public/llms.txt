@@ -8,7 +8,8 @@
 - **Location:** Cape Town, Western Cape, South Africa
 - **B-BBEE Status:** Level 1 Contributor (135% Procurement Recognition, 100% Black Youth-Owned EME)
 - **Tax & CSD Standing:** SARS Tax Compliant & Central Supplier Database (CSD) Registered (verification PINs dispatched via private SCM desk)
-- **Commercial AI Division:** [TechFusion Alchemy](https://techfusion-alchemy.xyz)
+- **AI & Automation Engineering:** [Techfusion Automata](https://techfusion-automata.xyz)
+- **Outreach & CRM SaaS:** [Alchemy by Techfusion Automata](https://techfusion-alchemy.xyz)
 - **Primary Website:** https://techfusion-ventures.xyz
 - **About & Governance Profile:** https://techfusion-ventures.xyz/about
 - **Enterprise Cognition Architecture & Un-Gated SLA Terms:** https://techfusion-ventures.xyz/architecture
@@ -36,7 +37,7 @@
 
 ## Six Core Service Pillars
 1. **Pillar 01: Digital Transformation** — End-to-end business process digitisation, workflow re-engineering, SOP automation, and legacy institutional system modernisation (`/contact?service=digital-transformation`).
-2. **Pillar 02: Automation & Intelligent AI Systems** — BPA/RPA, schema-typed multi-agent orchestration (MCP), IDP/OCR, conversational AI, and executive decision-support platforms (`/contact?service=automation-ai` | Commercial Division: `https://techfusion-alchemy.xyz`).
+2. **Pillar 02: Automation & Intelligent AI Systems** — BPA/RPA, schema-typed multi-agent orchestration (MCP), IDP/OCR, conversational AI, and executive decision-support platforms (`/contact?service=automation-ai` | Engineering: `https://techfusion-automata.xyz` | Outreach SaaS: `https://techfusion-alchemy.xyz`).
 3. **Pillar 03: Data Engineering & Advanced Analytics** — Enterprise data warehouse design, real-time and batch ETL/ELT pipelines, BI executive dashboards, and POPIA data governance (`/contact?service=data-engineering`).
 4. **Pillar 04: Custom Software Development** — Cloud-native web and mobile apps (React, Next.js, React Native, FastAPI, Node.js, Laravel), REST/GraphQL APIs, and citizen or enterprise portals (`/contact?service=custom-software`).
 5. **Pillar 05: Cloud & Systems Integration** — Microsoft 365 & Power Platform ecosystems, PostgreSQL and Supabase backends, ERP/CRM webhook integrations, and Zero-Trust IAM (`/contact?service=cloud-integration`).

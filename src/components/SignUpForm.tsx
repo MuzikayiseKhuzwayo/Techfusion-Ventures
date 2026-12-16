@@ -44,8 +44,8 @@ export default function SignUpForm() {
       <div className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
         <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
         <div>
-          <span className="font-semibold block">You're on the list!</span>
-          <span>We've received your email and will be in contact soon.</span>
+          <span className="font-semibold block">You&apos;re on the list!</span>
+          <span>We&apos;ve received your email and will be in contact soon.</span>
         </div>
       </div>
     );

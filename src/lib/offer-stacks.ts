@@ -29,7 +29,7 @@ export const OFFER_STACKS: OfferStack[] = [
     shortSummary:
       "Model-agnostic AI gateway, deterministic MCP verification shell, POPIA Sec 71 HITL behavioural capture, and continuous eval and model-swap CI/CD.",
     cognitionRole: "Unifying Spine — Extract, Synthesise, Deploy & Upgrade",
-    division: "Techfusion Automata & TechFusion Alchemy",
+    division: "Techfusion Automata",
     engagementModel: [
       "Phase 1: Cognition Audit & Unified Contract Blueprint (2–4 weeks)",
       "Phase 2: Deterministic Shell, Gateway & HITL Capture Build (6–10 weeks)",
@@ -155,8 +155,8 @@ export const OFFER_STACKS: OfferStack[] = [
     shortSummary:
       "Production BPA/RPA, schema-typed multi-agent MCP orchestration, hybrid IDP/OCR extraction, and POPIA Sec 71 HITL review consoles.",
     cognitionRole: "Stage 2: Execute & Capture — Deterministic Agents + HITL Feedback",
-    division: "Techfusion Automata & TechFusion Alchemy",
-    divisionUrl: "https://techfusion-alchemy.xyz",
+    division: "Techfusion Automata",
+    divisionUrl: "https://techfusion-automata.xyz",
     engagementModel: [
       "Pilot Sprint: High-Volume Workflow + Benchmark Proof (4 weeks)",
       "Production Rollout: Multi-Agent MCP + HITL Desk Deployment",

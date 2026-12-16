@@ -43,11 +43,18 @@
       "https://x.com/3mk4y_"
     ]
   },
-  "commercial_division": {
-    "name": "TechFusion Alchemy",
-    "url": "https://techfusion-alchemy.xyz",
+  "engineering_arm": {
+    "name": "Techfusion Automata",
+    "url": "https://techfusion-automata.xyz",
     "focus": "Custom AI & backend automation pipelines for high-growth businesses (sub-45s inbound lead triage, Vision OMS PO/invoice parsing, n8n + Supabase backends)"
   },
+  "saas_products": [
+    {
+      "name": "Alchemy by Techfusion Automata",
+      "url": "https://techfusion-alchemy.xyz",
+      "focus": "Multichannel automated outreach engine (Email, LinkedIn, SMS, WhatsApp) with built-in email cross-warmup, social safety governors, AI reply triage, and native revenue CRM"
+    }
+  ],
   "managed_institutional_platforms": [
     {
       "name": "Dubstrata",
@@ -61,6 +68,7 @@
     }
   ],
   "sameAs": [
+    "https://techfusion-automata.xyz",
     "https://techfusion-alchemy.xyz",
     "https://muzikhuzwayo.xyz",
     "https://dubstrata.com",

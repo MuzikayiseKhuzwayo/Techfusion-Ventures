@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "Techfusion Automata (Pty) Ltd is a South African digital transformation, deterministic AI, data engineering, and bespoke software consultancy. B-BBEE Level 1 EME (135% Recognition), ISO/IEC 42001 & 27001 aligned, POPIA Sec 71 compliant.",
   keywords: [
     "Techfusion Automata",
-    "TechFusion Alchemy",
+    "Alchemy by Techfusion Automata",
     "AI Consultancy South Africa",
     "Digital Transformation South Africa",
     "B-BBEE Level 1 IT Company",
@@ -105,7 +105,7 @@ const jsonLdGraph = {
       "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE_URL}/#organization`,
       name: "Techfusion Automata (Pty) Ltd",
-      alternateName: ["TechFusion Automata", "TechFusion Alchemy"],
+      alternateName: ["TechFusion Automata", "Techfusion Ventures"],
       legalName: "Techfusion Automata (Pty) Ltd",
       url: SITE_URL,
       logo: {
@@ -147,6 +147,7 @@ const jsonLdGraph = {
         addressCountry: "ZA",
       },
       sameAs: [
+        "https://techfusion-automata.xyz",
         "https://techfusion-alchemy.xyz",
         "https://muzikhuzwayo.xyz",
         "https://dubstrata.com",

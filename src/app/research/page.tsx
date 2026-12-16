@@ -48,7 +48,7 @@ const VERIFIED_FINDINGS: VerifiedFinding[] = [
     quotableSentence:
       "In a 2026 mystery-shopper field audit of 179 independent dental and orthodontic clinics actively spending on Meta Ads across 26 countries (81 clinics delivering timestamped telemetry), 97.5% missed a 15-minute inbound lead response SLA.",
     sourceNote:
-      "Empirical mystery-shopper dataset collected by TechFusion Alchemy across 26 countries; full breakdown published in Venture Insights.",
+      "Empirical mystery-shopper dataset collected by Techfusion Automata across 26 countries; full breakdown published in Venture Insights.",
     evidenceLink:
       "/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026",
     evidenceLabel: "Read 179-Clinic Field Study",
@@ -82,7 +82,7 @@ const VERIFIED_FINDINGS: VerifiedFinding[] = [
     quotableSentence:
       "In a December 2026 mystery-shopper field audit of 42 active Meta-ad cross-border real estate agencies across 7 international property hubs (377 active advertisers tracked, 41 delivered enquiries), 97.6% failed to deliver a substantive human advisor reply within 15 minutes and 0.0% replied within 5 minutes.",
     sourceNote:
-      "Empirical mystery-shopper dataset collected by Techfusion Alchemy across Spain, Turkey, Cyprus, Greece, UAE, Portugal, and Montenegro; full breakdown published in Venture Insights.",
+      "Empirical mystery-shopper dataset collected by Techfusion Automata across Spain, Turkey, Cyprus, Greece, UAE, Portugal, and Montenegro; full breakdown published in Venture Insights.",
     evidenceLink:
       "/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026",
     evidenceLabel: "Read 377-Agency Property Study",
@@ -230,7 +230,7 @@ export default function ResearchPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <span className="font-mono text-xs text-accent-dark leading-snug">
-                      {finding.id} // {finding.category}
+                      {finding.id} {"//"} {finding.category}
                     </span>
                     <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold tabular-nums">
                       {finding.metricBadge}

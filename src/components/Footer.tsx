@@ -6,32 +6,47 @@ import { BOOKING_URL } from "@/lib/booking";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-surface-200 bg-background py-12 mt-20">
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-        <div>
-          <div className="flex items-center gap-2.5 mb-4">
+    <footer className="border-t border-surface-200 bg-background py-14 mt-20">
+      <div className="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+        {/* Brand */}
+        <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+          <div className="flex items-center gap-2.5">
             <Image
               src="/techfusion_automata_ico.ico"
-              alt="TechFusion Automata Logo"
+              alt="Techfusion Automata Logo"
               width={22}
               height={22}
             />
-            <h3 className="font-bold text-lg text-accent-light">
+            <span className="font-bold text-base tracking-tight text-accent-light">
               Techfusion Automata
-            </h3>
+            </span>
           </div>
-          <p className="text-foreground/70 text-sm max-w-xs leading-relaxed">
-            Deterministic AI, data engineering, and bespoke digital
-            transformation for public-sector, development agency, and
-            enterprise mandates.
+          <p className="text-foreground/65 text-sm max-w-xs leading-relaxed">
+            Deterministic AI, data engineering, and digital transformation for
+            public-sector, development agency, and enterprise mandates.
+          </p>
+          <p className="font-mono text-[11px] text-foreground/45">
+            B-BBEE Level 1 (135%) &middot; ISO/IEC 42001 &amp; 27001 Aligned
           </p>
         </div>
 
-        <div>
-          <h4 className="font-semibold text-accent-light mb-4">
-            Divisions &amp; Capabilities
+        {/* Ecosystem */}
+        <div className="lg:col-span-2">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/45 mb-4">
+            Ecosystem
           </h4>
           <ul className="space-y-2.5 text-sm text-foreground/70">
+            <li>
+              <a
+                href="https://techfusion-automata.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent-light transition-colors inline-flex items-center gap-1"
+              >
+                Automata
+                <ArrowUpRight className="w-3.5 h-3.5 text-foreground/40" />
+              </a>
+            </li>
             <li>
               <a
                 href="https://techfusion-alchemy.xyz"
@@ -39,16 +54,44 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-accent-light transition-colors inline-flex items-center gap-1"
               >
-                TechFusion Alchemy
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                Alchemy
+                <ArrowUpRight className="w-3.5 h-3.5 text-foreground/40" />
               </a>
             </li>
+            <li>
+              <a
+                href="https://dubstrata.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent-light transition-colors inline-flex items-center gap-1"
+              >
+                Dubstrata
+                <ArrowUpRight className="w-3.5 h-3.5 text-foreground/40" />
+              </a>
+            </li>
+            <li>
+              <Link
+                href="/about"
+                className="hover:text-accent-light transition-colors"
+              >
+                About
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Explore */}
+        <div className="lg:col-span-3">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/45 mb-4">
+            Explore
+          </h4>
+          <ul className="space-y-2.5 text-sm text-foreground/70">
             <li>
               <Link
                 href="/#capabilities"
                 className="hover:text-accent-light transition-colors"
               >
-                6 Core Service Pillars
+                Service Pillars
               </Link>
             </li>
             <li>
@@ -56,55 +99,15 @@ export default function Footer() {
                 href="/architecture"
                 className="hover:text-accent-light transition-colors"
               >
-                Cognition Architecture &amp; Offer Stacks
+                Architecture &amp; Stacks
               </Link>
             </li>
-            <li>
-              <Link
-                href="/#governance"
-                className="hover:text-accent-light transition-colors"
-              >
-                AI &amp; Security Governance
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/about"
-                className="hover:text-accent-light transition-colors"
-              >
-                About &amp; OEM Ecosystem
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/#procurement"
-                className="hover:text-accent-light transition-colors"
-              >
-                Procurement Readiness
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="font-semibold text-accent-light mb-4">
-            Proof &amp; Resources
-          </h4>
-          <ul className="space-y-2.5 text-sm text-foreground/70">
             <li>
               <Link
                 href="/case-studies"
                 className="hover:text-accent-light transition-colors"
               >
-                Case Studies &amp; Live Builds
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/insights"
-                className="hover:text-accent-light transition-colors"
-              >
-                Venture Insights &amp; Dispatches
+                Case Studies
               </Link>
             </li>
             <li>
@@ -112,7 +115,7 @@ export default function Footer() {
                 href="/blueprints"
                 className="hover:text-accent-light transition-colors"
               >
-                97 Architecture Blueprints
+                Blueprints Library
               </Link>
             </li>
             <li>
@@ -120,91 +123,70 @@ export default function Footer() {
                 href="/research"
                 className="hover:text-accent-light transition-colors"
               >
-                AI &amp; POPIA Governance Research
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/calculator"
-                className="hover:text-accent-light transition-colors"
-              >
-                Enterprise ROI &amp; B-BBEE Calculator
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/#faq"
-                className="hover:text-accent-light transition-colors"
-              >
-                Procurement &amp; Governance FAQ
+                Research &amp; Insights
               </Link>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h4 className="font-semibold text-accent-light mb-3">
-            Executive Desk &amp; Updates
+        {/* Executive Desk */}
+        <div className="sm:col-span-2 lg:col-span-3 space-y-4">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/45">
+            Executive Desk
           </h4>
-          <p className="text-sm text-foreground/70 mb-2.5 leading-relaxed">
-            For service inquiries, RFPs, or statutory verification packs:
-          </p>
-          <div className="flex flex-col items-start gap-2">
+          <div className="flex flex-col items-start gap-2 text-sm">
             <Link
               href="/contact"
-              className="inline-block text-sm text-accent-light hover:text-white transition-colors underline underline-offset-4"
+              className="text-accent-light hover:text-white transition-colors underline underline-offset-4"
             >
-              Send a private inquiry &rarr;
+              Private inquiry &rarr;
             </Link>
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-foreground/80 hover:text-accent-light transition-colors"
+              className="inline-flex items-center gap-1.5 text-foreground/75 hover:text-accent-light transition-colors"
             >
-              <Calendar className="w-3.5 h-3.5 text-accent-dark" />
-              <span>Book a 30-minute call</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 text-foreground/45" />
+              <span>Book a 30-min call</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-foreground/40" />
             </a>
           </div>
-
-          <div className="mt-5 pt-5 border-t border-surface-200/70">
-            <p className="text-xs text-foreground/60 mb-2.5 leading-relaxed">
-              Sign up for updates on our engineering developments and
-              initiatives.
-            </p>
+          <div className="pt-2">
             <SignUpForm />
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 mt-12 pt-8 border-t border-surface-200/50 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-foreground/50">
-        <p>
-          &copy; {new Date().getFullYear()} Techfusion Automata (Pty) Ltd. All
-          rights reserved.
+      {/* Bottom Bar */}
+      <div className="container mx-auto px-4 mt-12 pt-6 border-t border-surface-200/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-foreground/45">
+        <p suppressHydrationWarning>
+          &copy; {new Date().getFullYear()} Techfusion Automata (Pty) Ltd.
         </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="font-mono text-[11px]">B-BBEE Level 1 (135%)</span>
-          <span className="font-mono text-[11px]">
-            ISO/IEC 42001 &amp; 27001 Aligned
-          </span>
+        <div className="flex flex-wrap items-center gap-5">
           <Link
-            href="/calculator?embed=1#embed"
+            href="/calculator"
             className="hover:text-foreground transition-colors"
           >
-            Embed Calculator
+            ROI Calculator
+          </Link>
+          <Link
+            href="/#faq"
+            className="hover:text-foreground transition-colors"
+          >
+            FAQ
           </Link>
           <Link
             href="/privacy"
             className="hover:text-foreground transition-colors"
           >
-            Privacy Policy
+            Privacy
           </Link>
           <Link
             href="/terms"
             className="hover:text-foreground transition-colors"
           >
-            Terms of Service
+            Terms
           </Link>
         </div>
       </div>

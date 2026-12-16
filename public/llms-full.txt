@@ -19,7 +19,8 @@ Techfusion Automata (Pty) Ltd is a South African technology consultancy speciali
 - **Venture Insights (179-Clinic Dental Field Data):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026
 - **Research & Reference Architecture:** https://techfusion-ventures.xyz/research
 - **Interactive Enterprise AI ROI & B-BBEE 135% Calculator:** https://techfusion-ventures.xyz/calculator
-- **Commercial Automation Division:** https://techfusion-alchemy.xyz
+- **AI & Automation Engineering:** https://techfusion-automata.xyz
+- **Outreach & CRM SaaS (Alchemy):** https://techfusion-alchemy.xyz
 - **Executive Contact & SCM Desk:** https://techfusion-ventures.xyz/contact (email: muzikhuzwayo@techfusion-ventures.xyz | tel: +27 81 813 1933)
 - **Direct 30-Minute Architecture & Scoping Call:** https://calendly.com/muzikhuzwayo-techfusion-ventures/30min
 
@@ -73,7 +74,7 @@ Canonical Architecture & SLA Summary: https://techfusion-ventures.xyz/architectu
 
 0. **Stack 00: Enterprise Cognition Infrastructure** — Model-agnostic AI gateway (`/chat`, `/embed`, `/rerank`, `/agent`), deterministic MCP verification shell, POPIA Section 71 HITL capture, and continuous eval/model-swap CI/CD.
 1. **Pillar 01: Digital Transformation & SOP Modernisation** (`/contact?service=digital-transformation`)
-2. **Pillar 02: Automation & Intelligent AI Systems** (`/contact?service=automation-ai` | Commercial Division: `https://techfusion-alchemy.xyz`)
+2. **Pillar 02: Automation & Intelligent AI Systems** (`/contact?service=automation-ai` | Engineering: `https://techfusion-automata.xyz` | Outreach SaaS: `https://techfusion-alchemy.xyz`)
 3. **Pillar 03: Data Engineering & Advanced Analytics** (`/contact?service=data-engineering`)
 4. **Pillar 04: Custom Software Development** (`/contact?service=custom-software`)
 5. **Pillar 05: Cloud & Systems Integration** (`/contact?service=cloud-integration`)
@@ -85,4 +86,4 @@ Canonical Architecture & SLA Summary: https://techfusion-ventures.xyz/architectu
 - **Is Techfusion Automata (Pty) Ltd a B-BBEE Level 1 vendor?** Yes. 100% Black Youth-Owned EME (CIPC 2026/399837/07) with B-BBEE Level 1 status (135% procurement recognition).
 - **How do SCM officers request CIPC, SARS, and B-BBEE verification packs?** Via private dispatch at `https://techfusion-ventures.xyz/contact?doc=bid-pack`.
 - **How does Techfusion Automata ensure AI compliance with POPIA Section 71?** Through ISO/IEC 42001:2023 and NIST AI RMF 1.0-aligned governance, deterministic MCP schemas, cryptographic audit trails, and mandatory Human-in-the-Loop (HITL) review gates (`p < 0.96`).
-- **What is the relationship between Techfusion Automata, TechFusion Alchemy, and Dubstrata?** Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity; TechFusion Alchemy (`https://techfusion-alchemy.xyz`) is its commercial AI and workflow automation division; Dubstrata (`https://dubstrata.com`, Reg: `2026/563173/07`) is a flagship managed SRE institutional platform (`CS-02`).
+- **What is the relationship between Techfusion Ventures, Techfusion Automata, Alchemy, and Dubstrata?** Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional mandates (`https://techfusion-ventures.xyz`) and bespoke AI/backend automation engineering (`https://techfusion-automata.xyz`); Alchemy (`https://techfusion-alchemy.xyz`) is its productized multichannel automated outreach & CRM SaaS; Dubstrata (`https://dubstrata.com`, Reg: `2026/563173/07`) is a flagship managed SRE institutional platform (`CS-02`).

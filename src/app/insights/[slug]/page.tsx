@@ -195,7 +195,7 @@ export default async function InsightDispatchPage({ params }: PageProps) {
           />
           <figcaption className="px-5 py-3 border-t border-surface-200 text-xs text-foreground/60 flex flex-wrap items-center justify-between gap-2">
             <span>{dispatch.figcaptionText}</span>
-            <span className="text-foreground/50">Source: Techfusion Alchemy</span>
+            <span className="text-foreground/50">Source: Techfusion Automata</span>
           </figcaption>
         </figure>
 

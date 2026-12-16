@@ -362,7 +362,7 @@ export default function ArchitecturePage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-200 border border-surface-200 hover:border-accent-light text-xs font-mono text-accent-light transition-colors"
                     >
-                      <span>TechFusion Alchemy</span>
+                      <span>Techfusion Automata</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}

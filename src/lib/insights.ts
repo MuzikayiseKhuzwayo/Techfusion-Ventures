@@ -51,7 +51,7 @@ export const INSIGHTS: InsightDispatch[] = [
     authorRole: "Founder & CEO",
     organization: "Techfusion Ventures",
     metaDescription:
-      "Field data from Techfusion Alchemy shows 97.6% of cross-border real estate agencies running paid Meta Ads fail to deliver a substantive human reply within 15 minutes — and 0% reply inside 5 minutes.",
+      "Field data from Techfusion Automata shows 97.6% of cross-border real estate agencies running paid Meta Ads fail to deliver a substantive human reply within 15 minutes — and 0% reply inside 5 minutes.",
     ogImage: "/research/visuals-property/05-og-hero-1200x630.png",
     ogImageAlt:
       "2026 Cross-Border Real Estate Lead Response Benchmark — 97.6% of audited agencies missed the 15-minute substantive response window across 7 international property hubs",
@@ -62,28 +62,28 @@ export const INSIGHTS: InsightDispatch[] = [
       "Cross-Border Property",
       "AI Infrastructure",
       "Unit Economics",
-      "Techfusion Alchemy",
+      "Techfusion Automata",
     ],
     pillarStudyUrl:
-      "https://techfusion-alchemy.xyz/research/property-lead-response-benchmark-2026",
+      "https://techfusion-automata.xyz/research/property-lead-response-benchmark-2026",
     pillarStudyLabel: "2026 Cross-Border Real Estate Lead Response Benchmark",
     introPrefix:
       "Cross-border property brokerages buy clicks for €250,000+ Golden Visa residences, €600k–€1M Mediterranean villas, and off-plan Dubai towers worth €7,500–$12,000+ in commission per deal — yet still route international buyers into slow, manual email inboxes. In its",
     introSuffix:
-      ", our automation studio Techfusion Alchemy tracked 377 active Meta-ad property agencies across 7 international hubs (UAE, Turkey, Spain, Cyprus, Greece, Portugal, and Montenegro) and mystery-shopped 42 top advertisers running 196 live ads.",
+      ", our AI & automation engineering team at Techfusion Automata tracked 377 active Meta-ad property agencies across 7 international hubs (UAE, Turkey, Spain, Cyprus, Greece, Portugal, and Montenegro) and mystery-shopped 42 top advertisers running 196 live ads.",
     fieldDataPrefix:
       "Brokerages assume their bottleneck is lead quality or ad fatigue. The",
     fieldDataAnchorLabel:
-      "full 377-agency funnel breakdown on Techfusion Alchemy",
+      "full 377-agency funnel breakdown on Techfusion Automata",
     fieldDataSuffix:
       "proves the leak happens in the 15 minutes between click and conversation:",
     takeawayBody:
-      "The highest-leverage AI deployments don't ask brokerages to reinvent their sales model — they plug directly into existing paid-ad demand across time zones. Through Techfusion Alchemy, we deploy sub-60-second multilingual AI qualification and 7-day WhatsApp/email recovery into your existing Meta Ads and CRM stack, backed by a",
+      "The highest-leverage AI deployments don't ask brokerages to reinvent their sales model — they plug directly into existing paid-ad demand across time zones. Through Techfusion Automata, we deploy sub-60-second multilingual AI qualification and 7-day WhatsApp/email recovery into your existing Meta Ads and CRM stack, backed by a",
     guaranteeHighlight:
       "10% increase in qualified buyer conversations and booked viewings in 30 days or 100% money-back guarantee",
     ctaEyebrow: "Run this benchmark on your brokerage or developer desk",
     ctaStudyLabel:
-      "Techfusion Alchemy — 2026 Cross-Border Real Estate Lead Response Benchmark",
+      "Techfusion Automata — 2026 Cross-Border Real Estate Lead Response Benchmark",
     headlineFinding: {
       highlight: "97.6% (40 of 41)",
       body: "of delivered international buyer enquiries received zero substantive human advisor reply inside the critical 15-minute window — and 0.0% replied within 5 minutes.",
@@ -120,7 +120,7 @@ export const INSIGHTS: InsightDispatch[] = [
     authorRole: "Founder & CEO",
     organization: "Techfusion Ventures",
     metaDescription:
-      "Field data from Techfusion Alchemy shows 97.5% of dental clinics running paid Meta Ads fail to respond within 15 minutes — exposing a massive operational arbitrage.",
+      "Field data from Techfusion Automata shows 97.5% of dental clinics running paid Meta Ads fail to respond within 15 minutes — exposing a massive operational arbitrage.",
     ogImage: "/research/visuals/05-og-hero-1200x630.png",
     ogImageAlt:
       "2026 Global Dental Lead Response Benchmark — 97.5% of audited clinics missed the 15-minute response window across 179 active Meta advertisers in 26 countries",
@@ -130,28 +130,28 @@ export const INSIGHTS: InsightDispatch[] = [
       "Healthcare Automation",
       "AI Infrastructure",
       "Unit Economics",
-      "Techfusion Alchemy",
+      "Techfusion Automata",
     ],
     pillarStudyUrl:
-      "https://techfusion-alchemy.xyz/research/dental-lead-response-benchmark-2026",
+      "https://techfusion-automata.xyz/research/dental-lead-response-benchmark-2026",
     pillarStudyLabel: "2026 Global Dental Lead Response Benchmark",
     introPrefix:
       "High-LTV dental clinics buy clicks for $17,500–$35,000 full-arch implants and $5,000+ Invisalign cases, yet still run paid acquisition on 2012 inbox infrastructure. In its",
     introSuffix:
-      ", our automation studio Techfusion Alchemy mystery-shopped 179 independent dental and orthodontic clinics actively spending on Meta Ads across 26 countries.",
+      ", our AI & automation engineering team at Techfusion Automata mystery-shopped 179 independent dental and orthodontic clinics actively spending on Meta Ads across 26 countries.",
     fieldDataPrefix:
       "Clinics assume their growth bottleneck is ad targeting or creative fatigue. The",
     fieldDataAnchorLabel:
-      "full 179-clinic funnel breakdown on Techfusion Alchemy",
+      "full 179-clinic funnel breakdown on Techfusion Automata",
     fieldDataSuffix:
       "proves the leak happens in the 15 minutes between click and conversation:",
     takeawayBody:
-      "The highest-leverage AI deployments don't ask clinics to change their business model — they plug directly into existing paid-ad demand. Through Techfusion Alchemy, we deploy sub-60-second AI response and 7-day automated follow-up into your existing Meta Ads and booking stack, backed by a",
+      "The highest-leverage AI deployments don't ask clinics to change their business model — they plug directly into existing paid-ad demand. Through Techfusion Automata, we deploy sub-60-second AI response and 7-day automated follow-up into your existing Meta Ads and booking stack, backed by a",
     guaranteeHighlight:
       "10% booked-lead increase in 30 days or 100% money-back guarantee",
     ctaEyebrow: "Run this benchmark on your clinic or portfolio",
     ctaStudyLabel:
-      "Techfusion Alchemy — 2026 Global Dental Lead Response Benchmark",
+      "Techfusion Automata — 2026 Global Dental Lead Response Benchmark",
     headlineFinding: {
       highlight: "97.5% (79 of 81)",
       body: "of delivered patient enquiries went unanswered inside the critical 15-minute window — and 0% triggered an instant auto-responder.",
