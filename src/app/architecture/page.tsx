@@ -465,6 +465,97 @@ export default function ArchitecturePage() {
               </p>
             </div>
           </div>
+
+          <div className="mt-6 overflow-x-auto rounded-xl border border-surface-200 bg-background/60">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-surface-200 bg-surface-100/50 font-mono text-[11px] uppercase tracking-wider text-accent-dark">
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Phase / SLA Tier
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Published Commitment
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Scope &amp; Governance Control
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-200/70 text-foreground/80">
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-foreground whitespace-nowrap">
+                    Phase 1: Cognition Audit &amp; Contract
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-accent-light whitespace-nowrap tabular-nums">
+                    2–4 weeks
+                  </td>
+                  <td className="px-4 py-3.5 leading-relaxed">
+                    Process mapping, POPIA Sec 71 risk tiering, unified{" "}
+                    <code className="font-mono text-[11px] text-accent-light">
+                      /chat
+                    </code>
+                    ,{" "}
+                    <code className="font-mono text-[11px] text-accent-light">
+                      /embed
+                    </code>
+                    ,{" "}
+                    <code className="font-mono text-[11px] text-accent-light">
+                      /rerank
+                    </code>
+                    ,{" "}
+                    <code className="font-mono text-[11px] text-accent-light">
+                      /agent
+                    </code>{" "}
+                    schema.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-foreground whitespace-nowrap">
+                    Phase 2: Deterministic MCP &amp; HITL Build
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-accent-light whitespace-nowrap tabular-nums">
+                    6–10 weeks
+                  </td>
+                  <td className="px-4 py-3.5 leading-relaxed">
+                    Containerised MCP servers,{" "}
+                    <code className="font-mono text-[11px] text-accent-light">
+                      p &lt; 0.96
+                    </code>{" "}
+                    HITL queue,{" "}
+                    <code className="font-mono text-[11px] text-accent-light">
+                      af-south-1
+                    </code>{" "}
+                    / SA North data residency, shadow evals.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-foreground whitespace-nowrap">
+                    Phase 3: Managed SRE &amp; Model-Swap
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-accent-light whitespace-nowrap tabular-nums">
+                    99.5%+ platform SLA / 99.92% webhook SLA
+                  </td>
+                  <td className="px-4 py-3.5 leading-relaxed">
+                    Circuit-breaker model routing (cloud OEM + open-weight
+                    fallback), hash-chained audit logs, continuous golden-set
+                    regression CI/CD.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3.5 font-semibold text-foreground whitespace-nowrap">
+                    Incident Response Targets (Managed SRE)
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-accent-light whitespace-nowrap tabular-nums">
+                    Sev 1 1h / Sev 2 4h / Sev 3 NBD
+                  </td>
+                  <td className="px-4 py-3.5 leading-relaxed">
+                    Aligned to ISO/IEC 27001:2022 &amp; 42001:2023 operational
+                    runbooks.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

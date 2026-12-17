@@ -4,6 +4,9 @@ export const metadata: Metadata = {
   title: "Pre-Call Executive Briefing",
   description:
     "Watch our 5-minute executive briefing on how Techfusion Automata engineers owned B2B lead-gen systems, deterministic document pipelines, self-hosted AI, and sovereign commercial infrastructure.",
+  alternates: {
+    canonical: "https://techfusion-ventures.xyz/briefing",
+  },
   robots: {
     index: false,
     follow: true,

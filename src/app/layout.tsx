@@ -151,6 +151,8 @@ const jsonLdGraph = {
         "https://techfusion-alchemy.xyz",
         "https://muzikhuzwayo.xyz",
         "https://dubstrata.com",
+        "https://paper.dubstrata.com",
+        "https://quantix-ai.app",
         "https://www.linkedin.com/in/muzikayise-khuzwayo-121b43171/",
         "https://github.com/MuzikayiseKhuzwayo",
         "https://www.youtube.com/@MuziKhuzwayoSystems",

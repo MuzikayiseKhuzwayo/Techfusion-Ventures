@@ -60,7 +60,7 @@ const FAQ_ITEMS = [
     question:
       "How does Techfusion Automata ensure AI compliance with POPIA Section 71 and ISO/IEC 42001?",
     answer:
-      "Every AI and automated workflow is engineered under our ISO/IEC 42001:2023 (AIMS) and NIST AI Risk Management Framework (AI RMF 1.0) charter. We embed Human-in-the-Loop (HITL) approval gates, deterministic execution guardrails, cryptographic audit logs, and full POPIA Section 71 protections against solely automated adverse decisions.",
+      "Every AI and automated workflow is engineered with governance aligned to ISO/IEC 42001:2023 (AIMS), ISO/IEC 27001:2022, and NIST AI RMF 1.0. We embed Human-in-the-Loop (HITL) confidence-threshold approval gates (p < 0.96), deterministic MCP execution guardrails, cryptographic audit logs, and full POPIA Section 71(3) non-rubber-stamp human adjudication against solely automated adverse decisions.",
   },
   {
     question:
@@ -76,9 +76,9 @@ const FAQ_ITEMS = [
   },
   {
     question:
-      "What is the relationship between Techfusion Ventures, Techfusion Automata, and Alchemy?",
+      "What is the relationship between Techfusion Ventures, Techfusion Automata, Alchemy, and Dubstrata?",
     answer:
-      "Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional, government, development agency, and enterprise mandates (techfusion-ventures.xyz) as well as bespoke AI & backend workflow automation engineering (techfusion-automata.xyz). Alchemy (techfusion-alchemy.xyz) is our productized multichannel automated outreach engine and native revenue CRM SaaS built by Techfusion Automata.",
+      "Techfusion Automata (Pty) Ltd is the CIPC-registered contracting entity for institutional, government, development agency, and enterprise mandates (https://techfusion-ventures.xyz) as well as bespoke AI and backend workflow automation engineering (https://techfusion-automata.xyz). Alchemy (https://techfusion-alchemy.xyz) is our productized multichannel automated outreach engine and native revenue CRM SaaS built by Techfusion Automata. Dubstrata (https://dubstrata.com, paper.dubstrata.com, quantix-ai.app; Dubstrata (Pty) Ltd, Reg: 2026/563173/07) is an institutional risk-intelligence and quantitative engineering client platform built and operated on a 24/7 Managed SRE retainer (CS-02).",
   },
 ];
 
@@ -609,7 +609,7 @@ export default function Home() {
                   INFORMATION SECURITY
                 </span>
                 <h3 className="font-bold text-lg text-foreground mt-1">
-                  ISO/IEC 27001:2022 ISMS
+                  ISO/IEC 27001:2022 ISMS (Aligned)
                 </h3>
                 <p className="text-xs text-foreground/70 mt-2 leading-relaxed">
                   Integrated ISMS &amp; AIMS preparation pack and controls

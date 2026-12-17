@@ -36,13 +36,13 @@ export const OFFER_STACKS: OfferStack[] = [
       "Phase 3: Continuous Eval CI/CD & Model-Swap Retainer (Ongoing SLA)",
     ],
     deliverables: [
-      "Unified internal AI API contract (/chat, /embed, /rerank, /agent) across 5 OEM clouds and open weights",
+      "Unified internal AI API contract (/chat, /embed, /rerank, /agent) across 4 active OEM ecosystems (Microsoft, OpenAI, Google Cloud, AWS) and open weights",
       "3-layer deterministic shell (Decision Router -> Probabilistic Generation -> Schema/Source Verifier)",
       "POPIA Sec 71 HITL exception queue capturing structured Data + Context + Feedback + Outcomes",
       "Automated golden evaluation suite and zero-downtime model-swap benchmark harness",
     ],
     governance: [
-      "ISO/IEC 42001:2023 AIMS",
+      "ISO/IEC 42001:2023 (AIMS) Aligned",
       "NIST AI RMF 1.0",
       "POPIA Sec 71 HITL",
       "Cryptographic Audit Logs",
@@ -169,7 +169,7 @@ export const OFFER_STACKS: OfferStack[] = [
       "Cryptographic execution logs and ISO/IEC 42001 compliance telemetry",
     ],
     governance: [
-      "ISO/IEC 42001 AIMS",
+      "ISO/IEC 42001 (AIMS) Aligned",
       "POPIA Sec 71 Safeguards",
       "NIST AI RMF 1.0",
       "92.5% Defect Reduction Benchmark",
@@ -232,7 +232,7 @@ export const OFFER_STACKS: OfferStack[] = [
     ],
     governance: [
       "POPIA Data Governance",
-      "ISO/IEC 27001 ISMS",
+      "ISO/IEC 27001 (ISMS) Aligned",
       "Automated Reconciliation Audits",
     ],
     layers: [
@@ -292,9 +292,9 @@ export const OFFER_STACKS: OfferStack[] = [
       "Full source-code handover, OpenAPI documentation, and security hardening",
     ],
     governance: [
-      "ISO/IEC 27001 Secure SDLC",
+      "ISO/IEC 27001-Aligned Secure SDLC",
       "WCAG 2.1 AA Accessibility",
-      "DigiCert PKI & TLS Lifecycle",
+      "Enterprise PKI & TLS 1.3 Lifecycle",
     ],
     layers: [
       {
@@ -353,8 +353,8 @@ export const OFFER_STACKS: OfferStack[] = [
       "Zero-Trust Identity & Access Management (SSO, RBAC, MFA, audit trails)",
     ],
     governance: [
-      "5 Verified OEM Ecosystems",
-      "ISO/IEC 27001 Access Controls",
+      "4 Active OEM Ecosystems",
+      "ISO/IEC 27001-Aligned Access Controls",
       "99.92% Webhook Delivery SLA",
     ],
     layers: [
@@ -388,7 +388,7 @@ export const OFFER_STACKS: OfferStack[] = [
         components: [
           "Microsoft Azure, AWS and Google Cloud architecture",
           "SSO, RBAC, conditional access and secret vaults",
-          "DigiCert PKI and automated certificate lifecycle",
+          "Enterprise PKI and automated TLS certificate lifecycle",
         ],
       },
     ],
