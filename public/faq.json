@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-faq-v1.json",
-  "version": "2026-12-07",
+  "version": "2026-12-18",
   "publisher": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/#faq",
   "faqs": [
@@ -14,7 +14,7 @@
     },
     {
       "question": "How does Techfusion Automata ensure AI compliance with POPIA Section 71 and ISO/IEC 42001?",
-      "answer": "Every AI and automated workflow is engineered with governance aligned to ISO/IEC 42001:2023 (AIMS), ISO/IEC 27001:2022, and NIST AI RMF 1.0. We embed Human-in-the-Loop (HITL) approval gates (p < 0.96), deterministic MCP execution guardrails, cryptographic audit logs, and full POPIA Section 71 protections against solely automated adverse decisions."
+      "answer": "Every AI and automated workflow is engineered with governance aligned to ISO/IEC 42001:2023 (AIMS), ISO/IEC 27001:2022, and NIST AI RMF 1.0. We embed Human-in-the-Loop (HITL) approval gates (p < 0.96), deterministic MCP execution guardrails, cryptographic audit logs, and full POPIA Section 71(3) non-rubber-stamp human adjudication, plain-language decision rationale, and data-subject representation workflows against solely automated adverse decisions, hosted onshore in AWS Africa (Cape Town, af-south-1) or Microsoft Azure South Africa North for POPIA Section 72 residency."
     },
     {
       "question": "What are Techfusion Automata's Six Core Service Pillars and delivery timelines?",

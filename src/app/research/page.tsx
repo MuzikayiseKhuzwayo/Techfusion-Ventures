@@ -131,7 +131,7 @@ export default function ResearchPage() {
           "@id": "https://techfusion-ventures.xyz/#organization",
         },
         datePublished: "2026-11-01",
-        dateModified: "2026-12-07",
+        dateModified: "2026-12-18",
         mainEntityOfPage: "https://techfusion-ventures.xyz/research",
       },
       {
@@ -427,6 +427,111 @@ export default function ResearchPage() {
                 &times; C_contract)
               </code>
             </p>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-8 border-t border-surface-200/70">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-accent-dark">
+                POPIA Section 71(3)(a)&ndash;(b) &amp; Section 72 Checklist
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-foreground mt-1">
+                Non-Rubber-Stamp HITL, Explainability (XAI) &amp; Appeals Matrix
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-foreground/55">
+              Engineering controls mapped to statutory clauses
+            </span>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-surface-200 bg-background/60">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-surface-200 bg-surface-100/70 font-mono text-xs text-accent-light">
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    POPIA Statutory Clause
+                  </th>
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Engineering Control in Techfusion Automata Stack
+                  </th>
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Verification Artefact
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-200/60 text-foreground/75">
+                <tr>
+                  <th
+                    scope="row"
+                    className="py-3.5 px-4 font-semibold text-foreground align-top whitespace-nowrap"
+                  >
+                    Sec 71(1) Non-Rubber-Stamp HITL
+                  </th>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Decisions with <code>p &lt; 0.96</code> or adverse impact
+                    pause in an interactive adjudication UI requiring human
+                    sign-off (<code>Approve / Override / Escalate</code>) before
+                    downstream ERP/CRM execution.
+                  </td>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Immutable operator ID, timestamp &amp; override rationale in
+                    PostgreSQL audit log
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    className="py-3.5 px-4 font-semibold text-foreground align-top whitespace-nowrap"
+                  >
+                    Sec 71(3)(b) Underlying Logic (XAI)
+                  </th>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Deterministic MCP verifier pairs model outputs with
+                    plain-language feature/document citations so operators and
+                    data subjects can inspect <em>why</em> a case was flagged.
+                  </td>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    JSON-Schema structured rationale + source document chunk
+                    pointers
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    className="py-3.5 px-4 font-semibold text-foreground align-top whitespace-nowrap"
+                  >
+                    Sec 71(3)(a) Representation Queue
+                  </th>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Automated adverse notifications include a direct
+                    appeal/representation link routing counter-evidence to a
+                    secondary human adjudicator within SLA.
+                  </td>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Secondary review queue state transition + SLA timer
+                    telemetry
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    className="py-3.5 px-4 font-semibold text-foreground align-top whitespace-nowrap"
+                  >
+                    Sec 72 Onshore Residency
+                  </th>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Inference and PII storage pinned to{" "}
+                    <code>AWS af-south-1</code> (Cape Town),{" "}
+                    <code>Azure South Africa North</code>, or client VPC with
+                    zero third-party model training.
+                  </td>
+                  <td className="py-3.5 px-4 align-top leading-relaxed">
+                    Regional VPC routing &amp; PII tokenisation boundary log
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

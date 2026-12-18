@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-pricing-v1.json",
-  "version": "2026-12-07",
+  "version": "2026-12-18",
   "provider": "Techfusion Automata (Pty) Ltd",
   "currency": "ZAR",
   "canonical_url": "https://techfusion-ventures.xyz/calculator",
@@ -18,7 +18,17 @@
       "benchmark_example_annual_contract_spend_zar": 650000,
       "bbbee_example_recognized_spend_zar": 877500,
       "bbbee_example_preferential_surplus_zar": 227500
-    }
+    },
+    "incident_response_sla_targets": {
+      "sev_1_critical": "1 hour",
+      "sev_2_high": "4 hours",
+      "sev_3_standard": "Next Business Day (NBD)"
+    },
+    "data_residency_regions": [
+      "AWS Africa (Cape Town, af-south-1)",
+      "Microsoft Azure South Africa North (Johannesburg)",
+      "Sovereign Client On-Premise / Self-Hosted GPU VPC"
+    ]
   },
   "engagement_models": [
     {
