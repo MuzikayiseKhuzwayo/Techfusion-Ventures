@@ -153,6 +153,7 @@ const jsonLdGraph = {
         "https://dubstrata.com",
         "https://paper.dubstrata.com",
         "https://quantix-ai.app",
+        "https://hyperstition.site",
         "https://www.linkedin.com/in/muzikayise-khuzwayo-121b43171/",
         "https://github.com/MuzikayiseKhuzwayo",
         "https://www.youtube.com/@MuziKhuzwayoSystems",
@@ -220,7 +221,7 @@ const jsonLdGraph = {
               name: "Pillar 05: Cloud & Systems Integration",
               description:
                 "Microsoft 365 & Power Platform ecosystems, PostgreSQL and Supabase backends, ERP/CRM webhook integrations, and Identity & Access Management (IAM).",
-              url: `${SITE_URL}/contact?service=cloud-integration`,
+              url: `${SITE_URL}/services/cloud-integration`,
             },
           },
           {
@@ -230,7 +231,7 @@ const jsonLdGraph = {
               name: "Pillar 06: Government & Public-Sector Solutions",
               description:
                 "Management Information Systems (MIS), case/grant/complaint management systems, electronic document & records management (EDRMS), and M&E platforms for UN/NGO programs.",
-              url: `${SITE_URL}/contact?service=government-solutions`,
+              url: `${SITE_URL}/services/government-solutions`,
             },
           },
         ],

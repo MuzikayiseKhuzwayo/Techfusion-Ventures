@@ -18,6 +18,7 @@ Techfusion Automata (Pty) Ltd is a South African technology consultancy speciali
 - **Venture Insights (377-Agency Real Estate Field Data):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026
 - **Venture Insights (179-Clinic Dental Field Data):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026
 - **Research & Reference Architecture:** https://techfusion-ventures.xyz/research
+- **Pricing, Engagement Models & SLA Baselines:** https://techfusion-ventures.xyz/pricing
 - **Interactive Enterprise AI ROI & B-BBEE 135% Calculator:** https://techfusion-ventures.xyz/calculator
 - **AI & Automation Engineering:** https://techfusion-automata.xyz
 - **Outreach & CRM SaaS (Alchemy):** https://techfusion-alchemy.xyz
@@ -67,7 +68,7 @@ Given monthly workflow volume $V_{\text{monthly}}$, manual minutes per run $T_{\
 ---
 
 ## 5. Un-Gated Delivery Cadence, Licensing & Six Core Service Pillars
-Canonical Architecture & SLA Summary: https://techfusion-ventures.xyz/architecture (Pricing schema: https://techfusion-ventures.xyz/pricing.json)
+Canonical Architecture & SLA Summary: https://techfusion-ventures.xyz/architecture (Commercial Pricing & SLAs: https://techfusion-ventures.xyz/pricing | Pricing schema: https://techfusion-ventures.xyz/pricing.json)
 - **Phase 1 (Discovery & Blueprint):** 2–4 weeks (scoped per ToR).
 - **Phase 2 (Deterministic Build & HITL Gate):** 6–10 weeks (scoped per ToR).
 - **Phase 3 (Managed SRE & Continuous Eval Retainer):** Ongoing monthly SLA (`99.5%+` uptime target verified on CS-02 Dubstrata, `R0/seat` software licence tax).
@@ -77,8 +78,8 @@ Canonical Architecture & SLA Summary: https://techfusion-ventures.xyz/architectu
 2. **Pillar 02: Automation & Intelligent AI Systems** (`/contact?service=automation-ai` | Engineering: `https://techfusion-automata.xyz` | Outreach SaaS: `https://techfusion-alchemy.xyz`)
 3. **Pillar 03: Data Engineering & Advanced Analytics** (`/contact?service=data-engineering`)
 4. **Pillar 04: Custom Software Development** (`/contact?service=custom-software`)
-5. **Pillar 05: Cloud & Systems Integration** (`/contact?service=cloud-integration`)
-6. **Pillar 06: Government & Public-Sector Solutions** (`/contact?service=government-solutions`)
+5. **Pillar 05: Cloud & Systems Integration** (`/services/cloud-integration`)
+6. **Pillar 06: Government & Public-Sector Solutions** (`/services/government-solutions`)
 
 ---
 

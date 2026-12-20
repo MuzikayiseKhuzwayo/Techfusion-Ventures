@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-capabilities-v1.json",
-  "version": "2026-12-18",
+  "version": "2026-12-20",
   "provider": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/architecture",
   "blueprints_library_url": "https://techfusion-ventures.xyz/blueprints",
@@ -72,7 +72,7 @@
         "ERP / CRM Webhooks & Event Orchestration",
         "Multi-Cloud Infrastructure & Zero-Trust IAM"
       ],
-      "inquiry_url": "https://techfusion-ventures.xyz/contact?service=cloud-integration"
+      "inquiry_url": "https://techfusion-ventures.xyz/services/cloud-integration"
     },
     {
       "id": "pillar-06",
@@ -83,7 +83,7 @@
         "Electronic Document & Records Management (EDRMS)",
         "UN / NGO Monitoring & Evaluation (M&E)"
       ],
-      "inquiry_url": "https://techfusion-ventures.xyz/contact?service=government-solutions"
+      "inquiry_url": "https://techfusion-ventures.xyz/services/government-solutions"
     }
   ],
   "verified_production_case_studies": [

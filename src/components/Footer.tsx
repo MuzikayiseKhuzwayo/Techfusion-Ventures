@@ -165,6 +165,12 @@ export default function Footer() {
         </p>
         <div className="flex flex-wrap items-center gap-5">
           <Link
+            href="/pricing"
+            className="hover:text-foreground transition-colors"
+          >
+            Pricing
+          </Link>
+          <Link
             href="/calculator"
             className="hover:text-foreground transition-colors"
           >

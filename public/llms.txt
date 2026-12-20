@@ -18,6 +18,7 @@
 - **Venture Insights (377-Agency Real Estate Field Study):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-cross-border-real-estate-2026
 - **Venture Insights (179-Clinic Dental Field Study):** https://techfusion-ventures.xyz/insights/why-paid-acquisition-is-broken-for-local-healthcare-2026
 - **Research & Reference Architecture:** https://techfusion-ventures.xyz/research
+- **Pricing, Engagement Models & SLA Baselines:** https://techfusion-ventures.xyz/pricing
 - **Free Enterprise AI ROI & B-BBEE 135% Calculator:** https://techfusion-ventures.xyz/calculator
 - **Digital Embassy JSONs:** `/company.json`, `/capabilities.json`, `/pricing.json`, `/research.json`, `/faq.json`
 - **Full Technical & Procurement Reference:** https://techfusion-ventures.xyz/llms-full.txt
@@ -40,8 +41,8 @@
 2. **Pillar 02: Automation & Intelligent AI Systems** — BPA/RPA, schema-typed multi-agent orchestration (MCP), IDP/OCR, conversational AI, and executive decision-support platforms (`/contact?service=automation-ai` | Engineering: `https://techfusion-automata.xyz` | Outreach SaaS: `https://techfusion-alchemy.xyz`).
 3. **Pillar 03: Data Engineering & Advanced Analytics** — Enterprise data warehouse design, real-time and batch ETL/ELT pipelines, BI executive dashboards, and POPIA data governance (`/contact?service=data-engineering`).
 4. **Pillar 04: Custom Software Development** — Cloud-native web and mobile apps (React, Next.js, React Native, FastAPI, Node.js, Laravel), REST/GraphQL APIs, and citizen or enterprise portals (`/contact?service=custom-software`).
-5. **Pillar 05: Cloud & Systems Integration** — Microsoft 365 & Power Platform ecosystems, PostgreSQL and Supabase backends, ERP/CRM webhook integrations, and Zero-Trust IAM (`/contact?service=cloud-integration`).
-6. **Pillar 06: Government & Public-Sector Solutions** — Management Information Systems (MIS), case/grant/complaint systems, EDRMS archives, and M&E platforms for UN/NGO programmes (`/contact?service=government-solutions`).
+5. **Pillar 05: Cloud & Systems Integration** — Microsoft 365 & Power Platform ecosystems, Azure AI Foundry (SA North), PostgreSQL/Supabase backends, ERP/CRM webhook integrations, and Zero-Trust IAM (`/services/cloud-integration`).
+6. **Pillar 06: Government & Public-Sector Solutions** — CSD-aligned Management Information Systems (MIS), case/grant/complaint systems, PAIA/POPIA/NARSSA EDRMS archives, and M&E platforms for UN/NGO programmes (`/services/government-solutions`).
 
 ## Key Pages & Private Verification Dispatch
 - [Home & Capabilities Overview](https://techfusion-ventures.xyz/)
@@ -51,6 +52,9 @@
 - [8 Verified Production Case Studies](https://techfusion-ventures.xyz/case-studies)
 - [Venture Insights](https://techfusion-ventures.xyz/insights)
 - [Deterministic MCP & POPIA Sec 71 Research](https://techfusion-ventures.xyz/research)
+- [Pricing, Engagement Models & SLA Baselines](https://techfusion-ventures.xyz/pricing)
+- [Microsoft Power Platform & Azure AI Integration](https://techfusion-ventures.xyz/services/cloud-integration)
+- [Public-Sector MIS, EDRMS & UN/NGO M&E Platforms](https://techfusion-ventures.xyz/services/government-solutions)
 - [Free Enterprise AI ROI & B-BBEE 135% Calculator](https://techfusion-ventures.xyz/calculator)
 - [Executive Contact & SCM Verification Desk](https://techfusion-ventures.xyz/contact)
 - [Book a 30-Minute Executive Scoping Call (Calendly)](https://calendly.com/muzikhuzwayo-techfusion-ventures/30min)

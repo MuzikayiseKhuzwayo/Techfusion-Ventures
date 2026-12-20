@@ -1,9 +1,9 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-pricing-v1.json",
-  "version": "2026-12-18",
+  "version": "2026-12-20",
   "provider": "Techfusion Automata (Pty) Ltd",
   "currency": "ZAR",
-  "canonical_url": "https://techfusion-ventures.xyz/calculator",
+  "canonical_url": "https://techfusion-ventures.xyz/pricing",
   "architecture_url": "https://techfusion-ventures.xyz/architecture",
   "pricing_transparency_note": "Commercial fees are scoped per Terms of Reference (ToR), RFP specification, or architecture brief. Delivery phase durations, licensing terms, and verified SLA baselines below are public without registration.",
   "published_commercial_terms": {
