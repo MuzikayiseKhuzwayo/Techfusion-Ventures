@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-faq-v1.json",
-  "version": "2026-12-18",
+  "version": "2026-12-21",
   "publisher": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/#faq",
   "faqs": [
@@ -14,11 +14,11 @@
     },
     {
       "question": "How does Techfusion Automata ensure AI compliance with POPIA Section 71 and ISO/IEC 42001?",
-      "answer": "Every AI and automated workflow is engineered with governance aligned to ISO/IEC 42001:2023 (AIMS), ISO/IEC 27001:2022, and NIST AI RMF 1.0. We embed Human-in-the-Loop (HITL) approval gates (p < 0.96), deterministic MCP execution guardrails, cryptographic audit logs, and full POPIA Section 71(3) non-rubber-stamp human adjudication, plain-language decision rationale, and data-subject representation workflows against solely automated adverse decisions, hosted onshore in AWS Africa (Cape Town, af-south-1) or Microsoft Azure South Africa North for POPIA Section 72 residency."
+      "answer": "Every AI and automated workflow is engineered with governance aligned to ISO/IEC 42001:2023 (AIMS), ISO/IEC 27001:2022, and NIST AI RMF 1.0. We embed workflow-specific Human-in-the-Loop (HITL) approval gates (p < 0.96) across credit scoring, ATS hiring, and supplier procurement vetting with anti-rubber-stamp reviewer dwell-time audit logs, deterministic MCP execution guardrails, plain-language Section 71(3)(b) decision rationale, SLA-backed Section 71(3)(a) representation channels, and strict zero third-party LLM training hosted onshore in AWS Africa (Cape Town, af-south-1) or Microsoft Azure South Africa North for POPIA Section 72 residency (see https://techfusion-ventures.xyz/research)."
     },
     {
       "question": "What are Techfusion Automata's Six Core Service Pillars and delivery timelines?",
-      "answer": "Delivery spans six core pillars: (1) Digital Transformation & SOP Automation, (2) Automation & Intelligent AI Systems (Multi-Agent MCP, BPA/RPA, IDP/OCR), (3) Data Engineering & Advanced Analytics, (4) Custom Software Development, (5) Cloud & Systems Integration, and (6) Government & Public-Sector Solutions (MIS, EDRMS, UN/NGO M&E). Standard delivery follows three phases published at /architecture and /pricing.json: Phase 1 Cognition Audit (2–4 weeks), Phase 2 Deterministic Build & HITL Gate (6–10 weeks), and Phase 3 Managed SRE Retainer (99.5%+ uptime SLA, R0/seat software licence tax)."
+      "answer": "Delivery spans six core pillars: (1) Digital Transformation & SOP Automation, (2) Automation & Intelligent AI Systems (Multi-Agent MCP, BPA/RPA, IDP/OCR), (3) Data Engineering & Advanced Analytics, (4) Custom Software Development, (5) Cloud & Systems Integration (https://techfusion-ventures.xyz/services/cloud-integration), and (6) Government & Public-Sector Solutions (MIS, EDRMS, UN/NGO M&E at https://techfusion-ventures.xyz/services/government-solutions). Standard delivery follows three phases published at https://techfusion-ventures.xyz/architecture, https://techfusion-ventures.xyz/pricing, and /pricing.json: Phase 1 Cognition Audit (2–4 weeks), Phase 2 Deterministic Build & HITL Gate (6–10 weeks) with OAuth 2.1 scoped MCP gateways, multi-provider LLM fallback, and deterministic HITL degradation on tool timeout, and Phase 3 Managed SRE Retainer (99.5%+ baseline uptime SLA or scoped 99.9%–99.99% multi-provider tier, R0/seat software licence tax)."
     },
     {
       "question": "Which global OEM technology partners is Techfusion Automata accredited with?",

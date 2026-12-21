@@ -349,6 +349,16 @@ export default function PricingPage() {
               </tbody>
             </table>
           </div>
+          <p className="text-xs text-foreground/75 leading-relaxed pt-2 border-t border-surface-200/60">
+            Composite MCP dependency chains (LLM &rarr; stateless remote MCP gateway &rarr; tool
+            server &rarr; ERP/DB) run at a <strong className="text-accent-light">99.5%+</strong>{" "}
+            baseline (or scoped <strong className="text-accent-light">99.9%&ndash;99.99%</strong>{" "}
+            multi-provider failover) with OAuth 2.1 scoped token revocation and deterministic HITL
+            degradation on tool timeout.{" "}
+            <Link href="/architecture#composite-mcp-sla" className="underline text-accent-light">
+              Inspect composite MCP tiers &rarr;
+            </Link>
+          </p>
         </div>
 
         <div className="glass-panel rounded-lg p-6 space-y-4">

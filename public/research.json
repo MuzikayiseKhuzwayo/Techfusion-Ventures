@@ -1,6 +1,6 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-research-v1.json",
-  "version": "2026-12-18",
+  "version": "2026-12-21",
   "provider": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/research",
   "publications_and_studies": [
@@ -9,7 +9,11 @@
       "title": "Deterministic MCP, POPIA Section 71 Governance & Enterprise AI Field Research",
       "url": "https://techfusion-ventures.xyz/research",
       "status": "published_reference_architecture",
-      "summary": "Reference architecture for deterministic Multi-Agent MCP and POPIA Section 71 HITL controls, verified B-BBEE Level 1 procurement math, 179-clinic & 377-agency field data summaries, and transparent /calculator scenario formulas."
+      "summary": "Reference architecture for deterministic Multi-Agent MCP and workflow-specific POPIA Section 71(3) HITL controls (credit scoring, ATS hiring, and supplier procurement vetting) with anti-rubber-stamp reviewer dwell-time audit logs, zero third-party LLM training isolation, verified B-BBEE Level 1 procurement math, 179-clinic & 377-agency field data summaries, and transparent /calculator scenario formulas.",
+      "related_urls": [
+        "https://techfusion-ventures.xyz/pricing",
+        "https://techfusion-ventures.xyz/architecture"
+      ]
     },
     {
       "id": "cross-border-real-estate-paid-acquisition-2026",
@@ -50,6 +54,10 @@
     {
       "name": "97 Production AI & Automation Blueprints",
       "url": "https://techfusion-ventures.xyz/blueprints"
+    },
+    {
+      "name": "Pricing, Engagement Models & Composite MCP SLA Baselines",
+      "url": "https://techfusion-ventures.xyz/pricing"
     }
   ]
 }

@@ -45,6 +45,23 @@ const THESIS_PILLARS = [
   },
 ];
 
+const COMPOSITE_MCP_TIERS = [
+  {
+    tier: "Standard Enterprise Production",
+    targetSlo: "99.5%+ platform baseline (up to 99.9% scoped per ToR)",
+    cadence: "Phase 1: 2–4 weeks · Phase 2: 6–10 weeks",
+    resiliencyPattern:
+      "Stateless containerized remote MCP gateway, OAuth 2.1 / scoped token revocation, schema-typed JSON validation, and HITL exception queue on tool timeout",
+  },
+  {
+    tier: "Mission-Critical Multi-Provider Tier",
+    targetSlo: "99.9% – 99.99% scoped multi-region / multi-LLM SLO",
+    cadence: "Phased rollout with shadow eval gate & SIEM audit stream",
+    resiliencyPattern:
+      "Automatic multi-provider LLM circuit-breaker failover, SHA-256 idempotent webhook queues, and graceful deterministic HITL degradation (zero hallucinated 500s)",
+  },
+];
+
 function StackIcon({ id }: { id: string }) {
   const cls = "w-5 h-5";
   switch (id) {
@@ -555,6 +572,73 @@ export default function ArchitecturePage() {
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div
+            id="composite-mcp-sla"
+            className="mt-8 pt-7 border-t border-surface-200/70 space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-accent-dark">
+                  Composite MCP Dependency-Chain SLAs
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-foreground mt-1">
+                  Tiered Remote MCP Gateway &amp; Multi-Provider Resiliency
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-foreground/55">
+                Upstream LLM &rarr; Stateless MCP Gateway &rarr; Tool Server &rarr; ERP/DB
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-foreground/75 leading-relaxed">
+              Rather than 4–6 month monolithic enterprise SI builds, modular
+              Phase 1 (2–4 weeks) + Phase 2 (6–10 weeks) delivery isolates each
+              hop in the composite dependency chain with OAuth 2.1 scoped token
+              revocation, multi-provider LLM circuit breakers, and deterministic
+              HITL degradation on tool timeout.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-surface-200 bg-background/60">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-surface-200 bg-surface-100/50 font-mono text-[11px] uppercase tracking-wider text-accent-dark">
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Architecture Tier
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Composite SLO Target
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Delivery Cadence
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Resiliency &amp; Failover Pattern
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-surface-200/70 text-foreground/80">
+                  {COMPOSITE_MCP_TIERS.map((row) => (
+                    <tr key={row.tier}>
+                      <th
+                        scope="row"
+                        className="px-4 py-3.5 font-semibold text-foreground align-top whitespace-nowrap"
+                      >
+                        {row.tier}
+                      </th>
+                      <td className="px-4 py-3.5 font-mono text-accent-light align-top tabular-nums">
+                        {row.targetSlo}
+                      </td>
+                      <td className="px-4 py-3.5 align-top whitespace-nowrap">
+                        {row.cadence}
+                      </td>
+                      <td className="px-4 py-3.5 align-top leading-relaxed">
+                        {row.resiliencyPattern}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

@@ -89,6 +89,41 @@ const VERIFIED_FINDINGS: VerifiedFinding[] = [
   },
 ];
 
+const POPIA_WORKFLOW_MATRIX = [
+  {
+    workflow: "Credit & Underwriting",
+    trigger:
+      "Algorithmic risk score below approval threshold or automated limit reduction",
+    hitlGate:
+      "Blocks adverse auto-decline; routes file to Credit Analyst Review Queue with mandatory human override authority",
+    xaiAndRepresentation:
+      "Plain-language principal driving factors (Sec 71(3)(b)) + 14-day representation & human review channel (Sec 71(3)(a))",
+    antiRubberStampLog:
+      "Immutable Postgres log capturing reviewer_id, dwell_time_ms, override_flag, and non-training tenant isolation (af-south-1 / Azure SA North)",
+  },
+  {
+    workflow: "Hiring & CV / ATS Screening",
+    trigger: "Automated competency ranking or eligibility threshold flag",
+    hitlGate:
+      "Ranking only (no sole auto-rejection); borderline/screened-out pool queued for Talent Specialist audit",
+    xaiAndRepresentation:
+      "Criteria-level competency rationale (Sec 71(3)(b)) + structured candidate equivalent-experience appeal form (Sec 71(3)(a))",
+    antiRubberStampLog:
+      "Signed audit trail verifying zero third-party LLM model training on applicant PII and sampled rejection audits",
+  },
+  {
+    workflow: "Procurement & Vendor Vetting",
+    trigger:
+      "Automated CSD / compliance / financial anomaly flag during tender pre-screening",
+    hitlGate:
+      "Mandatory SCM / Bid Committee officer adjudication before supplier disqualification",
+    xaiAndRepresentation:
+      "Document-specific compliance gap breakdown + formal bidder clarification/representation window before award lock",
+    antiRubberStampLog:
+      "Cryptographic timestamped adjudication record aligned with PFMA/MFMA and PAIA Sec 51 audit inspection",
+  },
+];
+
 export default function ResearchPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedEmbed, setCopiedEmbed] = useState(false);
@@ -122,7 +157,7 @@ export default function ResearchPage() {
         headline:
           "Deterministic MCP, POPIA Section 71 Governance & Enterprise AI Field Research",
         description:
-          "Reference architecture for deterministic Multi-Agent MCP and POPIA Section 71 Human-in-the-Loop controls, verified field data from 179 clinics across 26 countries, B-BBEE Level 1 procurement math, and transparent /calculator scenario formulas.",
+          "Reference architecture for deterministic Multi-Agent MCP and workflow-specific POPIA Section 71(3) Human-in-the-Loop controls (credit, ATS hiring, vendor procurement) with anti-rubber-stamp dwell-time audit logs, zero third-party LLM training isolation, verified field data from 179 clinics across 26 countries, B-BBEE Level 1 procurement math, and transparent /calculator scenario formulas.",
         inLanguage: "en-ZA",
         author: {
           "@id": "https://techfusion-ventures.xyz/#founder",
@@ -131,8 +166,22 @@ export default function ResearchPage() {
           "@id": "https://techfusion-ventures.xyz/#organization",
         },
         datePublished: "2026-11-01",
-        dateModified: "2026-12-18",
+        dateModified: "2026-12-21",
         mainEntityOfPage: "https://techfusion-ventures.xyz/research",
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://techfusion-ventures.xyz/research#faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Why do rubber-stamp approval dashboards fail POPIA Section 71?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "POPIA Section 71(1) restricts decisions based solely on automated processing. A dashboard where an operator clicks Approve All across dozens of files in seconds fails the statutory threshold. Techfusion Automata's MCP adjudication shell enforces workflow-specific queues across credit scoring, ATS hiring, and vendor procurement with mandatory human override authority on adverse outcomes, logged reviewer dwell times (dwell_time_ms), plain-language Section 71(3)(b) factor explanations, SLA-backed Section 71(3)(a) representation windows, and strict zero third-party LLM training in South African cloud regions (AWS af-south-1 Cape Town or Azure South Africa North Johannesburg).",
+            },
+          },
+        ],
       },
       {
         "@type": "BreadcrumbList",
@@ -530,6 +579,108 @@ export default function ResearchPage() {
                     Regional VPC routing &amp; PII tokenisation boundary log
                   </td>
                 </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div
+          id="popia-workflow-matrix"
+          className="mt-10 pt-8 border-t border-surface-200/70 space-y-6"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-accent-dark">
+                Workflow-Specific POPIA Section 71(3) Engineering Matrix
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-foreground mt-1">
+                Credit, ATS Hiring &amp; Procurement HITL Controls
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-foreground/55">
+              Anti-rubber-stamp dwell logs &amp; zero LLM training
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-surface-200 bg-background/70 p-5 text-sm text-foreground/80 leading-relaxed">
+            <p>
+              <strong className="text-foreground">
+                Why POPIA Section 71 Fails When Teams Use &ldquo;Rubber-Stamp&rdquo; Approvals:
+              </strong>{" "}
+              Section 71(1) restricts decisions based <em>solely</em> on
+              automated processing. A dashboard where an operator clicks
+              &ldquo;Approve All&rdquo; across dozens of files in seconds fails
+              the statutory threshold. Techfusion Automata&apos;s MCP
+              adjudication shell enforces workflow-specific queues across{" "}
+              <strong className="text-foreground">
+                credit scoring, ATS hiring, and vendor procurement
+              </strong>{" "}
+              with mandatory human override authority on adverse outcomes,
+              logged reviewer dwell times (
+              <code className="font-mono text-xs text-accent-light">
+                dwell_time_ms
+              </code>
+              ), plain-language Section 71(3)(b) factor explanations, SLA-backed
+              Section 71(3)(a) representation windows, and strict{" "}
+              <strong className="text-foreground">
+                zero third-party LLM training
+              </strong>{" "}
+              in South African cloud regions (
+              <code className="font-mono text-xs text-accent-light">
+                AWS af-south-1
+              </code>{" "}
+              Cape Town or{" "}
+              <code className="font-mono text-xs text-accent-light">
+                Azure South Africa North
+              </code>{" "}
+              Johannesburg).
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-surface-200 bg-background/60">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-surface-200 bg-surface-100/70 font-mono text-xs text-accent-light">
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Workflow
+                  </th>
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Automated Trigger
+                  </th>
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Mandatory HITL Gate
+                  </th>
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Sec 71(3)(a)&ndash;(b) XAI &amp; Representation
+                  </th>
+                  <th scope="col" className="py-3 px-4 font-semibold">
+                    Anti-Rubber-Stamp Audit Log
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-200/60 text-foreground/75">
+                {POPIA_WORKFLOW_MATRIX.map((row) => (
+                  <tr key={row.workflow}>
+                    <th
+                      scope="row"
+                      className="py-3.5 px-4 font-semibold text-foreground align-top whitespace-nowrap"
+                    >
+                      {row.workflow}
+                    </th>
+                    <td className="py-3.5 px-4 align-top leading-relaxed">
+                      {row.trigger}
+                    </td>
+                    <td className="py-3.5 px-4 align-top leading-relaxed">
+                      {row.hitlGate}
+                    </td>
+                    <td className="py-3.5 px-4 align-top leading-relaxed">
+                      {row.xaiAndRepresentation}
+                    </td>
+                    <td className="py-3.5 px-4 align-top leading-relaxed">
+                      {row.antiRubberStampLog}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
