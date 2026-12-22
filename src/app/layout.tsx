@@ -154,6 +154,8 @@ const jsonLdGraph = {
         "https://paper.dubstrata.com",
         "https://quantix-ai.app",
         "https://hyperstition.site",
+        "https://www.linkedin.com/company/techfusion-automata/",
+        "https://www.crunchbase.com/organization/techfusion-automata",
         "https://www.linkedin.com/in/muzikayise-khuzwayo-121b43171/",
         "https://github.com/MuzikayiseKhuzwayo",
         "https://www.youtube.com/@MuziKhuzwayoSystems",

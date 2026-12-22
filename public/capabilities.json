@@ -1,11 +1,31 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-capabilities-v1.json",
-  "version": "2026-12-20",
+  "version": "2026-12-22",
+  "updated": "2026-12-22",
+  "primaryHome": "https://techfusion-automata.xyz",
   "provider": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/architecture",
   "blueprints_library_url": "https://techfusion-ventures.xyz/blueprints",
   "blueprints_count": 97,
   "core_doctrine": "Enterprise Cognition Infrastructure — model-agnostic AI gateway (/chat, /embed, /rerank, /agent) behind a deterministic MCP verification shell, POPIA Section 71 HITL behavioural knowledge capture, and continuous eval/model-swap CI/CD.",
+  "credentials_and_residency": {
+    "microsoft_partner": {
+      "programme": "Microsoft Partner Network",
+      "partner_id": "7188030",
+      "status": "Verified Partner"
+    },
+    "bbbee": {
+      "status": "Level 1 Contributor (100% Black Youth-Owned EME)",
+      "procurement_recognition_percentage": 135
+    },
+    "popia_data_residency": [
+      "AWS Africa (Cape Town, af-south-1)",
+      "Microsoft Azure South Africa North (Johannesburg)",
+      "Microsoft Azure South Africa West (Cape Town)",
+      "Sovereign Client On-Premise / Self-Hosted GPU VPC"
+    ],
+    "governance_alignment": "ISO/IEC 27001:2022 & ISO/IEC 42001:2023 aligned (preparation pack, not certified); POPIA Section 71(3) HITL safeguards."
+  },
   "flagship_spine": {
     "id": "stack-00",
     "name": "Stack 00: Enterprise Cognition Infrastructure",

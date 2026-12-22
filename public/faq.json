@@ -1,6 +1,8 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-faq-v1.json",
-  "version": "2026-12-21",
+  "version": "2026-12-22",
+  "updated": "2026-12-22",
+  "primaryHome": "https://techfusion-automata.xyz",
   "publisher": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/#faq",
   "faqs": [
@@ -31,6 +33,14 @@
     {
       "question": "Where can engineers and buyers inspect Techfusion Automata's architecture blueprints?",
       "answer": "97 deterministic B2B automation, ERP/CRM integration, and sovereign AI blueprints are catalogued and publicly browsable at https://techfusion-ventures.xyz/blueprints, alongside 8 production case-study dossiers at https://techfusion-ventures.xyz/case-studies."
+    },
+    {
+      "question": "How does a R0-per-seat custom internal CRM/ERP build compare to USD SaaS subscriptions for a 25-to-60 seat South African team?",
+      "answer": "For 25 to 60 seats, USD-billed SaaS CRMs (such as HubSpot or Salesforce) compound recurring per-seat licence fees and USD/ZAR exchange-rate exposure as headcount grows. Techfusion Automata (Pty) Ltd builds fixed-scope, ZAR-invoiced custom internal CRM/ERP systems with R0/seat software licence tax, 100% source code IP transfer, native Sage/Xero/PayFast/WhatsApp API integrations, AWS Africa (af-south-1) or Azure South Africa North/West POPIA residency, and 135% B-BBEE Level 1 procurement recognition."
+    },
+    {
+      "question": "How does Techfusion Automata compare to Accenture, Deloitte, BBD, and Entelect for Cape Town enterprise AI and sovereign software delivery?",
+      "answer": "Unlike multi-year Big-4 or legacy SI retainers at Accenture, Deloitte, BBD, or Entelect, Techfusion Automata (Pty) Ltd (CIPC 2026/399837/07, Microsoft Verified Partner ID 7188030, Level 1 B-BBEE 135% recognition) pairs senior systems builders directly with mid-market and enterprise teams—starting with a 5-day diagnostic sprint or 2-4 week cognition audit—to ship POPIA Section 71(3) HITL and deterministic MCP systems with zero per-seat licence lock-in."
     }
   ]
 }

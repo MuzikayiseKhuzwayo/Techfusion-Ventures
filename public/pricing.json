@@ -1,6 +1,8 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-pricing-v1.json",
-  "version": "2026-12-20",
+  "version": "2026-12-22",
+  "updated": "2026-12-22",
+  "primaryHome": "https://techfusion-automata.xyz",
   "provider": "Techfusion Automata (Pty) Ltd",
   "currency": "ZAR",
   "canonical_url": "https://techfusion-ventures.xyz/pricing",
@@ -27,6 +29,7 @@
     "data_residency_regions": [
       "AWS Africa (Cape Town, af-south-1)",
       "Microsoft Azure South Africa North (Johannesburg)",
+      "Microsoft Azure South Africa West (Cape Town)",
       "Sovereign Client On-Premise / Self-Hosted GPU VPC"
     ]
   },

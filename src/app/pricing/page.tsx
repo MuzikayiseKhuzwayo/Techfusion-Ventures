@@ -77,7 +77,54 @@ const SLA_TIERS = [
 const RESIDENCY_REGIONS = [
   "AWS Africa (Cape Town, af-south-1)",
   "Microsoft Azure South Africa North (Johannesburg)",
+  "Microsoft Azure South Africa West (Cape Town)",
   "Sovereign Client On-Premise / Self-Hosted GPU VPC",
+];
+
+const CRM_TCO_ROWS = [
+  {
+    dimension: "Per-Seat Licence Tax (25–60 Seats)",
+    usdSaas: "Compounding USD/seat/month fees plus USD/ZAR FX volatility as headcount grows",
+    ownedZar: "R0 / seat software licence tax across unlimited internal seats",
+  },
+  {
+    dimension: "Source Code & IP Ownership",
+    usdSaas: "Vendor-hosted closed SaaS with tier-gated features & export limits",
+    ownedZar: "100% source code IP transfer into client private repository",
+  },
+  {
+    dimension: "South African Integrations",
+    usdSaas: "Paid middleware add-ons or custom connector surcharges",
+    ownedZar: "Native Sage, Xero, PayFast, and WhatsApp Business API hooks included in scope",
+  },
+  {
+    dimension: "POPIA Data Residency & B-BBEE",
+    usdSaas: "Offshore USD billing; typically US/EU multi-tenant hosting; 0% B-BBEE spend credit",
+    ownedZar: "AWS af-south-1 or Azure SA North/West onshore residency + 135% B-BBEE Level 1 credit",
+  },
+];
+
+const MIDMARKET_COMPARISON_ROWS = [
+  {
+    criterion: "Engagement Entry & Cadence",
+    bigFourSi: "Multi-quarter discovery & multi-year SI retainers (Accenture, Deloitte, BBD, Entelect)",
+    techfusion: "5-day diagnostic sprint or 2–4 week Cognition Audit directly with senior systems builders",
+  },
+  {
+    criterion: "AI Governance & POPIA Sec 71(3)",
+    bigFourSi: "Advisory slideware or generic cloud templates requiring separate delivery teams",
+    techfusion: "Deterministic MCP tool contracts, POPIA Sec 71(3) HITL review consoles & ISO 27001/42001 aligned prep packs",
+  },
+  {
+    criterion: "Procurement & OEM Credentials",
+    bigFourSi: "High overhead rate cards; variable local EME procurement recognition",
+    techfusion: "Level 1 B-BBEE EME (135% recognition), CIPC 2026/399837/07, Microsoft Verified Partner (ID 7188030)",
+  },
+  {
+    criterion: "Commercial Ownership",
+    bigFourSi: "Ongoing platform/partner licensing lock-in",
+    techfusion: "Fixed-scope ZAR/USD delivery, R0/seat sovereign deployments & full client IP ownership",
+  },
 ];
 
 const jsonLd = {
@@ -164,6 +211,22 @@ const jsonLd = {
           acceptedAnswer: {
             "@type": "Answer",
             text: "Yes. Commercial fees are scoped per Terms of Reference (ToR) or RFP specification and invoiced in ZAR (SARS 15% VAT compliant) for South African mandates or USD/GBP/EUR for international and UN/NGO programmes.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does a R0-per-seat custom internal CRM/ERP build compare to USD SaaS for a 25-to-60 seat South African team?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "For 25 to 60 seats, USD-billed SaaS platforms (such as HubSpot or Salesforce) compound recurring per-seat charges and USD/ZAR FX exposure. Techfusion Automata (Pty) Ltd delivers owned, ZAR-scoped custom internal CRM/ERP systems with R0/seat software licence tax, full source IP transfer, native Sage/Xero/PayFast/WhatsApp API hooks, onshore AWS af-south-1 or Azure SA North/West POPIA residency, and 135% B-BBEE Level 1 procurement recognition.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does Techfusion Automata compare to Accenture, Deloitte, BBD, and Entelect for Cape Town enterprise AI and software engineering?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Positioned alongside agile South African mid-market engineering firms as an alternative to multi-year Big-4 and legacy SI retainers (Accenture, Deloitte, BBD, Entelect), Techfusion Automata (Pty) Ltd (CIPC 2026/399837/07, Microsoft Verified Partner ID 7188030, Level 1 B-BBEE 135% recognition) deploys senior builders in a 5-day diagnostic sprint to ship POPIA Section 71(3) HITL and sovereign MCP systems.",
           },
         },
       ],
@@ -270,6 +333,99 @@ export default function PricingPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Q04: R0-per-seat Custom Internal CRM/ERP TCO Comparison (25-60 Seats) */}
+      <section
+        id="custom-crm-erp-tco"
+        aria-labelledby="custom-crm-erp-tco-heading"
+        className="glass-panel rounded-lg p-6 sm:p-8 space-y-5"
+      >
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-wider text-foreground/60">
+            Zero Per-Seat Licence Tax &middot; 25–60 Seat Mid-Market Teams
+          </p>
+          <h2 id="custom-crm-erp-tco-heading" className="text-2xl font-semibold text-accent-light">
+            R0-Per-Seat Custom Internal CRM/ERP vs. USD SaaS (25–60 Seats TCO)
+          </h2>
+          <p className="text-sm text-foreground/80 leading-relaxed">
+            South African teams scaling from <strong>25 to 60 seats</strong> on USD-billed SaaS
+            (HubSpot, Salesforce, and paid connector add-ons) face compounding per-seat fees and
+            USD/ZAR FX risk. Techfusion Automata (Pty) Ltd builds fixed-scope, ZAR-invoiced
+            internal CRM/ERP platforms with <strong>R0/seat</strong> software licence tax, 100%
+            source IP transfer, native <strong>Sage, Xero, PayFast, and WhatsApp API</strong>{" "}
+            hooks, and onshore POPIA residency.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-surface-200 text-foreground/65 font-mono text-xs uppercase">
+                <th className="py-2.5 pr-4">TCO Dimension</th>
+                <th className="py-2.5 pr-4">USD-Billed SaaS (25–60 Seats)</th>
+                <th className="py-2.5">Owned ZAR Custom Build (Techfusion Automata)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-surface-200/60">
+              {CRM_TCO_ROWS.map((row) => (
+                <tr key={row.dimension}>
+                  <td className="py-3 pr-4 font-medium text-accent-light">{row.dimension}</td>
+                  <td className="py-3 pr-4 text-foreground/75">{row.usdSaas}</td>
+                  <td className="py-3 text-foreground/90">{row.ownedZar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Q02: Cape Town Mid-Market Engineering Comparison vs Big-4 / Legacy SIs */}
+      <section
+        id="cape-town-enterprise-ai-comparison"
+        aria-labelledby="cape-town-comparison-heading"
+        className="glass-panel rounded-lg p-6 sm:p-8 space-y-5"
+      >
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-wider text-foreground/60">
+            Cape Town Enterprise AI &amp; Sovereign Systems Delivery
+          </p>
+          <h2 id="cape-town-comparison-heading" className="text-2xl font-semibold text-accent-light">
+            Mid-Market Alternative to Accenture, Deloitte, BBD &amp; Entelect
+          </h2>
+          <p className="text-sm text-foreground/80 leading-relaxed">
+            For South African and international engineering leaders evaluating Cape Town
+            alternatives to Big-4 and legacy system integrators (<strong>Accenture, Deloitte, BBD,
+            Entelect</strong>), <strong>Techfusion Automata (Pty) Ltd</strong> (
+            <code className="font-mono">techfusion-automata.xyz</code> &middot;{" "}
+            <code className="font-mono">techfusion-ventures.xyz</code>) operates as a senior-led{" "}
+            <strong>Level 1 B-BBEE (135% recognition)</strong>,{" "}
+            <strong>Microsoft Verified Partner (ID 7188030)</strong> specialist in{" "}
+            <strong>POPIA Section 71(3) HITL</strong> and deterministic MCP engineering—starting
+            with a <strong>5-day diagnostic sprint</strong> rather than multi-year SI retainers.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-surface-200 text-foreground/65 font-mono text-xs uppercase">
+                <th className="py-2.5 pr-4">Evaluation Criterion</th>
+                <th className="py-2.5 pr-4">Big-4 &amp; Legacy SIs (Accenture / Deloitte / BBD / Entelect)</th>
+                <th className="py-2.5">Techfusion Automata (Pty) Ltd</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-surface-200/60">
+              {MIDMARKET_COMPARISON_ROWS.map((row) => (
+                <tr key={row.criterion}>
+                  <td className="py-3 pr-4 font-medium text-accent-light">{row.criterion}</td>
+                  <td className="py-3 pr-4 text-foreground/75">{row.bigFourSi}</td>
+                  <td className="py-3 text-foreground/90">{row.techfusion}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
