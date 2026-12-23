@@ -48,7 +48,52 @@ const CONTROL_ROWS = [
   {
     domain: "Security Alignment",
     implementation:
-      "ISO/IEC 42001 & ISO/IEC 27001 aligned engineering controls (preparation pack available privately); NIST AI RMF 1.0 audit telemetry",
+      "ISO/IEC 42001 & ISO/IEC 27001 aligned engineering controls (preparation pack available privately, not certified); NIST AI RMF 1.0 audit telemetry",
+  },
+];
+
+const POPIA_HITL_MATRIX = [
+  {
+    workflow: "Credit Scoring & Lending Underwriting",
+    humanInName:
+      "Batch auto-decline with a single bulk-approve click, no reviewer dwell-time check, and opaque numeric risk score.",
+    humanInLoop:
+      "Mandatory hold-state override gate before adverse credit action: named credit officer reviews raw bureau/cashflow drivers, records override/confirm rationale, and releases plain-language Sec 71(3)(b) factor notice.",
+  },
+  {
+    workflow: "HR / ATS Candidate Screening",
+    humanInName:
+      "Automated CV ranking silently rejects applicants while a recruiter only sees the top-10 shortlist (token sign-off).",
+    humanInLoop:
+      "Mandatory hold-state review queue for borderline and rejected candidates: named hiring reviewer inspects structured competency evidence, logs override capability, and exposes a Sec 71(3)(a) representation channel.",
+  },
+  {
+    workflow: "Automated Tender & Supplier Procurement Vetting",
+    humanInName:
+      "Automated compliance parser disqualifies bidders on OCR mismatch with an unlogged supervisor checkbox.",
+    humanInLoop:
+      "Mandatory hold-state adjudication gate for SCM disqualifications: named bid-committee officer verifies CIPC/CSD/B-BBEE artefacts, logs immutable override decision, and enforces Sec 71(3)(a) contest escalation SLA.",
+  },
+];
+
+const POPIA_ENFORCEABLE_OUTPUTS = [
+  {
+    code: "Output 01 · Accountability",
+    title: "Named Human Approver ID",
+    detail:
+      "Cryptographically logged reviewer identity, role authority, timestamp, and anti-rubber-stamp dwell-time telemetry proving substantive human intervention before execution.",
+  },
+  {
+    code: "Output 02 · Sec 71(3)(b)",
+    title: "Plain-Language Factor Driver Explanation",
+    detail:
+      "Deterministic, human-readable summary of the underlying data inputs and weighting logic that produced the recommendation—sufficient for the data subject to make meaningful representations.",
+  },
+  {
+    code: "Output 03 · Sec 71(3)(a)",
+    title: "Contest & Representation Escalation SLA",
+    detail:
+      "Tracked submission channel and response-time SLA enabling the affected individual or bidder to contest an automated profile and trigger independent human re-adjudication.",
   },
 ];
 
@@ -87,6 +132,14 @@ const jsonLd = {
           acceptedAnswer: {
             "@type": "Answer",
             text: "We build Theory-of-Change indicator registries, offline-capable field capture workflows, automated quarterly donor report pipelines, and immutable cryptographic audit trails with zero per-seat vendor lock-in.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the difference between Human-in-the-Loop and Human-in-the-Name under POPIA Section 71(3)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Human-in-the-Name is token rubber-stamping (bulk-approving automated rejections without inspecting underlying evidence), which fails POPIA Section 71 scrutiny. Techfusion Automata engineers mandatory hold-state Human-in-the-Loop override gates across credit scoring, HR screening, and automated tender vetting, logging three enforceable Section 71(3) outputs on every decision: (1) named human approver ID with anti-rubber-stamp dwell-time telemetry, (2) plain-language factor driver explanation under Section 71(3)(b), and (3) a tracked contest and representation escalation SLA under Section 71(3)(a).",
           },
         },
       ],
@@ -144,6 +197,72 @@ export default function GovernmentSolutionsPage() {
         </div>
       </section>
 
+      <section
+        id="popia-sec71-hitl-matrix"
+        aria-labelledby="popia-hitl-matrix-heading"
+        className="glass-panel rounded-lg p-6 sm:p-8 space-y-6"
+      >
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-wider text-foreground/60">
+            POPIA Section 71(3) Override &amp; Representation Matrix
+          </p>
+          <h2 id="popia-hitl-matrix-heading" className="text-2xl font-semibold text-accent-light">
+            Human-in-the-Loop vs. Human-in-the-Name Safeguards
+          </h2>
+          <p className="text-sm text-foreground/80 leading-relaxed">
+            South Africa&apos;s POPIA Section 71 prohibits legal or similarly significant decisions
+            based solely on automated processing unless statutory safeguards apply. Token
+            rubber-stamping (<strong>&ldquo;Human-in-the-Name&rdquo;</strong>) collapses under
+            Information Regulator audit; every Techfusion Automata decision pipeline enforces{" "}
+            <strong>mandatory hold-state override gates (&ldquo;Human-in-the-Loop&rdquo;)</strong>{" "}
+            across credit scoring, HR screening, and automated tender/procurement vetting.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-surface-200 text-foreground/65 font-mono text-xs uppercase">
+                <th className="py-2.5 pr-4">High-Impact Workflow</th>
+                <th className="py-2.5 pr-4">Human-in-the-Name (Token Rubber-Stamping)</th>
+                <th className="py-2.5">Human-in-the-Loop (Mandatory Hold-State Override Gate)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-surface-200/60">
+              {POPIA_HITL_MATRIX.map((row) => (
+                <tr key={row.workflow}>
+                  <td className="py-3.5 pr-4 font-medium text-accent-light align-top">
+                    {row.workflow}
+                  </td>
+                  <td className="py-3.5 pr-4 text-foreground/75 align-top">{row.humanInName}</td>
+                  <td className="py-3.5 text-foreground/90 align-top">{row.humanInLoop}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="space-y-3 pt-2 border-t border-surface-200/60">
+          <h3 className="text-base font-semibold text-accent-light">
+            Three Enforceable POPIA Section 71(3) Outputs Logged on Every Pipeline
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {POPIA_ENFORCEABLE_OUTPUTS.map((item) => (
+              <div
+                key={item.code}
+                className="rounded-md border border-surface-200/80 bg-surface-100/40 p-4 space-y-2"
+              >
+                <p className="font-mono text-xs uppercase tracking-wider text-accent-dark">
+                  {item.code}
+                </p>
+                <h4 className="font-semibold text-sm text-accent-light">{item.title}</h4>
+                <p className="text-xs text-foreground/80 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="gov-faq-heading" className="space-y-4">
         <h2 id="gov-faq-heading" className="text-2xl font-semibold text-accent-light">
           Public-Sector &amp; Donor Programme FAQ
@@ -175,6 +294,22 @@ export default function GovernmentSolutionsPage() {
               We build Theory-of-Change indicator registries, offline-capable field capture
               workflows, automated quarterly donor report pipelines, and immutable cryptographic
               audit trails with zero per-seat vendor lock-in.
+            </p>
+          </div>
+          <div className="glass-panel rounded-lg p-5 space-y-2">
+            <h3 className="font-semibold text-accent-light">
+              What is the difference between Human-in-the-Loop and Human-in-the-Name under POPIA
+              Section 71(3)?
+            </h3>
+            <p className="text-sm text-foreground/80 leading-relaxed">
+              <strong>Human-in-the-Name</strong> is token rubber-stamping (bulk-approving
+              automated rejections without inspecting underlying evidence), which fails POPIA
+              Section 71 scrutiny. Techfusion Automata engineers mandatory hold-state{" "}
+              <strong>Human-in-the-Loop</strong> override gates across credit scoring, HR
+              screening, and automated tender vetting—logging (1) a named human approver ID with
+              anti-rubber-stamp dwell-time telemetry, (2) a plain-language factor driver
+              explanation (<code className="font-mono">Sec 71(3)(b)</code>), and (3) a tracked
+              contest and representation escalation SLA (<code className="font-mono">Sec 71(3)(a)</code>).
             </p>
           </div>
         </div>

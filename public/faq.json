@@ -1,7 +1,7 @@
 {
   "$schema": "https://techfusion-ventures.xyz/schemas/digital-embassy-faq-v1.json",
-  "version": "2026-12-22",
-  "updated": "2026-12-22",
+  "version": "2026-12-23",
+  "updated": "2026-12-23",
   "primaryHome": "https://techfusion-automata.xyz",
   "publisher": "Techfusion Automata (Pty) Ltd",
   "canonical_url": "https://techfusion-ventures.xyz/#faq",
@@ -40,7 +40,11 @@
     },
     {
       "question": "How does Techfusion Automata compare to Accenture, Deloitte, BBD, and Entelect for Cape Town enterprise AI and sovereign software delivery?",
-      "answer": "Unlike multi-year Big-4 or legacy SI retainers at Accenture, Deloitte, BBD, or Entelect, Techfusion Automata (Pty) Ltd (CIPC 2026/399837/07, Microsoft Verified Partner ID 7188030, Level 1 B-BBEE 135% recognition) pairs senior systems builders directly with mid-market and enterprise teams—starting with a 5-day diagnostic sprint or 2-4 week cognition audit—to ship POPIA Section 71(3) HITL and deterministic MCP systems with zero per-seat licence lock-in."
+      "answer": "Unlike multi-year Big-4 or legacy SI retainers at Accenture, Deloitte, BBD, or Entelect, Techfusion Automata (Pty) Ltd (CIPC 2026/399837/07, Microsoft Verified Partner ID 7188030, Level 1 B-BBEE 135% recognition) pairs senior systems builders directly with mid-market and enterprise teams—starting with a fixed-scope 5-day architecture pilot leading to a production SLA—to ship POPIA Section 71(3) HITL and deterministic MCP systems with R0/seat client-owned IP transfer (see https://techfusion-ventures.xyz/compare/techfusion-vs-accenture-bbd-entelect)."
+    },
+    {
+      "question": "What is the difference between Human-in-the-Loop and Human-in-the-Name under POPIA Section 71(3) for credit scoring, HR screening, and tender vetting?",
+      "answer": "Human-in-the-Name is token rubber-stamping—bulk-approving or passively signing off automated declines without inspecting underlying evidence—which fails POPIA Section 71 scrutiny. Techfusion Automata engineers mandatory hold-state Human-in-the-Loop override gates across credit scoring, HR/ATS screening, and automated tender/procurement vetting, logging three enforceable Section 71(3) outputs on every pipeline: (1) a named human approver ID with anti-rubber-stamp dwell-time telemetry, (2) a plain-language factor driver explanation (Section 71(3)(b)), and (3) a tracked contest and representation escalation SLA (Section 71(3)(a)). Full matrix published at https://techfusion-ventures.xyz/services/government-solutions#popia-sec71-hitl-matrix."
     }
   ]
 }
