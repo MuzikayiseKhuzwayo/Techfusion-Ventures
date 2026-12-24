@@ -126,6 +126,14 @@ const jsonLd = {
             text: "No. Techfusion Automata delivers R0/seat client-owned architectures with full IP transfer into the client's private repository, starting from a fixed-scope 5-day architecture pilot leading into a production SLA.",
           },
         },
+        {
+          "@type": "Question",
+          name: "Why build a R0/seat custom internal CRM or ERP in South Africa instead of paying HubSpot or Salesforce per-seat USD fees?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "HubSpot and Salesforce price upper tiers in USD per seat, exposing South African teams of 20 to 500+ users to linear licence inflation and ZAR/USD exchange-rate volatility. Techfusion Automata builds R0/seat client-owned internal CRM/ERP systems hosted in AWS af-south-1 (Cape Town) with native Sage, Xero, PayFast/Yoco, and WhatsApp Business API integrations and 135% B-BBEE Level 1 procurement recognition.",
+          },
+        },
       ],
     },
   ],
@@ -216,6 +224,51 @@ export default function TechfusionVsSiComparePage() {
             </ul>
           </article>
         ))}
+      </section>
+
+      <section
+        id="r0-seat-crm-erp-tco"
+        aria-labelledby="r0-seat-tco-heading"
+        className="glass-panel rounded-lg p-6 sm:p-8 space-y-5"
+      >
+        <div className="space-y-2">
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-accent-dark">
+            ZAR/USD Volatility &amp; Data Sovereignty
+          </p>
+          <h2 id="r0-seat-tco-heading" className="text-2xl font-semibold text-accent-light">
+            R0/Seat Custom Internal CRM &amp; ERP vs. HubSpot / Salesforce
+          </h2>
+          <p className="text-sm text-foreground/80 leading-relaxed">
+            For South African mid-market teams with 20–500+ staff, warehouse, or field operators,
+            USD-denominated SaaS seat fees compound linearly while forcing fragile third-party
+            middleware for local tools.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-lg border border-surface-200 bg-surface-100/60 p-5 space-y-2">
+            <h3 className="text-base font-semibold text-accent-light">Zero Per-Seat Escalation</h3>
+            <p className="text-sm text-foreground/80 leading-relaxed">
+              Eliminate recurring USD/seat HubSpot or Salesforce bills. Onboard 5 or 500 internal
+              users on flat cloud infrastructure with 100% client repository ownership.
+            </p>
+          </div>
+          <div className="rounded-lg border border-surface-200 bg-surface-100/60 p-5 space-y-2">
+            <h3 className="text-base font-semibold text-accent-light">Native South African Stack</h3>
+            <p className="text-sm text-foreground/80 leading-relaxed">
+              Direct API hooks into Sage, Xero, PayFast/Yoco, and WhatsApp Business API—removing
+              USD Zapier/Make middleware chains from critical operational flows.
+            </p>
+          </div>
+          <div className="rounded-lg border border-surface-200 bg-surface-100/60 p-5 space-y-2">
+            <h3 className="text-base font-semibold text-accent-light">Onshore POPIA Residency</h3>
+            <p className="text-sm text-foreground/80 leading-relaxed">
+              Deploy in AWS Africa (Cape Town, <code className="font-mono">af-south-1</code>) or
+              Azure South Africa North with ISO/IEC 27001 &amp; 42001 aligned preparation packs
+              (not certified; aligned) and 5–14 day pilot delivery.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="popia-link-callout-heading" className="glass-panel rounded-lg p-6 space-y-3">
