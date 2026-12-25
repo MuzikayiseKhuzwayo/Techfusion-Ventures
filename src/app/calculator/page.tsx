@@ -843,6 +843,48 @@ export default function CalculatorPage() {
         </section>
       </div>
 
+      <section
+        id="tmps-reseller-trap"
+        aria-labelledby="tmps-reseller-heading"
+        className="mt-10 rounded-xl bg-surface-100/50 border border-surface-200 p-6 sm:p-8"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <p className="font-mono text-xs text-accent-dark">
+              B-BBEE TMPS Audit Readiness · Direct Engineering vs. Licence Pass-Through
+            </p>
+            <h2
+              id="tmps-reseller-heading"
+              className="text-lg sm:text-xl font-semibold text-foreground"
+            >
+              TMPS Reseller Trap vs. Genuine Local Engineering
+            </h2>
+            <p className="text-sm text-foreground/85 leading-relaxed">
+              Direct offshore USD spend on foreign AI APIs or SaaS licences is typically excluded
+              from South African <strong className="text-foreground font-medium">Total Measured Procurement Spend (TMPS)</strong>, and mere &ldquo;pass-through&rdquo; licence resellers risk
+              auditor look-through invalidation. Commissioning custom AI, MCP automation, or{" "}
+              <span className="font-mono text-foreground">R0/seat</span> software directly from{" "}
+              <strong className="text-foreground font-medium">Techfusion Automata (Pty) Ltd</strong>{" "}
+              (CIPC <span className="font-mono text-foreground">2026/399837/07</span>, 100% Black
+              Youth-Owned Level 1 B-BBEE EME) keeps 100% of ex-VAT invoice spend inside TMPS with
+              genuine South African engineering delivery.
+            </p>
+          </div>
+
+          <div className="shrink-0 lg:w-72 rounded-lg bg-background border border-surface-200 p-4 space-y-2">
+            <p className="font-mono text-xs text-accent-dark">Recognised Spend Formula</p>
+            <p className="font-mono text-base font-semibold tabular-nums text-emerald-400">
+              Invoice (Excl. VAT) &times; 1.35
+            </p>
+            <p className="text-xs text-accent-dark leading-relaxed">
+              Unlocks 135% Level 1 recognition plus{" "}
+              <span className="text-foreground">51%+ Black-Owned</span> Preferential Procurement
+              sub-minimum credit.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {isEmbedVisible && (
         <section id="embed" className="mt-12 pt-8 border-t border-surface-200">
           <div className="rounded-xl bg-surface-100/50 border border-surface-200 p-6">

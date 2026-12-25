@@ -640,6 +640,67 @@ export default function ArchitecturePage() {
               </table>
             </div>
           </div>
+
+          <div
+            id="sovereign-open-weight-inference"
+            className="mt-8 pt-7 border-t border-surface-200/70 space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-accent-dark">
+                  Sovereign AI Infrastructure · Cape Town &amp; On-Premises
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-foreground mt-1">
+                  Self-Hosted Open-Weight Inference (vLLM / GGUF)
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-accent-dark">
+                Zero foreign LLM API egress · POPIA §§20 &amp; 72
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed">
+              Production deployments of{" "}
+              <strong className="text-foreground">Llama, Mistral, and Qwen</strong> via{" "}
+              <code className="font-mono text-xs text-accent-light">vLLM</code> or{" "}
+              <code className="font-mono text-xs text-accent-light">GGUF</code> inside client-owned
+              VPCs (<code className="font-mono text-xs text-accent-light">af-south-1</code> Cape Town
+              / Azure South Africa North) or on-premises GPU racks—enforcing{" "}
+              <strong className="text-foreground">POPIA Section 20 Operator</strong> and{" "}
+              <strong className="text-foreground">Section 72 onshore residency</strong> compliance.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="rounded-xl border border-surface-200 bg-background/60 p-4 space-y-1">
+                <div className="font-mono text-accent-dark uppercase">Open-Weight Runtime</div>
+                <div className="font-semibold text-foreground text-sm">
+                  vLLM / GGUF · Llama, Mistral, Qwen
+                </div>
+                <p className="text-foreground/75 leading-relaxed">
+                  Private VPC (<code className="font-mono text-[11px] text-accent-light">af-south-1</code>{" "}
+                  / Azure SA North) or on-prem GPU clusters behind the unified model-agnostic gateway.
+                </p>
+              </div>
+              <div className="rounded-xl border border-surface-200 bg-background/60 p-4 space-y-1">
+                <div className="font-mono text-accent-dark uppercase">Governance &amp; POPIA</div>
+                <div className="font-semibold text-foreground text-sm">
+                  POPIA §§20 &amp; 72 · ISO Aligned
+                </div>
+                <p className="text-foreground/75 leading-relaxed">
+                  ISO/IEC 27001 &amp; 42001 aligned preparation packs (not certified) with onshore
+                  operator controls and immutable audit trails.
+                </p>
+              </div>
+              <div className="rounded-xl border border-surface-200 bg-background/60 p-4 space-y-1">
+                <div className="font-mono text-accent-dark uppercase">OEM Ecosystem</div>
+                <div className="font-semibold text-foreground text-sm">
+                  4 Accredited Cloud &amp; AI Partners
+                </div>
+                <p className="text-foreground/75 leading-relaxed">
+                  Microsoft Verified Partner (<span className="font-mono text-accent-light">7188030</span>),
+                  OpenAI Approved Member, Google Cloud Member, and AWS Registered Partner.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
